@@ -8,8 +8,9 @@ seeded records are noupdate, so the module update does not rewrite them:
   import would replace a text the site owner edited with the seeded one.
 * The untouched seeded product name then gets its English source name.
 
-The deposit notification is content a site owner edits: its wording and its
-language expression are left alone.
+The deposit notification is content a site owner edits: the texts shown so far,
+including the message body, stay the zh_TW texts, and its language expression is
+left alone.
 """
 
 import logging
@@ -31,7 +32,8 @@ SEEDED = [
             WHERE data.module = 'woow_loyalty_consign' AND data.name = %s""",
     ),
     (
-        'mail_template', ('name', 'subject'), 'mail_template_consign_card',
+        'mail_template', ('name', 'subject', 'body_html'),
+        'mail_template_consign_card',
         """SELECT data.res_id
              FROM ir_model_data data
             WHERE data.model = 'mail.template'
