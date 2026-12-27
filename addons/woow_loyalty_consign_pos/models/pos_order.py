@@ -6,6 +6,14 @@ from odoo.exceptions import ValidationError
 from odoo.tools import float_compare
 
 
+# The POS client receives these with every other order field and sends its copy
+# back on the next sync. It must never overwrite what the server recorded.
+_SERVER_ONLY_FIELDS = (
+    'consign_hold_id', 'consign_authorize_operation_id',
+    'consign_capture_operation_id', 'consign_allocation_hash', 'consign_state',
+)
+
+
 class PosOrder(models.Model):
     _inherit = 'pos.order'
 
@@ -78,20 +86,25 @@ class PosOrder(models.Model):
         if not requests:
             return False
         allocation_hash = self._consign_request_hash(requests)
+        previous_hold = self.consign_hold_id.sudo()
+        if self.state == 'draft':
+            # An overdue Hold can be neither captured nor released: expire it so
+            # that going to payment again reserves the items afresh.
+            previous_hold._expire_due_holds()
         if (
             self.consign_state == 'authorized'
-            and self.consign_hold_id.sudo().state == 'active'
             and self.consign_allocation_hash == allocation_hash
+            and (previous_hold.state == 'active' or self.state != 'draft')
         ):
             return self.consign_authorize_operation_id
-        if self.consign_hold_id and self.consign_hold_id.sudo().state == 'active':
-            self.env['loyalty.consign.engine']._release(
-                self, self.partner_id, self.consign_hold_id,
-                'pos-release-replaced-%s-%s' % (self.id, self.consign_hold_id.id),
-            )
+        self._release_consign_hold()
+        idempotency_key = 'pos-authorize-%s-%s' % (self.id, allocation_hash)
+        if previous_hold:
+            # Same quantities again after another Hold: without this the engine
+            # would replay the first authorization and return its released Hold.
+            idempotency_key += '-after-%s' % previous_hold.id
         operation = self.env['loyalty.consign.engine']._authorize(
-            self, self.partner_id, requests,
-            'pos-authorize-%s-%s' % (self.id, allocation_hash),
+            self, self.partner_id, requests, idempotency_key,
         )
         hold = operation.hold_ids
         if len(hold) != 1:
@@ -131,23 +144,37 @@ class PosOrder(models.Model):
         })
         return operation
 
+    def _release_consign_hold(self):
+        """Release the linked Hold if it is still active; an overdue one expires."""
+        self.ensure_one()
+        hold = self.consign_hold_id.sudo()
+        hold._expire_due_holds()
+        if hold.state != 'active':
+            return False
+        return self.env['loyalty.consign.engine']._release(
+            self, self.partner_id, hold, 'pos-release-%s-hold-%s' % (self.id, hold.id),
+        )
+
     def _release_consign_redemption(self):
         self.ensure_one()
         if self.consign_state != 'authorized' or not self.consign_hold_id:
             return False
-        hold = self.consign_hold_id.sudo()
-        if hold.state != 'active':
-            return False
-        operation = self.env['loyalty.consign.engine']._release(
-            self, self.partner_id, hold,
-            'pos-release-%s-%s' % (self.id, self.consign_allocation_hash),
-        )
-        self.sudo().write({'consign_state': 'released'})
+        operation = self._release_consign_hold()
+        if operation:
+            self.sudo().write({'consign_state': 'released'})
         return operation
 
     @api.model
     def _process_order(self, order, existing_order):
         """Persist lines first, then derive/capture trusted consign coverage atomically."""
+        for name in _SERVER_ONLY_FIELDS:
+            order.pop(name, None)
+        if (
+            existing_order and 'partner_id' in order
+            and (order['partner_id'] or False) != existing_order.partner_id.id
+        ):
+            # The engine releases a Hold only for the customer it was made for.
+            existing_order._release_consign_redemption()
         result = super()._process_order(order, existing_order)
         pos_order = self.browse(result) if isinstance(result, int) else result
         if pos_order:

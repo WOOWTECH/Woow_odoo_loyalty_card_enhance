@@ -1,10 +1,15 @@
 import * as Chrome from "@point_of_sale/../tests/tours/utils/chrome_util";
 import * as Dialog from "@point_of_sale/../tests/tours/utils/dialog_util";
 import * as Order from "@point_of_sale/../tests/tours/utils/generic_components/order_widget_util";
+import * as PaymentScreen from "@point_of_sale/../tests/tours/utils/payment_screen_util";
+import * as ReceiptScreen from "@point_of_sale/../tests/tours/utils/receipt_screen_util";
 import * as ProductScreen from "@point_of_sale/../tests/tours/utils/product_screen_util";
 import { registry } from "@web/core/registry";
 
 const row = (name) => `.consign-card-popup tbody tr:contains("${name}")`;
+
+/** A plain string in :value()/:contains() also matches "12" when "1" is expected. */
+const exactly = (value) => `/^${value.replace(".", "[.]")}$/`;
 
 function qtyIs(name, expected) {
     return {
@@ -22,7 +27,7 @@ function click(name, icon, expected) {
     return [
         { content: `${icon} on ${name}`, trigger: `${row(name)} button:has(.fa-${icon})`, run: "click" },
         // The re-render is asynchronous: wait for the value itself.
-        { content: `${name} becomes ${expected}`, trigger: `${row(name)} input:value("${expected}")` },
+        { content: `${name} becomes ${expected}`, trigger: `${row(name)} input:value(${exactly(expected)})` },
     ];
 }
 
@@ -41,6 +46,38 @@ function type(name, typed, expected) {
         qtyIs(name, expected),
     ];
 }
+
+function available(name, expected) {
+    return {
+        content: `${expected} of ${name} available`,
+        trigger: `${row(name)} .badge:contains(${exactly(expected)})`,
+    };
+}
+
+function notListed(name) {
+    return {
+        content: `${name} is not offered`,
+        trigger: `.consign-card-popup:not(:has(tbody tr:contains("${name}")))`,
+    };
+}
+
+/** The order shows "2.00", or "1.13 kg" when the unit is not the default one. */
+const lineQty = (value) => `/^\\s*${value.replace(".", "[.]")}(?![0-9.])/`;
+
+function hasLine(productName, quantity) {
+    return Order.hasLine({ productName, quantity: lineQty(quantity) });
+}
+
+const confirmRedemption = {
+    content: "confirm the redemption",
+    trigger: ".modal-footer button:contains(Confirm Redemption)",
+    run: "click",
+};
+
+const cancelRedemption = [
+    { content: "cancel", trigger: ".modal-footer button:contains(Cancel)", run: "click" },
+    { content: "dialog is closed", trigger: "body:not(:has(.consign-card-popup))" },
+];
 
 registry.category("web_tour.tours").add("ConsignCardPopupQuantityTour", {
     steps: () =>
@@ -71,14 +108,73 @@ registry.category("web_tour.tours").add("ConsignCardPopupQuantityTour", {
             click("Consign Tour Six", "plus", "12"),
             type("Consign Tour Six", "7", "6"),
 
-            {
-                content: "confirm the redemption",
-                trigger: ".modal-footer button:contains(Confirm Redemption)",
-                run: "click",
-            },
-            Order.hasLine({ productName: "Consign Tour Bottle", quantity: "2.00" }),
-            Order.hasLine({ productName: "Consign Tour Beans", quantity: "1.13" }),
-            Order.hasLine({ productName: "Consign Tour Six", quantity: "6.00" }),
+            confirmRedemption,
+            hasLine("Consign Tour Bottle", "2.00"),
+            hasLine("Consign Tour Beans", "1.13"),
+            hasLine("Consign Tour Six", "6.00"),
+            Chrome.endTour(),
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("ConsignCardPopupRemainingTour", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            ProductScreen.clickPartnerButton(),
+            ProductScreen.clickCustomer("Consign Tour Customer"),
+            ProductScreen.clickControlButton("Consignment"),
+            available("Consign Tour Bottle", "3"),
+            available("Consign Tour Beans", "2.55"),
+            type("Consign Tour Bottle", "2", "2"),
+            type("Consign Tour Beans", "1.13", "1.13"),
+            confirmRedemption,
+            hasLine("Consign Tour Bottle", "2.00"),
+            hasLine("Consign Tour Beans", "1.13"),
+
+            // The same items again: only what the order does not redeem yet.
+            ProductScreen.clickControlButton("Consignment"),
+            available("Consign Tour Bottle", "1"),
+            available("Consign Tour Beans", "1.42"),
+            type("Consign Tour Bottle", "3", "1"),
+            confirmRedemption,
+            hasLine("Consign Tour Bottle", "1.00"),
+            ProductScreen.clickControlButton("Consignment"),
+            available("Consign Tour Beans", "1.42"),
+            notListed("Consign Tour Bottle"),
+            cancelRedemption,
+
+            // Payment makes the server hold these quantities: not counted twice.
+            ProductScreen.clickPayButton(),
+            PaymentScreen.clickBack(),
+            ProductScreen.isShown(),
+            ProductScreen.clickControlButton("Consignment"),
+            available("Consign Tour Beans", "1.42"),
+            notListed("Consign Tour Bottle"),
+            cancelRedemption,
+
+            // Removing a line gives its quantity back, before and after a new hold.
+            ProductScreen.clickLine("Consign Tour Bottle", lineQty("1.00")),
+            ProductScreen.clickNumpad("⌫", "⌫"),
+            Order.doesNotHaveLine({
+                productName: "Consign Tour Bottle", quantity: lineQty("1.00"),
+            }),
+            ProductScreen.clickControlButton("Consignment"),
+            available("Consign Tour Bottle", "1"),
+            cancelRedemption,
+            ProductScreen.clickPayButton(),
+            PaymentScreen.clickBack(),
+            ProductScreen.isShown(),
+            ProductScreen.clickControlButton("Consignment"),
+            available("Consign Tour Bottle", "1"),
+
+            // Back to the quantities of the first hold, then pay.
+            click("Consign Tour Bottle", "plus", "1"),
+            confirmRedemption,
+            hasLine("Consign Tour Bottle", "1.00"),
+            ProductScreen.clickPayButton(),
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.isShown(),
             Chrome.endTour(),
         ].flat(),
 });

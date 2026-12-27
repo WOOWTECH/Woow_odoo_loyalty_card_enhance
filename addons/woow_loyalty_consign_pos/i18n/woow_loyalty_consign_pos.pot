@@ -48,6 +48,12 @@ msgid "Added %s consignment item(s) for pickup"
 msgstr ""
 
 #. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "All consigned items of %s are already in this order."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
 #: model:ir.model.fields,help:woow_loyalty_consign_pos.field_pos_config__enable_consign_redemption
 msgid "Allow online, server-authorized consignment redemption in this POS."
 msgstr ""

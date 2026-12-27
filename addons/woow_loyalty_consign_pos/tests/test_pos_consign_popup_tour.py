@@ -1,4 +1,8 @@
-from odoo import Command
+import uuid
+from datetime import timedelta
+
+from odoo import Command, fields
+from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, tagged
 
 
@@ -8,6 +12,8 @@ class TestPosConsignPopup(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The tours look for English labels; a zh_TW-only site has en_US archived.
+        cls.env['res.lang']._activate_lang('en_US')
         cls.env.company.email = 'shop@example.com'
         cls.cashier = cls.env['res.users'].with_context(no_reset_password=True).create({
             'name': 'Consign Tour Cashier',
@@ -72,6 +78,22 @@ class TestPosConsignPopup(HttpCase):
             'ConsignCardPopupQuantityTour', login='consign_tour_cashier',
         )
 
+    def test_remaining_quantity_counts_the_current_order(self):
+        """The dialog offered items again that the unpaid order already redeems."""
+        card = self._issue({
+            'Consign Tour Bottle': 3, 'Consign Tour Beans': 2.55,
+        }, 'consign-popup-remaining')
+        self.config.with_user(self.cashier).open_ui()
+        self.start_tour(
+            f'/pos/ui?config_id={self.config.id}',
+            'ConsignCardPopupRemainingTour', login='consign_tour_cashier',
+        )
+        order = self.env['pos.order'].search([('config_id', '=', self.config.id)])
+        self.assertRecordValues(order, [{'state': 'paid', 'consign_state': 'captured'}])
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=3, on_hold=0, available=0)
+        self.assertBalance(card, 'Consign Tour Beans', redeemed=1.13, on_hold=0, available=1.42)
+        self.assertEqual(self._holds(order).mapped('state'), ['released', 'released', 'captured'])
+
     def test_quantities_sent_to_pos_have_no_float_noise(self):
         card = self._issue(
             {'Consign Tour Bottle': 1.1, 'Consign Tour Beans': 12}, 'consign-popup-noise',
@@ -89,3 +111,142 @@ class TestPosConsignPopup(HttpCase):
             sorted(line['qty_available'] for line in payload['lines']), [1.1, 10.87],
         )
         self.assertEqual(payload['total_available_qty'], 11.97)
+
+    def test_used_up_item_with_float_residue_is_not_offered(self):
+        card = self._issue({'Consign Tour Bottle': 0.8}, 'consign-popup-residue')
+        engine = self.env['loyalty.consign.engine']
+        for number, quantity in enumerate((0.1, 0.7)):
+            hold = engine._authorize(self.partner, self.partner, [{
+                'card_id': card.id, 'product_id': self.products['Consign Tour Bottle'].id,
+                'quantity': quantity,
+            }], f'consign-popup-residue-hold-{number}').hold_ids
+            engine._capture(
+                self.partner, self.partner, hold, f'consign-popup-residue-capture-{number}',
+            )
+        # 0.8 - (0.1 + 0.7) == 1.1102230246251565e-16
+        self.assertGreater(card.consign_line_ids.qty_available, 0)
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=0.8, on_hold=0, available=0)
+
+        listed = self.config.get_partner_consign_cards(self.partner.id)
+        self.assertEqual(listed['payload']['cards'], [])
+        scanned = self.config.use_consign_card_code(card.code, self.partner.id)
+        self.assertTrue(scanned['successful'])
+        self.assertEqual(scanned['payload']['lines'], [])
+
+    def assertBalance(self, card, name, redeemed, on_hold, available):
+        line = card.consign_line_ids.filtered(
+            lambda item: item.product_id == self.products[name]
+        )
+        self.assertAlmostEqual(line.qty_redeemed, redeemed, 6)
+        self.assertAlmostEqual(line.qty_on_hold, on_hold, 6)
+        self.assertAlmostEqual(line.qty_available, available, 6)
+
+    def _holds(self, order):
+        return self.env['loyalty.consign.hold'].search([
+            ('source_model', '=', 'pos.order'), ('source_res_id', '=', order.id),
+        ], order='id')
+
+    def _sync(self, order=None, card=None, quantity=0, **values):
+        """Send an order as the cashier's POS does: complete, with its own copy
+        of the server fields (a relation it cannot load is sent as False)."""
+        lines = [Command.delete(line.id) for line in order.lines] if order else []
+        if quantity:
+            product = self.products['Consign Tour Bottle']
+            lines.append(Command.create({
+                'uuid': f'consign-line-{uuid.uuid4()}', 'product_id': product.id,
+                'qty': quantity, 'price_unit': 0,
+                'price_subtotal': 0, 'price_subtotal_incl': 0, 'tax_ids': [],
+                'consign_card_id': card.id, 'consign_covered_qty': quantity,
+                'is_consign_redemption': True,
+            }))
+        payload = {
+            'uuid': order.uuid if order else f'consign-order-{uuid.uuid4()}',
+            'name': 'Consign Order', 'access_token': False, 'state': 'draft',
+            'session_id': self.config.current_session_id.id,
+            'partner_id': self.partner.id, 'user_id': self.cashier.id,
+            'date_order': fields.Datetime.to_string(fields.Datetime.now()),
+            'amount_tax': 0, 'amount_total': 0, 'amount_paid': 0, 'amount_return': 0,
+            'last_order_preparation_change': '{}', 'to_invoice': False,
+            'payment_ids': [], 'lines': lines,
+            'consign_hold_id': False, 'consign_authorize_operation_id': False,
+            'consign_capture_operation_id': False,
+            'consign_allocation_hash': order.consign_allocation_hash if order else False,
+            'consign_state': order.consign_state if order else False,
+            **values,
+        }
+        data = self.env['pos.order'].with_user(self.cashier).sync_from_ui([payload])
+        return self.env['pos.order'].browse(data['pos.order'][0]['id'])
+
+    def _offered(self, order=None):
+        cards = self.config.with_user(self.cashier).get_partner_consign_cards(
+            self.partner.id, order.id if order else False,
+        )['payload']['cards']
+        return [line['qty_available'] for card in cards for line in card['lines']]
+
+    def test_changed_order_replaces_its_hold(self):
+        card = self._issue({'Consign Tour Bottle': 3}, 'consign-order-replace')
+        self.config.with_user(self.cashier).open_ui()
+        order = self._sync(card=card, quantity=2)
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=0, on_hold=2, available=1)
+        # The order's own hold is still available to it, not to another order.
+        self.assertEqual(self._offered(order), [3])
+        self.assertEqual(self._offered(), [1])
+        scanned = self.config.with_user(self.cashier).use_consign_card_code(
+            card.code, self.partner.id, order.id,
+        )
+        self.assertEqual(scanned['payload']['lines'][0]['qty_available'], 3)
+
+        self._sync(order, card, 3)
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=0, on_hold=3, available=0)
+        self.assertEqual(self._offered(order), [3])
+        self.assertEqual(self._offered(), [])
+
+        # The first quantity again must not bring its released hold back.
+        self._sync(order, card, 2)
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=0, on_hold=2, available=1)
+        self._sync(order)
+        self.assertEqual(order.consign_state, 'released')
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=0, on_hold=0, available=3)
+
+        self._sync(order, card, 2)
+        self._sync(order, card, 2, state='paid')
+        self.assertEqual(order.consign_state, 'captured')
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=2, on_hold=0, available=1)
+        self.assertEqual(
+            self._holds(order).mapped('state'),
+            ['released', 'released', 'released', 'captured'],
+        )
+        self.assertEqual(self._offered(order), [1])
+
+    def test_customer_change_gives_the_quantity_back(self):
+        card = self._issue({'Consign Tour Bottle': 3}, 'consign-order-customer')
+        self.config.with_user(self.cashier).open_ui()
+        order = self._sync(card=card, quantity=2)
+        other = self.env['res.partner'].create({'name': 'Consign Tour Other'})
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self._sync(order, card, 2, partner_id=other.id)
+        self.env.invalidate_all()
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=0, on_hold=2, available=1)
+
+        self._sync(order, partner_id=other.id)
+        self.assertEqual(order.partner_id, other)
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=0, on_hold=0, available=3)
+
+    def test_overdue_hold_is_renewed_by_going_to_payment_again(self):
+        card = self._issue({'Consign Tour Bottle': 3}, 'consign-order-overdue')
+        self.config.with_user(self.cashier).open_ui()
+        order = self._sync(card=card, quantity=2)
+        self.env.flush_all()
+        self.env.cr.execute(
+            'UPDATE loyalty_consign_hold SET expires_at = %s WHERE id = %s',
+            (fields.Datetime.now() - timedelta(minutes=1), order.consign_hold_id.id),
+        )
+        self.env.invalidate_all()
+        # Payment on an expired reservation stays refused.
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self._sync(order, card, 2, state='paid')
+        self.env.invalidate_all()
+        self._sync(order, card, 2)
+        self.assertEqual(self._holds(order).mapped('state'), ['expired', 'active'])
+        self._sync(order, card, 2, state='paid')
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=2, on_hold=0, available=1)

@@ -102,7 +102,9 @@ class TestPosConsignRedemptionAudit(TransactionCase):
                 self._order(**overrides)._consign_requests_from_persisted_lines()
 
 
-@tagged('-standard', 'consign_audit')
+# post_install: on a fresh database the chart of accounts is only loaded after
+# every module is installed, and a POS cannot be created without a journal.
+@tagged('-standard', 'consign_audit', 'post_install', '-at_install')
 class TestPosCashierHoldLifecycle(TransactionCase):
     """A POS cashier must redeem without receiving generic Hold read access."""
 
