@@ -1,6 +1,6 @@
 {
     'name': 'Loyalty Consignment Cards',
-    'version': '18.0.8.0.3',
+    'version': '18.0.8.0.4',
     'category': 'Sales/Loyalty',
     'summary': 'Adds consignment cards to Loyalty: wine cellar storage, prepaid treatments and more',
     'description': """

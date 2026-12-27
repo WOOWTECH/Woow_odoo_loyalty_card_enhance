@@ -290,11 +290,12 @@ class LoyaltyConsignLine(models.Model):
                    CASE WHEN COALESCE(m.issued, 0) <> 0 THEN m.issued_value / m.issued ELSE 0 END unit_price,
                    m.deposited_date, m.sale_line_id, m.product_desc,
                    m.lot_snapshot, m.storage_note, line.product_id,
-                   CASE WHEN COALESCE(m.issued + m.reversed + m.adjusted_in - m.redeemed - m.revoked - m.adjusted_out, 0) <= 0
+                   CASE WHEN COALESCE(m.issued + m.reversed + m.adjusted_in - m.redeemed - m.revoked - m.adjusted_out, 0) < uom.rounding / 2
                                   AND COALESCE(m.revoked, 0) > 0 THEN 'cancelled'
-                        WHEN COALESCE(m.issued + m.reversed + m.adjusted_in - m.redeemed - m.revoked - m.adjusted_out, 0) <= 0 THEN 'depleted'
+                        WHEN COALESCE(m.issued + m.reversed + m.adjusted_in - m.redeemed - m.revoked - m.adjusted_out, 0) < uom.rounding / 2 THEN 'depleted'
                         ELSE 'active' END state
               FROM loyalty_consign_line line
+              JOIN uom_uom uom ON uom.id = line.product_uom_id
          LEFT JOIN movement m ON m.line_id = line.id
          LEFT JOIN active_hold h ON h.line_id = line.id
              WHERE line.id = ANY(%s)

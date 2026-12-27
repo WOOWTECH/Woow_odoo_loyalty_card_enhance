@@ -196,5 +196,7 @@ class PosOrder(models.Model):
         return result
 
     def action_pos_order_cancel(self):
-        self._release_consign_redemption()
+        # Closing the register cancels every remaining draft in one call.
+        for order in self:
+            order._release_consign_redemption()
         return super().action_pos_order_cancel()

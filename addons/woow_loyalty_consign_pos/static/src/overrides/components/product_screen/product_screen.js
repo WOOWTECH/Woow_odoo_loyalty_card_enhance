@@ -167,8 +167,16 @@ patch(ProductScreen.prototype, {
             }
             order.set_partner(cardPartner);
         }
+        const remaining = remainingOnCard(this.pos, cardData, order);
+        if (cardData.lines.length && !remaining.lines.length) {
+            this.notification.add(
+                _t("All items on this consignment card are already in this order."),
+                { type: "warning" }
+            );
+            return;
+        }
         this.dialog.add(ConsignCardPopup, {
-            cardData: remainingOnCard(this.pos, cardData, order),
+            cardData: remaining,
             getPayload: async (selection) => {
                 await addPersistedConsignLines(this, order, selection);
             },

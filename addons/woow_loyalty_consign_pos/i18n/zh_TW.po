@@ -30,6 +30,14 @@ msgid ""
 msgstr "POS 寄品核銷明細必須維持零元單價，且數量須與申報的核銷數量一致。"
 
 #. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/order_summary/order_summary.js:0
+msgid ""
+"A consignment line cannot be changed with the numpad. Remove it with ⌫ and "
+"add it again with the Consignment button."
+msgstr "寄品核銷明細不能用數字鍵盤修改。請按 ⌫ 移除，再用「寄品核銷」按鈕重新加入。"
+
+#. module: woow_loyalty_consign_pos
 #. odoo-python
 #: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
 msgid "A customer is required for consignment redemption."
@@ -53,6 +61,12 @@ msgstr "已加入 %s 項寄品核銷品項"
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
 msgid "All consigned items of %s are already in this order."
 msgstr "%s 的寄品都已加入這張訂單。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "All items on this consignment card are already in this order."
+msgstr "這張寄品卡的品項都已加入這張訂單。"
 
 #. module: woow_loyalty_consign_pos
 #: model:ir.model.fields,help:woow_loyalty_consign_pos.field_pos_config__enable_consign_redemption

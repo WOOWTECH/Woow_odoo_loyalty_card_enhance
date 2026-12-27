@@ -1,9 +1,11 @@
 import * as Chrome from "@point_of_sale/../tests/tours/utils/chrome_util";
 import * as Dialog from "@point_of_sale/../tests/tours/utils/dialog_util";
+import * as Notification from "@point_of_sale/../tests/tours/utils/generic_components/notification_util";
 import * as Order from "@point_of_sale/../tests/tours/utils/generic_components/order_widget_util";
 import * as PaymentScreen from "@point_of_sale/../tests/tours/utils/payment_screen_util";
 import * as ReceiptScreen from "@point_of_sale/../tests/tours/utils/receipt_screen_util";
 import * as ProductScreen from "@point_of_sale/../tests/tours/utils/product_screen_util";
+import { scan_barcode } from "@point_of_sale/../tests/tours/utils/common";
 import { registry } from "@web/core/registry";
 
 const row = (name) => `.consign-card-popup tbody tr:contains("${name}")`;
@@ -175,6 +177,110 @@ registry.category("web_tour.tours").add("ConsignCardPopupRemainingTour", {
             ProductScreen.clickPayButton(),
             PaymentScreen.clickValidate(),
             ReceiptScreen.isShown(),
+            Chrome.endTour(),
+        ].flat(),
+});
+
+/** Redeem 1 bottle in the current order, which going to payment saves. */
+const saveRedemptionDraft = [
+    ProductScreen.clickPartnerButton(),
+    ProductScreen.clickCustomer("Consign Tour Customer"),
+    ProductScreen.clickControlButton("Consignment"),
+    click("Consign Tour Bottle", "plus", "1"),
+    confirmRedemption,
+    ProductScreen.clickPayButton(),
+    PaymentScreen.clickBack(),
+    ProductScreen.isShown(),
+].flat();
+
+registry.category("web_tour.tours").add("ConsignCloseRegisterTour", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            saveRedemptionDraft,
+            Chrome.createFloatingOrder(),
+            saveRedemptionDraft,
+            Chrome.clickMenuOption("Close Register"),
+            Dialog.confirm("Close Register"),
+            {
+                content: "cancel all drafts",
+                trigger: ".modal-footer button:contains(Cancel Orders)",
+                run: "click",
+                expectUnloadPage: true,
+            },
+            Chrome.startPoS(),
+            { content: "the next session", trigger: ".modal button:contains(Open Register)" },
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("ConsignLineNumpadTour", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            ProductScreen.clickPartnerButton(),
+            ProductScreen.clickCustomer("Consign Tour Customer"),
+            ProductScreen.clickControlButton("Consignment"),
+            type("Consign Tour Bottle", "2", "2"),
+            type("Consign Tour Beans", "1.13", "1.13"),
+            confirmRedemption,
+            hasLine("Consign Tour Beans", "1.13"),
+
+            // Quantity and price both make the server refuse the payment.
+            Order.hasLine({ productName: "Consign Tour Bottle", withClass: ".selected" }),
+            ProductScreen.clickNumpad("1"),
+            Notification.has("cannot be changed with the numpad"),
+            ProductScreen.clickNumpad("+/-", "Price", "5", "Qty"),
+            Order.hasLine({
+                productName: "Consign Tour Bottle", quantity: lineQty("2.00"), price: "0.00",
+            }),
+
+            // Two presses remove one line, not also the next one.
+            ProductScreen.clickLine("Consign Tour Beans", lineQty("1.13")),
+            ProductScreen.clickNumpad("⌫", "⌫"),
+            Order.doesNotHaveLine({ productName: "Consign Tour Beans" }),
+            hasLine("Consign Tour Bottle", "2.00"),
+
+            // An ordinary line of the same order still takes the numpad.
+            ProductScreen.clickDisplayedProduct("Consign Tour Six"),
+            ProductScreen.clickNumpad("1", "2"),
+            hasLine("Consign Tour Six", "12.00"),
+            ProductScreen.clickNumpad("⌫", "⌫", "⌫"),
+            Order.doesNotHaveLine({ productName: "Consign Tour Six" }),
+
+            ProductScreen.clickPayButton(),
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.isShown(),
+            Chrome.endTour(),
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("ConsignScanAllInOrderTour", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            scan_barcode("044-consign-tour"),
+            type("Consign Tour Bottle", "3", "3"),
+            confirmRedemption,
+            hasLine("Consign Tour Bottle", "3.00"),
+            scan_barcode("044-consign-tour"),
+            Notification.has("already in this order"),
+            { content: "no empty dialog", trigger: "body:not(:has(.consign-card-popup))" },
+            hasLine("Consign Tour Bottle", "3.00"),
+
+            // Really used up is still reported as such.
+            ProductScreen.clickPayButton(),
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.clickNextOrder(),
+            ProductScreen.isShown(),
+            scan_barcode("044-consign-tour"),
+            {
+                content: "nothing left on the card",
+                trigger: ".consign-card-popup:contains(No items left on this card.)",
+            },
+            cancelRedemption,
             Chrome.endTour(),
         ].flat(),
 });

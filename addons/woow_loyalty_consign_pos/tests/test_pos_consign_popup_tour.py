@@ -2,7 +2,7 @@ import uuid
 from datetime import timedelta
 
 from odoo import Command, fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import HttpCase, tagged
 
 
@@ -93,6 +93,44 @@ class TestPosConsignPopup(HttpCase):
         self.assertBalance(card, 'Consign Tour Bottle', redeemed=3, on_hold=0, available=0)
         self.assertBalance(card, 'Consign Tour Beans', redeemed=1.13, on_hold=0, available=1.42)
         self.assertEqual(self._holds(order).mapped('state'), ['released', 'released', 'captured'])
+
+    def test_closing_the_register_cancels_several_drafts(self):
+        """The closing popup cancels all drafts in one call."""
+        card = self._issue({'Consign Tour Bottle': 3}, 'consign-close-register')
+        self.config.with_user(self.cashier).open_ui()
+        session = self.config.current_session_id
+        self.start_tour(
+            f'/pos/ui?config_id={self.config.id}',
+            'ConsignCloseRegisterTour', login='consign_tour_cashier',
+        )
+        self.assertEqual(session.state, 'closed')
+        orders = self.env['pos.order'].search([('session_id', '=', session.id)])
+        self.assertRecordValues(orders, [{'state': 'cancel', 'consign_state': 'released'}] * 2)
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=0, on_hold=0, available=3)
+
+    def test_numpad_does_not_change_a_consign_line(self):
+        """Only the dialog knows what is available; payment refused the change."""
+        card = self._issue(
+            {'Consign Tour Bottle': 3, 'Consign Tour Beans': 2.55}, 'consign-numpad',
+        )
+        self.config.with_user(self.cashier).open_ui()
+        self.start_tour(
+            f'/pos/ui?config_id={self.config.id}',
+            'ConsignLineNumpadTour', login='consign_tour_cashier',
+        )
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=2, on_hold=0, available=1)
+        self.assertBalance(card, 'Consign Tour Beans', redeemed=0, on_hold=0, available=2.55)
+
+    def test_scan_when_the_order_has_everything(self):
+        """An empty dialog said that nothing was left on the card."""
+        card = self._issue({'Consign Tour Bottle': 3}, 'consign-scan')
+        card.code = '044-consign-tour'
+        self.config.with_user(self.cashier).open_ui()
+        self.start_tour(
+            f'/pos/ui?config_id={self.config.id}',
+            'ConsignScanAllInOrderTour', login='consign_tour_cashier',
+        )
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=3, on_hold=0, available=0)
 
     def test_quantities_sent_to_pos_have_no_float_noise(self):
         card = self._issue(
@@ -250,3 +288,37 @@ class TestPosConsignPopup(HttpCase):
         self.assertEqual(self._holds(order).mapped('state'), ['expired', 'active'])
         self._sync(order, card, 2, state='paid')
         self.assertBalance(card, 'Consign Tour Bottle', redeemed=2, on_hold=0, available=1)
+
+    def test_cancel_several_orders_at_once(self):
+        card = self._issue({'Consign Tour Bottle': 3}, 'consign-cancel-several')
+        self.config.with_user(self.cashier).open_ui()
+        first = self._sync(card=card, quantity=1)
+        second = self._sync(card=card, quantity=1)
+        paid = self._sync(card=card, quantity=1, state='paid')
+        plain = self._sync() | self._sync()
+        orders = first | second | paid | plain
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=1, on_hold=2, available=0)
+
+        result = plain[0].with_user(self.cashier).action_pos_order_cancel()
+        self.assertEqual([row['id'] for row in result['pos.order']], plain[0].ids)
+
+        # One order out of the cashier's reach refuses the whole call.
+        rule = self.env['ir.rule'].create({
+            'name': 'Hide the second order', 'model_id': self.env.ref('point_of_sale.model_pos_order').id,
+            'domain_force': [('id', '!=', second.id)],
+        })
+        with self.assertRaises(AccessError), self.env.cr.savepoint():
+            orders.with_user(self.cashier).action_pos_order_cancel()
+        self.env.invalidate_all()
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=1, on_hold=2, available=0)
+        rule.unlink()
+
+        orders.with_user(self.cashier).action_pos_order_cancel()
+        self.assertRecordValues(orders, [
+            {'state': 'cancel', 'consign_state': 'released'},
+            {'state': 'cancel', 'consign_state': 'released'},
+            {'state': 'paid', 'consign_state': 'captured'},
+            {'state': 'cancel', 'consign_state': 'none'},
+            {'state': 'cancel', 'consign_state': 'none'},
+        ])
+        self.assertBalance(card, 'Consign Tour Bottle', redeemed=1, on_hold=0, available=2)
