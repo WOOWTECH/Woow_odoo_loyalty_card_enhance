@@ -1,7 +1,7 @@
 import hashlib
 import json
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -131,20 +131,20 @@ class LoyaltyConsignOperation(models.Model):
             ),
         )
         if not self.env.cr.fetchone():
-            raise ValidationError('The operation idempotency token is unavailable.')
+            raise ValidationError(_('The operation idempotency token is unavailable.'))
 
     @api.model_create_multi
     def create(self, vals_list):
         if self.env.context.get(_OPERATION_CONTEXT_KEY) is not _OPERATION_TOKEN:
             raise ValidationError(
-                'Consignment operations can only be created by the private engine.'
+                _('Consignment operations can only be created by the private engine.')
             )
         return super().create(vals_list)
 
     def write(self, vals):
         if self.env.context.get(_OPERATION_CONTEXT_KEY) is not _OPERATION_TOKEN:
             raise ValidationError(
-                'Consignment operations can only be completed by the private engine.'
+                _('Consignment operations can only be completed by the private engine.')
             )
         return super().write(vals)
 
@@ -156,13 +156,13 @@ class LoyaltyConsignOperation(models.Model):
     ):
         """Serialize and journal a command, returning ``(record, replay)``."""
         if not (idempotency_key or '').strip():
-            raise ValidationError('The idempotency key is required.')
+            raise ValidationError(_('The idempotency key is required.'))
         company = company if hasattr(company, 'id') else self.env['res.company'].browse(company)
         partner = partner if hasattr(partner, 'id') else self.env['res.partner'].browse(partner)
         if not company.exists() or not partner.exists():
-            raise ValidationError('The operation company and partner are required.')
+            raise ValidationError(_('The operation company and partner are required.'))
         if partner.company_id and partner.company_id != company:
-            raise ValidationError('The operation partner belongs to another company.')
+            raise ValidationError(_('The operation partner belongs to another company.'))
         envelope = {
             'operation_type': operation_type,
             'partner_id': partner.id,
@@ -193,7 +193,7 @@ class LoyaltyConsignOperation(models.Model):
         if operation:
             if operation.payload_hash != payload_hash:
                 raise ValidationError(
-                    'The idempotency key was already used with a different payload.'
+                    _('The idempotency key was already used with a different payload.')
                 )
             return self.browse(operation.ids), True
         operation = self.with_context(**{
@@ -214,7 +214,7 @@ class LoyaltyConsignOperation(models.Model):
     def _complete_from_engine(self, result):
         self.ensure_one()
         if self.state != 'pending':
-            raise ValidationError('Only a pending consignment command can be completed.')
+            raise ValidationError(_('Only a pending consignment command can be completed.'))
         self.with_context(**{
             _OPERATION_CONTEXT_KEY: _OPERATION_TOKEN,
         }).sudo().write({
@@ -228,9 +228,9 @@ class LoyaltyConsignOperation(models.Model):
     def _check_canonical_metadata(self):
         for operation in self:
             if not (operation.idempotency_key or '').strip():
-                raise ValidationError('The idempotency key is required.')
+                raise ValidationError(_('The idempotency key is required.'))
             if len(operation.payload_hash or '') != 64:
-                raise ValidationError('The canonical payload hash must be SHA-256.')
+                raise ValidationError(_('The canonical payload hash must be SHA-256.'))
 
     def unlink(self):
-        raise ValidationError('Consignment operation journals cannot be deleted.')
+        raise ValidationError(_('Consignment operation journals cannot be deleted.'))

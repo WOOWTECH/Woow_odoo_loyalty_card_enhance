@@ -14,7 +14,7 @@ class LoyaltyConsignGrantRule(models.Model):
 
     program_id = fields.Many2one(
         'loyalty.program',
-        string='寄品方案',
+        string='Consignment Program',
         required=True,
         ondelete='cascade',
         index=True,
@@ -22,7 +22,7 @@ class LoyaltyConsignGrantRule(models.Model):
     )
     trigger_product_id = fields.Many2one(
         'product.product',
-        string='觸發產品',
+        string='Trigger Product',
         required=True,
         index=True,
         check_company=True,
@@ -30,7 +30,7 @@ class LoyaltyConsignGrantRule(models.Model):
     grant_line_ids = fields.One2many(
         'loyalty.consign.grant.line',
         'rule_id',
-        string='授權品項',
+        string='Granted Items',
         required=True,
         copy=True,
     )
@@ -44,7 +44,7 @@ class LoyaltyConsignGrantRule(models.Model):
         (
             'program_trigger_unique',
             'unique(program_id, trigger_product_id)',
-            '同一寄品方案不可重複設定相同的觸發產品。',
+            'A trigger product can only be used once in the same consignment program.',
         ),
     ]
 
@@ -64,7 +64,7 @@ class LoyaltyConsignGrantRule(models.Model):
         ]
         if len(pairs) != len(set(pairs)):
             raise ValidationError(
-                _('同一寄品方案不可重複設定相同的觸發產品。')
+                _('A trigger product can only be used once in the same consignment program.')
             )
         invariant_rules = self.sudo().with_context(active_test=False)
         for program_id, trigger_product_id in sorted(set(pairs)):
@@ -73,7 +73,7 @@ class LoyaltyConsignGrantRule(models.Model):
                 ('trigger_product_id', '=', trigger_product_id),
             ], limit=1):
                 raise ValidationError(
-                    _('同一寄品方案不可重複設定相同的觸發產品。')
+                    _('A trigger product can only be used once in the same consignment program.')
                 )
 
         rules = super().create(vals_list)
@@ -86,7 +86,7 @@ class LoyaltyConsignGrantRule(models.Model):
     def _check_consign_program(self):
         for rule in self:
             if rule.program_id.program_type != 'consign':
-                raise ValidationError(_('授權規則只能屬於寄品方案。'))
+                raise ValidationError(_('Grant rules can only belong to a consignment program.'))
 
     @api.constrains('program_id', 'trigger_product_id')
     def _check_unique_program_trigger(self):
@@ -100,7 +100,7 @@ class LoyaltyConsignGrantRule(models.Model):
             ], limit=1)
             if duplicate:
                 raise ValidationError(
-                    _('同一寄品方案不可重複設定相同的觸發產品。')
+                    _('A trigger product can only be used once in the same consignment program.')
                 )
 
     def _trigger_product_lock_ids(self):
@@ -160,7 +160,7 @@ class LoyaltyConsignGrantRule(models.Model):
             conflict = invariant_rules.search(domain, limit=1)
             if conflict:
                 raise ValidationError(_(
-                    '觸發產品「%(product)s」已用於公司範圍重疊的有效寄品方案。',
+                    'The trigger product "%(product)s" is already used by an active consignment program with an overlapping company scope.',
                     product=rule.trigger_product_id.display_name,
                 ))
 
@@ -168,4 +168,4 @@ class LoyaltyConsignGrantRule(models.Model):
     def _check_has_grant_lines(self):
         for rule in self:
             if not rule.grant_line_ids:
-                raise ValidationError(_('每個寄品授權規則至少需要一個授權品項。'))
+                raise ValidationError(_('Every consignment grant rule needs at least one granted item.'))

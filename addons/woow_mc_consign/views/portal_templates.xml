@@ -99,7 +99,7 @@
                     </t>
                 </t>
             </div>
-            <div t-if="cards" class="d-md-none" aria-label="寄品卡列表">
+            <div t-if="cards" class="d-md-none" aria-label="Consignment card list">
                 <article t-foreach="cards" t-as="card" class="card mb-3">
                     <div class="card-body">
                         <h5 class="card-title mb-2">

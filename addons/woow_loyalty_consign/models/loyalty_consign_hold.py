@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import float_compare, float_round
 
@@ -80,12 +80,12 @@ class LoyaltyConsignHold(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         if self.env.context.get(_HOLD_MUTATION_CONTEXT_KEY) is not _HOLD_MUTATION_TOKEN:
-            raise ValidationError('Consignment Holds can only be created by the private engine.')
+            raise ValidationError(_('Consignment Holds can only be created by the private engine.'))
         return super().create(vals_list)
 
     def write(self, vals):
         if self.env.context.get(_HOLD_MUTATION_CONTEXT_KEY) is not _HOLD_MUTATION_TOKEN:
-            raise ValidationError('Consignment Holds can only be transitioned by the private engine.')
+            raise ValidationError(_('Consignment Holds can only be transitioned by the private engine.'))
         return super().write(vals)
 
     @api.model
@@ -139,7 +139,7 @@ class LoyaltyConsignHold(models.Model):
         )
         dimensions = self.env.cr.fetchall()
         if not dimensions:
-            raise ValidationError('An authorization Hold requires allocations.')
+            raise ValidationError(_('An authorization Hold requires allocations.'))
         card_ids = sorted({row[1] for row in dimensions})
         line_ids = sorted({row[0] for row in dimensions})
         issue_ids = sorted({row[2] for row in dimensions})
@@ -167,7 +167,7 @@ class LoyaltyConsignHold(models.Model):
                 (card_id,),
             )
             if not self.env.cr.fetchone():
-                raise ValidationError('The authorization card no longer exists.')
+                raise ValidationError(_('The authorization card no longer exists.'))
         for line_id in line_ids:
             self.env.cr.execute(
                 '''UPDATE loyalty_consign_line SET write_date = write_date
@@ -175,7 +175,7 @@ class LoyaltyConsignHold(models.Model):
                 (line_id,),
             )
             if not self.env.cr.fetchone():
-                raise ValidationError('The authorization projection no longer exists.')
+                raise ValidationError(_('The authorization projection no longer exists.'))
         self.env.cr.execute(
             '''SELECT id FROM loyalty_consign_hold
                 WHERE id = %s AND state = 'active' AND expires_at > %s
@@ -183,7 +183,7 @@ class LoyaltyConsignHold(models.Model):
             (hold_id, now),
         )
         if not self.env.cr.fetchone():
-            raise ValidationError('Capture or release requires an active unexpired Hold.')
+            raise ValidationError(_('Capture or release requires an active unexpired Hold.'))
         self.env.cr.execute(
             '''SELECT id FROM loyalty_consign_movement
                 WHERE id = ANY(%s)
@@ -191,7 +191,7 @@ class LoyaltyConsignHold(models.Model):
             (issue_ids,),
         )
         if len(self.env.cr.fetchall()) != len(issue_ids):
-            raise ValidationError('An authorization issue movement no longer exists.')
+            raise ValidationError(_('An authorization issue movement no longer exists.'))
         self.env.cr.execute(
             '''SELECT id FROM loyalty_consign_hold_allocation
                 WHERE id = ANY(%s) AND hold_id = %s
@@ -199,7 +199,7 @@ class LoyaltyConsignHold(models.Model):
             (allocation_ids, hold_id),
         )
         if len(self.env.cr.fetchall()) != len(allocation_ids):
-            raise ValidationError('An authorization allocation no longer exists.')
+            raise ValidationError(_('An authorization allocation no longer exists.'))
         hold = self.sudo().browse(hold_id).exists()
         allocations = self.env['loyalty.consign.hold.allocation'].sudo().browse(
             allocation_ids
@@ -225,7 +225,7 @@ class LoyaltyConsignHold(models.Model):
                    or allocation.issue_movement_id not in issues
                    for allocation in allocations)
         ):
-            raise ValidationError('The authorization Hold changed while locking.')
+            raise ValidationError(_('The authorization Hold changed while locking.'))
         return (
             self.browse(hold.ids),
             self.env['loyalty.consign.hold.allocation'].browse(allocations.ids),
@@ -335,7 +335,7 @@ class LoyaltyConsignHold(models.Model):
             self._lock_expiry_candidates(candidate_ids, dimensions, now)
         except _ExpiryCandidateUnavailable as unavailable:
             raise ValidationError(
-                'The expired authorization Hold is currently changing; retry the cart update.'
+                _('The expired authorization Hold is currently changing; retry the cart update.')
             ) from unavailable
         holds = self.sudo().browse(candidate_ids)
         affected = holds.allocation_line_ids.mapped('aggregate_line_id')
@@ -411,11 +411,11 @@ class LoyaltyConsignHold(models.Model):
                 or hold.source_res_id != operation.source_res_id
             ):
                 raise ValidationError(
-                    'Hold operation, company, partner, and source dimensions must match.'
+                    _('Hold operation, company, partner, and source dimensions must match.')
                 )
 
     def unlink(self):
-        raise ValidationError('Consignment Holds are retained for audit and cannot be deleted.')
+        raise ValidationError(_('Consignment Holds are retained for audit and cannot be deleted.'))
 
 
 class LoyaltyConsignHoldAllocation(models.Model):
@@ -458,14 +458,14 @@ class LoyaltyConsignHoldAllocation(models.Model):
     def create(self, vals_list):
         if self.env.context.get(_HOLD_MUTATION_CONTEXT_KEY) is not _HOLD_MUTATION_TOKEN:
             raise ValidationError(
-                'Consignment Hold allocations can only be created by the private engine.'
+                _('Consignment Hold allocations can only be created by the private engine.')
             )
         return super().create(vals_list)
 
     def write(self, vals):
         if self.env.context.get(_HOLD_MUTATION_CONTEXT_KEY) is not _HOLD_MUTATION_TOKEN:
             raise ValidationError(
-                'Consignment Hold allocations can only be changed by the private engine.'
+                _('Consignment Hold allocations can only be changed by the private engine.')
             )
         return super().write(vals)
 
@@ -487,7 +487,7 @@ class LoyaltyConsignHoldAllocation(models.Model):
                 (line.id,),
             )
             if not self.env.cr.fetchone():
-                raise ValidationError('The allocation projection no longer exists.')
+                raise ValidationError(_('The allocation projection no longer exists.'))
         aggregate_lines.invalidate_recordset()
         aggregate_lines._reconcile_projection()
 
@@ -496,9 +496,9 @@ class LoyaltyConsignHoldAllocation(models.Model):
         self, *, hold, line, issue, quantity, exclude_allocation=None,
     ):
         if hold.state != 'active':
-            raise ValidationError('Only an active Hold may receive an allocation.')
+            raise ValidationError(_('Only an active Hold may receive an allocation.'))
         if issue.movement_type != 'issue':
-            raise ValidationError('A Hold allocation must reference an issue movement.')
+            raise ValidationError(_('A Hold allocation must reference an issue movement.'))
         if (
             issue.company_id != hold.company_id
             or issue.partner_id != hold.partner_id
@@ -507,14 +507,14 @@ class LoyaltyConsignHoldAllocation(models.Model):
             or issue.product_id != line.product_id
             or issue.product_uom_id != line.product_uom_id
         ):
-            raise ValidationError('Hold allocation dimensions must match the issue movement.')
+            raise ValidationError(_('Hold allocation dimensions must match the issue movement.'))
         rounded = float_round(
             quantity, precision_rounding=line.product_uom_id.rounding,
         )
         if float_compare(
             rounded, 0.0, precision_rounding=line.product_uom_id.rounding,
         ) <= 0:
-            raise ValidationError('Hold allocation quantity must be positive after rounding.')
+            raise ValidationError(_('Hold allocation quantity must be positive after rounding.'))
         domain = [
             ('issue_movement_id', '=', issue.id),
             ('hold_id.state', '=', 'active'),
@@ -535,7 +535,7 @@ class LoyaltyConsignHoldAllocation(models.Model):
             precision_rounding=line.product_uom_id.rounding,
         ) > 0:
             raise ValidationError(
-                'Active Hold allocations cannot exceed the unused issue quantity.'
+                _('Active Hold allocations cannot exceed the unused issue quantity.')
             )
         available = line.qty_available
         if exclude_allocation and exclude_allocation.hold_id.state == 'active':
@@ -545,7 +545,7 @@ class LoyaltyConsignHoldAllocation(models.Model):
             precision_rounding=line.product_uom_id.rounding,
         ) > 0:
             raise ValidationError(
-                'A Hold allocation cannot exceed authoritative available quantity.'
+                _('A Hold allocation cannot exceed authoritative available quantity.')
             )
         return rounded
 
@@ -555,7 +555,7 @@ class LoyaltyConsignHoldAllocation(models.Model):
         hold = hold.sudo().exists()
         hold.ensure_one()
         if hold.state != 'active' or not plan:
-            raise ValidationError('An active Hold and allocation plan are required.')
+            raise ValidationError(_('An active Hold and allocation plan are required.'))
         vals_list = []
         for item in plan:
             line = self.env['loyalty.consign.line'].sudo().browse(
@@ -577,7 +577,7 @@ class LoyaltyConsignHoldAllocation(models.Model):
                 or issue.company_id != hold.company_id
                 or issue.partner_id != hold.partner_id
             ):
-                raise ValidationError('The prevalidated Hold allocation plan is invalid.')
+                raise ValidationError(_('The prevalidated Hold allocation plan is invalid.'))
             # Retain the Task 4 issue/projection cap as defense in depth. Every
             # row is checked before the first bulk insert, so this cannot make
             # authorization partially visible.
@@ -608,7 +608,7 @@ class LoyaltyConsignHoldAllocation(models.Model):
             vals.get('issue_movement_id')
         ).exists()
         if not hold or not line or not issue:
-            raise ValidationError('Hold, projection, and issue movement are required.')
+            raise ValidationError(_('Hold, projection, and issue movement are required.'))
         hold.ensure_one()
         line.ensure_one()
         issue.ensure_one()
@@ -627,7 +627,7 @@ class LoyaltyConsignHoldAllocation(models.Model):
     def _write_from_engine(self, vals):
         if set(vals) - {'quantity'}:
             raise ValidationError(
-                'Task 4 only permits private Hold allocation quantity repair.'
+                _('Task 4 only permits private Hold allocation quantity repair.')
             )
         allocations = self.sudo().sorted(
             lambda allocation: (
@@ -660,7 +660,7 @@ class LoyaltyConsignHoldAllocation(models.Model):
         for allocation in self:
             movement = allocation.issue_movement_id
             if movement.movement_type != 'issue':
-                raise ValidationError('A Hold allocation must reference an issue movement.')
+                raise ValidationError(_('A Hold allocation must reference an issue movement.'))
             if (
                 movement.company_id != allocation.company_id
                 or movement.partner_id != allocation.hold_id.partner_id
@@ -669,12 +669,12 @@ class LoyaltyConsignHoldAllocation(models.Model):
                 or movement.product_id != allocation.product_id
                 or movement.product_uom_id != allocation.product_uom_id
             ):
-                raise ValidationError('Hold allocation dimensions must match the issue movement.')
+                raise ValidationError(_('Hold allocation dimensions must match the issue movement.'))
             if float_compare(
                 allocation.quantity, 0.0,
                 precision_rounding=allocation.product_uom_id.rounding,
             ) <= 0:
-                raise ValidationError('Hold allocation quantity must be positive after rounding.')
+                raise ValidationError(_('Hold allocation quantity must be positive after rounding.'))
 
     def unlink(self):
-        raise ValidationError('Consignment Hold allocations cannot be deleted.')
+        raise ValidationError(_('Consignment Hold allocations cannot be deleted.'))

@@ -1,0 +1,3089 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_loyalty_consign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: woow_loyalty_consign
+#: model:mail.template,body_html:woow_loyalty_consign.mail_template_consign_card
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Dear <t t-out=\"object.partner_id.name or ''\">Customer</t>,\n"
+"    </p>\n"
+"    <br/>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Your consignment card has been updated. These are the items currently in our keeping:\n"
+"    </p>\n"
+"    <br/>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        <strong>Consignment card number:</strong> <t t-out=\"object.code or ''\">CARD-CODE</t>\n"
+"    </p>\n"
+"    <br/>\n"
+"    <table style=\"width: 100%; border-collapse: collapse; font-size: 13px;\">\n"
+"        <thead>\n"
+"            <tr style=\"background-color: #875A7B; color: white;\">\n"
+"                <th style=\"padding: 8px; text-align: left; border: 1px solid #ddd;\">Item</th>\n"
+"                <th style=\"padding: 8px; text-align: center; border: 1px solid #ddd;\">Available Quantity</th>\n"
+"            </tr>\n"
+"        </thead>\n"
+"        <tbody>\n"
+"            <t t-foreach=\"object._consign_recipient_balance_lines()\" t-as=\"line\">\n"
+"                <tr>\n"
+"                    <td style=\"padding: 8px; border: 1px solid #ddd;\">\n"
+"                        <t t-out=\"line.product_desc or line.product_id.name\">Item name</t>\n"
+"                    </td>\n"
+"                    <td style=\"padding: 8px; text-align: center; border: 1px solid #ddd;\">\n"
+"                        <strong><t t-out=\"line.qty_available\">0</t></strong>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </t>\n"
+"        </tbody>\n"
+"    </table>\n"
+"    <br/>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        If you have any questions, please feel free to contact us.\n"
+"    </p>\n"
+"    <br/>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Thank you for your business!\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        親愛的 <t t-out=\"object.partner_id.name or ''\">客戶</t> 您好，\n"
+"    </p>\n"
+"    <br/>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        您的寄品卡已更新，以下是目前寄存品項：\n"
+"    </p>\n"
+"    <br/>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        <strong>寄品卡號：</strong> <t t-out=\"object.code or ''\">CARD-CODE</t>\n"
+"    </p>\n"
+"    <br/>\n"
+"    <table style=\"width: 100%; border-collapse: collapse; font-size: 13px;\">\n"
+"        <thead>\n"
+"            <tr style=\"background-color: #875A7B; color: white;\">\n"
+"                <th style=\"padding: 8px; text-align: left; border: 1px solid #ddd;\">品項</th>\n"
+"                <th style=\"padding: 8px; text-align: center; border: 1px solid #ddd;\">可用數量</th>\n"
+"            </tr>\n"
+"        </thead>\n"
+"        <tbody>\n"
+"            <t t-foreach=\"object._consign_recipient_balance_lines()\" t-as=\"line\">\n"
+"                <tr>\n"
+"                    <td style=\"padding: 8px; border: 1px solid #ddd;\">\n"
+"                        <t t-out=\"line.product_desc or line.product_id.name\">品項名稱</t>\n"
+"                    </td>\n"
+"                    <td style=\"padding: 8px; text-align: center; border: 1px solid #ddd;\">\n"
+"                        <strong><t t-out=\"line.qty_available\">0</t></strong>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </t>\n"
+"        </tbody>\n"
+"    </table>\n"
+"    <br/>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        如有任何疑問，歡迎隨時與我們聯繫。\n"
+"    </p>\n"
+"    <br/>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        謝謝您的惠顧！\n"
+"    </p>\n"
+"</div>\n"
+"            "
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "<small class=\"text-muted\">Active Items</small>"
+msgstr "<small class=\"text-muted\">有效品項</small>"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "<small class=\"text-muted\">Remaining Amount</small>"
+msgstr "<small class=\"text-muted\">剩餘金額</small>"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "<small class=\"text-muted\">Remaining Quantity</small>"
+msgstr "<small class=\"text-muted\">剩餘數量</small>"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "<strong>Card Number:</strong>"
+msgstr "<strong>卡號：</strong>"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "<strong>Created On:</strong>"
+msgstr "<strong>建立日期：</strong>"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>客戶：</strong>"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "<strong>Program:</strong>"
+msgstr "<strong>方案：</strong>"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "A Hold allocation cannot exceed authoritative available quantity."
+msgstr "保留分配數量不可超過實際可用數量。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "A Hold allocation must reference an issue movement."
+msgstr "保留分配必須對應一筆發放動帳。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_line_card_product_uom_unique
+msgid "A card has only one aggregate projection per product and UoM."
+msgstr "同一張卡的同一產品與計量單位只能有一筆寄品明細。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "A completed refund saga cannot change payment state."
+msgstr "已完成的退款流程不可變更付款狀態。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "A consignment card and product are required."
+msgstr "必須指定寄品卡與產品。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_card.py:0
+msgid "A consignment card with an active Hold cannot be deactivated."
+msgstr "寄品卡仍有有效的保留，無法停用。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid ""
+"A consignment line with an active Hold allocation cannot be cancelled or reversed."
+msgstr "寄品明細仍有有效的保留分配，無法取消或沖回。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "A consignment projection with movements cannot be deleted."
+msgstr "已有動帳的寄品明細無法刪除。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "A consignment redemption document must start in draft."
+msgstr "寄品核銷單建立時必須是草稿。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_redemption_company_submission_uuid_unique
+msgid ""
+"A consignment submission UUID may only create one document per company."
+msgstr "同一公司內，一個提交識別碼只能建立一張核銷單。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "A legacy redemption cannot be matched to unused issue value."
+msgstr "舊有核銷無法對應到尚未使用的發放價值。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "A linked movement cannot exceed its original movement."
+msgstr "關聯動帳的數量不可超過原始動帳。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "A linked movement must preserve its original unit value."
+msgstr "關聯動帳必須沿用原始單位價值。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "A linked outgoing movement exceeds unused issue capacity."
+msgstr "關聯的轉出動帳超過尚未使用的發放數量。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "A projection requires a card and program in one explicit company."
+msgstr "寄品明細的卡片與方案必須屬於同一家明確指定的公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "A projection requires a consignment card with an owner."
+msgstr "寄品明細必須使用已有持有人的寄品卡。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "A redemption document requires at least one line."
+msgstr "核銷單至少需要一筆明細。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "A refund idempotency key is required."
+msgstr "必須提供退款的防重複識別碼。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "A refund reversal movement is invalid for this company."
+msgstr "此退款沖回的動帳不屬於這家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "A refund reversal must name its exact original movement type."
+msgstr "退款沖回必須指定正確的原始動帳類型。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "A refund reversal quantity must be positive."
+msgstr "退款沖回數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_refund_saga_company_idempotency_key_unique
+msgid "A refund saga idempotency key may only be used once per company."
+msgstr "同一公司內，退款流程的防重複識別碼只能使用一次。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "A reversal must reference its original movement."
+msgstr "沖回必須對應原始動帳。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+#: code:addons/woow_loyalty_consign/wizard/consign_redeem_wizard.py:0
+msgid "A service note/reason is required before capture."
+msgstr "核銷前必須填寫服務備註／原因。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+#: code:addons/woow_loyalty_consign/wizard/consign_redeem_wizard.py:0
+msgid "A stable submission UUID is required before capture."
+msgstr "核銷前必須有固定的提交識別碼。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/wizard/consign_adjust_wizard.py:0
+msgid "A stable submission UUID is required."
+msgstr "必須有固定的提交識別碼。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_grant_rule.py:0
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_grant_rule_program_trigger_unique
+msgid ""
+"A trigger product can only be used once in the same consignment program."
+msgstr "同一寄品方案不可重複設定相同的觸發產品。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__access_warning
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__access_warning
+msgid "Access warning"
+msgstr "存取警告"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_needaction
+msgid "Action Needed"
+msgstr "需要採取行動"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_hold__state__active
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_line__state__active
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_search
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_search
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Active"
+msgstr "有效"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Active Hold allocations cannot exceed the unused issue quantity."
+msgstr "有效的保留分配不可超過尚未使用的發放數量。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__consign_active_lines
+msgid "Active Item Count"
+msgstr "有效品項數"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_tree
+msgid "Active Items"
+msgstr "有效品項"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_ids
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_ids
+msgid "Activities"
+msgstr "活動"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_exception_decoration
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "活動異常圖示"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_state
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_state
+msgid "Activity State"
+msgstr "活動狀態"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_type_icon
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "活動類型圖示"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_operation__operation_type__adjust
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_form
+msgid "Adjust"
+msgstr "調整"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_movement__movement_type__adjustment_in
+msgid "Adjustment In"
+msgstr "調整增加"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__operation_id
+msgid "Adjustment Operation"
+msgstr "調整作業"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_movement__movement_type__adjustment_out
+msgid "Adjustment Out"
+msgstr "調整減少"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__quantity
+msgid "Adjustment Quantity"
+msgstr "調整數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__reason
+msgid "Adjustment Reason"
+msgstr "調整原因"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Adjustment consumption exceeds exact FIFO issue capacity."
+msgstr "調整扣減數量超過先進先出可用的發放數量。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Adjustments require an active consignment card with an owner."
+msgstr "只能調整有效且已有持有人的寄品卡。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__aggregate_line_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__aggregate_line_id
+msgid "Aggregate Line"
+msgstr "寄品明細"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__allocation_line_ids
+msgid "Allocation Line"
+msgstr "分配明細"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "An active Hold and allocation plan are required."
+msgstr "必須有有效的保留與分配計畫。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+#: code:addons/woow_loyalty_consign/wizard/consign_adjust_wizard.py:0
+msgid "An adjustment reason is required."
+msgstr "必須填寫調整原因。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "An authorization Hold requires allocations."
+msgstr "授權保留必須有分配明細。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "An authorization allocation no longer exists."
+msgstr "授權的分配明細已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "An authorization dimension changed while the command was locking."
+msgstr "鎖定期間授權內容已變更。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "An authorization issue movement no longer exists."
+msgstr "授權對應的發放動帳已不存在。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_operation_company_idempotency_key_unique
+msgid "An idempotency key may only be used once per company."
+msgstr "同一公司內，防重複識別碼只能使用一次。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid ""
+"An issue with an active Consignment Hold allocation cannot be reversed."
+msgstr "仍有有效保留分配的發放無法沖回。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "An outgoing movement cannot exceed projection availability."
+msgstr "轉出動帳不可超過寄品明細的可用數量。"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_form
+msgid "Are you sure you want to cancel this item? This cannot be undone."
+msgstr "確定要取消此品項嗎？取消後無法恢復。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "At least one positive authorization request is required."
+msgstr "至少需要一筆數量大於零的授權申請。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "At least one positive consignment grant is required."
+msgstr "至少需要一筆數量大於零的寄品授權。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_attachment_count
+msgid "Attachment Count"
+msgstr "附件數目"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__authorization_operation_id
+msgid "Authorization Operation"
+msgstr "授權作業"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Authorization quantity must be positive after UoM rounding."
+msgstr "依計量單位進位後，授權數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Authorization requests cannot provide price or issue movement data."
+msgstr "授權申請不可自帶價格或發放動帳資料。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Authorization requires an active consignment card."
+msgstr "授權需要有效的寄品卡。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Authorization requires an active consignment program."
+msgstr "授權需要有效的寄品方案。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_operation__operation_type__authorize
+msgid "Authorize"
+msgstr "授權"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__qty_available
+msgid "Available"
+msgstr "可用數量"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Available Amount"
+msgstr "可用金額"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__qty_available
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__qty_available
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Available Quantity"
+msgstr "可用數量"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_search
+msgid "By Card"
+msgstr "依卡片"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_search
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_search
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_search
+msgid "By Customer"
+msgstr "依客戶"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_search
+msgid "By Date"
+msgstr "依日期"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_search
+msgid "By Item"
+msgstr "依品項"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_search
+msgid "By Program"
+msgstr "依方案"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_search
+msgid "By Service Staff"
+msgstr "依服務人員"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.consign_adjust_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.consign_redeem_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__is_cancelled
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_line__state__cancelled
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_refund_saga__state__cancel
+msgid "Cancelled"
+msgstr "已取消"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_operation__operation_type__capture
+msgid "Capture"
+msgstr "扣帳"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__capture_operation_id
+msgid "Capture Operation"
+msgstr "扣帳作業"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Capture or release requires an active Hold."
+msgstr "只有有效的保留才能扣帳或釋放。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Capture or release requires an active unexpired Hold."
+msgstr "只有有效且未逾期的保留才能扣帳或釋放。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Capture or release requires an unexpired Hold."
+msgstr "只有未逾期的保留才能扣帳或釋放。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_hold__state__captured
+msgid "Captured"
+msgstr "已扣帳"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__captured_at
+msgid "Captured At"
+msgstr "扣帳時間"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__card_id
+msgid "Card"
+msgstr "卡片"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__cash_amount
+msgid "Cash Amount"
+msgstr "現金金額"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__entitlement_uom_category_id
+msgid "Category"
+msgstr "類別"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__child_transaction_model
+msgid "Child Transaction Model"
+msgstr "子交易模型"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__child_transaction_name
+msgid "Child Transaction Name"
+msgstr "子交易名稱"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__child_transaction_res_id
+msgid "Child Transaction Res"
+msgstr "子交易紀錄"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_card_token__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation_token__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__company_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__completed_at
+msgid "Completed At"
+msgstr "完成時間"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Completed redemption audit lines are immutable."
+msgstr "已完成的核銷明細不可修改。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Completed redemption audit lines cannot be deleted."
+msgstr "已完成的核銷明細無法刪除。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Completed redemption audit records are immutable."
+msgstr "已完成的核銷單不可修改。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Completed redemption audit records cannot be deleted."
+msgstr "已完成的核銷單無法刪除。"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.consign_adjust_wizard_view_form
+msgid "Confirm Adjustment"
+msgstr "確認調整"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.consign_redeem_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_form
+msgid "Confirm Redemption"
+msgstr "確認核銷"
+
+#. module: woow_loyalty_consign
+#: model:res.groups,name:woow_loyalty_consign.group_consign_manager
+msgid "Consign Manager"
+msgstr "寄品管理員"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_sale_order_line__is_consigned
+msgid "Consigned"
+msgstr "已寄品"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Consigned Items"
+msgstr "寄存品項明細"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.sale_order_view_form_consign
+msgid "Consignment"
+msgstr "寄品"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_card.py:0
+#: code:addons/woow_loyalty_consign/wizard/consign_adjust_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.consign_adjust_wizard_view_form
+msgid "Consignment Adjustment"
+msgstr "寄品調整"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_consign_adjust_wizard
+msgid "Consignment Adjustment Wizard"
+msgstr "寄品調整精靈"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_hold
+msgid "Consignment Authorization Hold"
+msgstr "寄品授權保留"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__card_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__card_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__card_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__card_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__card_id
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_program__program_type__consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Consignment Card"
+msgstr "寄品卡"
+
+#. module: woow_loyalty_consign
+#: model:mail.template,name:woow_loyalty_consign.mail_template_consign_card
+msgid "Consignment Card - Deposit Notification"
+msgstr "寄品卡 - 存入通知"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_program__consign_card_count
+msgid "Consignment Card Count"
+msgstr "寄品卡數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_card_token
+msgid "Consignment Card Creation Token"
+msgstr "寄品卡建立權杖"
+
+#. module: woow_loyalty_consign
+#: model:ir.actions.report,name:woow_loyalty_consign.action_report_consign_card
+msgid "Consignment Card Report"
+msgstr "寄品卡報表"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_program.py:0
+#: code:addons/woow_loyalty_consign/models/res_partner.py:0
+#: model:ir.actions.act_window,name:woow_loyalty_consign.loyalty_card_consign_action
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_res_partner__consign_card_count
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_res_users__consign_card_count
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_form
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.res_partner_view_form_consign
+msgid "Consignment Cards"
+msgstr "寄品卡"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_grant_line
+msgid "Consignment Grant Entitlement"
+msgstr "寄品授權品項"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_grant_rule
+msgid "Consignment Grant Rule"
+msgstr "寄品授權規則"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_program__consign_grant_rule_ids
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_form
+msgid "Consignment Grant Rules"
+msgstr "寄品授權規則"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_hold_allocation
+msgid "Consignment Hold FIFO Allocation"
+msgstr "寄品保留先進先出分配"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid ""
+"Consignment Hold allocations can only be changed by the private engine."
+msgstr "寄品保留分配只能由系統內部引擎變更。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid ""
+"Consignment Hold allocations can only be created by the private engine."
+msgstr "寄品保留分配只能由系統內部引擎建立。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Consignment Hold allocations cannot be deleted."
+msgstr "寄品保留分配無法刪除。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Consignment Holds are retained for audit and cannot be deleted."
+msgstr "寄品保留須留存供稽核，無法刪除。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Consignment Holds can only be created by the private engine."
+msgstr "寄品保留只能由系統內部引擎建立。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Consignment Holds can only be transitioned by the private engine."
+msgstr "寄品保留的狀態只能由系統內部引擎變更。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_line
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__consign_line_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__consign_line_id
+msgid "Consignment Line"
+msgstr "寄品明細"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_sale_order__consign_line_count
+msgid "Consignment Line Count"
+msgstr "寄品筆數"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/sale_order.py:0
+#: model:ir.actions.act_window,name:woow_loyalty_consign.loyalty_consign_line_action
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__consign_line_ids
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_sale_order__consign_line_ids
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_form
+msgid "Consignment Lines"
+msgstr "寄品明細"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_card.py:0
+#: code:addons/woow_loyalty_consign/models/sale_order.py:0
+#: model:ir.actions.act_window,name:woow_loyalty_consign.loyalty_consign_movement_action
+msgid "Consignment Movements"
+msgstr "寄品動帳"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_operation_token
+msgid "Consignment Operation Idempotency Token"
+msgstr "寄品作業防重複權杖"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_operation
+msgid "Consignment Operation Journal"
+msgstr "寄品作業日誌"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__program_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__program_id
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_form
+msgid "Consignment Program"
+msgstr "寄品方案"
+
+#. module: woow_loyalty_consign
+#: model:ir.actions.act_window,name:woow_loyalty_consign.loyalty_program_consign_action
+#: model:ir.ui.menu,name:woow_loyalty_consign.menu_consign_root
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_list
+msgid "Consignment Programs"
+msgstr "寄品方案"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_card.py:0
+#: model:product.template,name:woow_loyalty_consign.consign_redemption_product_product_template
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.consign_redeem_wizard_view_form
+msgid "Consignment Redemption"
+msgstr "寄品核銷"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_redemption
+msgid "Consignment Redemption Document"
+msgstr "寄品核銷單"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_redemption_line
+msgid "Consignment Redemption Line"
+msgstr "寄品核銷明細"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_consign_redeem_wizard
+msgid "Consignment Redemption Wizard"
+msgstr "寄品核銷精靈"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_consign_redeem_wizard_line
+msgid "Consignment Redemption Wizard Line"
+msgstr "寄品核銷精靈明細"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_refund_saga
+msgid "Consignment Refund Saga"
+msgstr "寄品退款流程"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_program__consign_trigger_product_ids
+msgid "Consignment Trigger Products"
+msgstr "寄品觸發產品"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_form
+msgid "Consignment Value"
+msgstr "寄品現值"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.actions.act_window,help:woow_loyalty_consign.loyalty_card_consign_action
+msgid ""
+"Consignment cards are created automatically when a sales order is confirmed."
+msgstr "寄品卡會在銷售訂單確認時自動建立。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "Consignment operation journals cannot be deleted."
+msgstr "寄品作業日誌無法刪除。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "Consignment operations can only be completed by the private engine."
+msgstr "寄品作業只能由系統內部引擎完成。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "Consignment operations can only be created by the private engine."
+msgstr "寄品作業只能由系統內部引擎建立。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid ""
+"Consignment projections are read-only and are rebuilt from the ledger."
+msgstr "寄品明細是唯讀的，會依動帳重新計算。"
+
+#. module: woow_loyalty_consign
+#: model:ir.actions.server,name:woow_loyalty_consign.ir_cron_expire_consign_holds_ir_actions_server
+msgid "Consignment: Expire authorization Holds"
+msgstr "寄品：將逾期的授權保留設為過期"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_res_partner
+msgid "Contact"
+msgstr "聯絡人"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_grant_line__entitlement_uom_category_id
+msgid ""
+"Conversion between Units of Measure can only occur if they belong to the same category. The conversion will be made based on the ratios."
+msgstr "計量單位轉換只能在同一個類型之間進行。轉換根據比例。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__coverage_snapshot
+msgid "Coverage Snapshot"
+msgstr "抵扣內容快照"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.actions.act_window,help:woow_loyalty_consign.loyalty_program_consign_action
+msgid "Create your first consignment program"
+msgstr "建立您的第一個寄品方案"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_tree
+msgid "Created On"
+msgstr "建立日期"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_card_token__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation_token__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__create_uid
+msgid "Created by"
+msgstr "建立人員"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_card_token__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation_token__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__create_date
+msgid "Created on"
+msgstr "建立於"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__currency_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__currency_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__currency_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__currency_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__currency_id
+msgid "Currency"
+msgstr "貨幣"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__partner_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__partner_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__partner_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__partner_id
+msgid "Customer"
+msgstr "客戶"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_card__access_url
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__access_url
+msgid "Customer Portal URL"
+msgstr "客戶網站入口網址"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_form
+msgid "Date"
+msgstr "日期"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_line__state__depleted
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_search
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Depleted"
+msgstr "已用完"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__date_deposited
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Deposit Date"
+msgstr "存入日期"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__amount_deposited
+msgid "Deposited Amount"
+msgstr "存入金額"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__qty_deposited
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Deposited Quantity"
+msgstr "存入數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_card_token__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation_token__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__display_name
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_operation__state__done
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_redemption__state__done
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_refund_saga__state__done
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_search
+msgid "Done"
+msgstr "已完成"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.consign_redeem_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_form
+msgid "Dosage, practitioner, notes..."
+msgstr "施打劑量、操作師、備註..."
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__service_note
+msgid "Dosage, practitioner, reason for redemption"
+msgstr "施打劑量、操作師、核銷原因"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_redemption__state__draft
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_refund_saga__state__draft
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_search
+msgid "Draft"
+msgstr "草稿"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_form
+msgid ""
+"Each trigger product uses one grant rule; the purchased quantity multiplies every granted item of the rule."
+msgstr "每個觸發產品使用一條授權規則；購買數量會倍增規則內的所有授權品項。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_refund_saga__state__error
+msgid "Error"
+msgstr "錯誤"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__error_code
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__error_code
+msgid "Error Code"
+msgstr "錯誤代碼"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__error_message
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__error_message
+msgid "Error Message"
+msgstr "錯誤訊息"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__error_metadata
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__error_metadata
+msgid "Error Metadata"
+msgstr "錯誤附加資訊"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__error_name
+msgid "Error Name"
+msgstr "錯誤名稱"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Every authorization quantity must be positive before aggregation."
+msgstr "每筆授權數量在加總前都必須大於零。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Every authorization request must be a normalized mapping."
+msgstr "每筆授權申請的格式都必須正確。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Every consignment grant must be a normalized mapping."
+msgstr "每筆寄品授權的格式都必須正確。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_grant_rule.py:0
+msgid "Every consignment grant rule needs at least one granted item."
+msgstr "每個寄品授權規則至少需要一個授權品項。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Every grant source must belong to the exact issue customer."
+msgstr "每筆授權來源都必須屬於發放的客戶。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Every grant source must belong to the exact operation company."
+msgstr "每筆授權來源都必須屬於作業的公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Every redemption line must belong to the document card."
+msgstr "每筆核銷明細都必須屬於核銷單上的寄品卡。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "Every refund reversal must be a mapping."
+msgstr "每筆退款沖回的格式都必須正確。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_hold__state__expired
+msgid "Expired"
+msgstr "已過期"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__expired_at
+msgid "Expired At"
+msgstr "過期時間"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__expires_at
+msgid "Expires At"
+msgstr "到期時間"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.consign_adjust_wizard_view_form
+msgid "Explain the reason for the adjustment..."
+msgstr "請說明調整原因..."
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_operation__state__failed
+msgid "Failed"
+msgstr "失敗"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_follower_ids
+msgid "Followers"
+msgstr "關注人"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "關注人（業務夥伴）"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_card__activity_type_icon
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font awesome 圖示，例如，fa-task"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__rule_id
+msgid "Grant Rule"
+msgstr "授權規則"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_form
+msgid "Grant Rules"
+msgstr "授權規則"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Grant quantity must be positive after UoM rounding."
+msgstr "依計量單位進位後，授權數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_grant_rule.py:0
+msgid "Grant rules can only belong to a consignment program."
+msgstr "授權規則只能屬於寄品方案。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Grant source and source_line must identify the same record."
+msgstr "授權的來源與來源明細必須是同一筆紀錄。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__grant_line_ids
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_form
+msgid "Granted Items"
+msgstr "授權品項"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__entitlement_product_id
+msgid "Granted Product"
+msgstr "授權產品"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__quantity
+msgid "Granted Quantity"
+msgstr "授權數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__has_message
+msgid "Has Message"
+msgstr "有訊息"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_search
+msgid "Has Remaining"
+msgstr "有剩餘"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__hold_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__hold_ids
+msgid "Hold"
+msgstr "保留"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__hold_allocation_ids
+msgid "Hold Allocation"
+msgstr "保留分配"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Hold allocation dimensions must match the issue movement."
+msgstr "保留分配的內容必須與發放動帳一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Hold allocation quantity must be positive after rounding."
+msgstr "進位後，保留分配數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_hold_allocation_quantity_positive
+msgid "Hold allocation quantity must be positive."
+msgstr "保留分配數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Hold operation, company, partner, and source dimensions must match."
+msgstr "保留的作業、公司、客戶與來源必須一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Hold, projection, and issue movement are required."
+msgstr "必須提供保留、寄品明細與發放動帳。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_card_token__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation_token__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__id
+msgid "ID"
+msgstr "識別號"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_exception_icon
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_exception_icon
+msgid "Icon"
+msgstr "圖示"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_card__activity_exception_icon
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "用於指示異常活動的圖示。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__idempotency_key
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__idempotency_key
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__idempotency_key
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation_token__idempotency_key
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__idempotency_key
+msgid "Idempotency Key"
+msgstr "防重複識別碼"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "勾選代表有新訊息需要您留意。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__message_has_error
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "勾選代表有訊息發生傳送錯誤。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_movement
+msgid "Immutable Consignment Movement"
+msgstr "寄品動帳（不可修改）"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_movement_view_form
+msgid "Immutable Product Snapshot"
+msgstr "產品快照（不可修改）"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "Incremental consignment counters are no longer supported."
+msgstr "已不再支援直接累加寄品數量。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Invalid consignment redemption state."
+msgstr "寄品核銷單的狀態無效。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__is_consign
+msgid "Is Consignment Card"
+msgstr "是寄品卡"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_is_follower
+msgid "Is Follower"
+msgstr "是關注人"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_movement__movement_type__issue
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_operation__operation_type__issue
+msgid "Issue"
+msgstr "發放"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__issue_movement_id
+msgid "Issue Movement"
+msgstr "發放動帳"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_movement__movement_type__issue_reversal
+msgid "Issue Reversal"
+msgstr "發放沖回"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__qty_issued
+msgid "Issued"
+msgstr "已發放"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Issues require an active consignment program."
+msgstr "發放需要有效的寄品方案。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__product_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__product_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__product_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__product_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__product_id
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Item"
+msgstr "品項"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__product_desc
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__product_desc
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__product_desc
+msgid "Item Description"
+msgstr "品項說明"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_form
+msgid "Item Information"
+msgstr "品項資訊"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_program.py:0
+msgid "Items"
+msgstr "品項"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_account_move
+msgid "Journal Entry"
+msgstr "日記賬記項"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_card_token__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation_token__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__write_uid
+msgid "Last Updated by"
+msgstr "最後更新者"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_card_token__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation_token__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__write_date
+msgid "Last Updated on"
+msgstr "最後更新於"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__consign_movement_ids
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__movement_ids
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__movement_ids
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_form
+msgid "Ledger Movements"
+msgstr "動帳紀錄"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Legacy redemption reversal exceeds its original quantity."
+msgstr "舊有核銷的沖回數量超過原始數量。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Legacy redemption value cannot be reconciled to exact FIFO issues."
+msgstr "舊有核銷的價值無法與先進先出的發放對應。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Lines cannot be added to a completed redemption audit."
+msgstr "已完成的核銷單不可再新增明細。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Linked issue consumption exceeds the unreversed issue quantity."
+msgstr "關聯的扣減數量超過尚未沖回的發放數量。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Linked movements must preserve all original dimensions."
+msgstr "關聯動帳的內容必須與原始動帳完全一致。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__lot_id
+msgid "Lot Number"
+msgstr "批號"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__lot_snapshot
+msgid "Lot Snapshot"
+msgstr "批號快照"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_card
+msgid "Loyalty Card"
+msgstr "會員卡"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_program
+msgid "Loyalty Program"
+msgstr "會員計劃"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_movement__source_channel__manual
+msgid "Manual"
+msgstr "手動"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Manual redemption requires an active consignment card."
+msgstr "手動核銷需要有效的寄品卡。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_has_error
+msgid "Message Delivery error"
+msgstr "訊息遞送錯誤"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_ids
+msgid "Messages"
+msgstr "訊息"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_movement__source_channel__migration
+msgid "Migration"
+msgstr "資料移轉"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__movement_ids
+msgid "Movement"
+msgstr "動帳"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__consign_movement_count
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_sale_order__consign_source_movement_count
+msgid "Movement Count"
+msgstr "動帳筆數"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__movement_type
+msgid "Movement Type"
+msgstr "動帳類型"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Movement quantity must be positive after UoM rounding."
+msgstr "依計量單位進位後，動帳數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_movement_quantity_positive
+msgid "Movement quantity must be positive."
+msgstr "動帳數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_form
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.sale_order_view_form_consign
+msgid "Movements"
+msgstr "動帳"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Movements can only be appended through the private ledger interface."
+msgstr "動帳只能透過系統內部介面新增。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Movements require a card and program in one explicit company."
+msgstr "動帳的卡片與方案必須屬於同一家明確指定的公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Movements require an active consignment card."
+msgstr "動帳需要有效的寄品卡。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid ""
+"Multiple active consignment cards already exist for this customer and program."
+msgstr "此客戶在這個方案已有多張有效的寄品卡。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__my_activity_date_deadline
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "我的活動截止時間"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "New redemption movements must reference an exact issue movement."
+msgstr "新的核銷動帳必須對應明確的發放動帳。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_calendar_event_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "下一個活動日曆事件"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_date_deadline
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "下一活動截止日期"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_summary
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_summary
+msgid "Next Activity Summary"
+msgstr "下一活動摘要"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_type_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_type_id
+msgid "Next Activity Type"
+msgstr "下一活動類型"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__next_retry_at
+msgid "Next Retry At"
+msgstr "下次重試時間"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.actions.act_window,help:woow_loyalty_consign.loyalty_card_consign_action
+msgid "No consignment cards yet"
+msgstr "目前沒有寄品卡"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.actions.act_window,help:woow_loyalty_consign.loyalty_consign_line_action
+msgid "No consignment lines yet"
+msgstr "目前沒有寄品明細"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.actions.act_window,help:woow_loyalty_consign.loyalty_consign_redemption_action
+msgid "No redemption records yet"
+msgstr "目前沒有核銷紀錄"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__note
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__note
+msgid "Note"
+msgstr "備註"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_needaction_counter
+msgid "Number of Actions"
+msgstr "動作數量"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_list
+msgid "Number of Consignment Cards"
+msgstr "寄品卡數"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_has_error_counter
+msgid "Number of errors"
+msgstr "錯誤數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "需要採取行動的訊息數目"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "有發送錯誤的郵件數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__occurred_at
+msgid "Occurred At"
+msgstr "發生時間"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__qty_on_hold
+msgid "On Hold"
+msgstr "保留中"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "Only Consign Managers may cancel consignment lines."
+msgstr "只有寄品管理員可以取消寄品明細。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/wizard/consign_adjust_wizard.py:0
+msgid "Only Consign Managers may execute manual adjustments."
+msgstr "只有寄品管理員可以執行手動調整。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Only Consign Managers may execute manual consignment adjustments."
+msgstr "只有寄品管理員可以執行手動寄品調整。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_card.py:0
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Only Consign Managers may execute manual consignment commands."
+msgstr "只有寄品管理員可以執行手動寄品作業。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/wizard/consign_redeem_wizard.py:0
+msgid "Only Consign Managers may execute manual redemptions."
+msgstr "只有寄品管理員可以執行手動核銷。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "Only Consign Managers may repair consignment projections."
+msgstr "只有寄品管理員可以修復寄品明細。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "Only Sales managers may create consignment projections."
+msgstr "只有銷售管理員可以建立寄品明細。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "Only a pending consignment command can be completed."
+msgstr "只有待處理的寄品作業可以完成。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Only an active Hold may receive an allocation."
+msgstr "只有有效的保留可以加入分配。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_program.py:0
+msgid "Only consignment programs can have consignment grant rules."
+msgstr "只有寄品方案可以設定寄品授權規則。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_card_token_company_program_partner_unique
+msgid ""
+"Only one card creation token is allowed per company, program, and partner."
+msgstr "每個公司、方案與客戶只能有一個寄品卡建立權杖。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_operation_token_company_idempotency_key_unique
+msgid "Only one durable token is allowed per company and command key."
+msgstr "每個公司與作業識別碼只能有一個權杖。"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_movement_view_form
+msgid "Open Source"
+msgstr "開啟來源"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__operation_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__operation_id
+msgid "Operation"
+msgstr "作業"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__operation_type
+msgid "Operation Type"
+msgstr "作業類型"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__original_movement_id
+msgid "Original Movement"
+msgstr "原始動帳"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_card_token__partner_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__partner_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__partner_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__partner_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__partner_id
+msgid "Partner"
+msgstr "客戶"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__payload_hash
+msgid "Payload Hash"
+msgstr "內容雜湊值"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__payload_json
+msgid "Payload Json"
+msgstr "內容 (JSON)"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_operation__state__pending
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_refund_saga__state__pending
+msgid "Pending"
+msgstr "待處理"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__access_url
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__access_url
+msgid "Portal Access URL"
+msgstr "網站入口訪問網址"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Posted consignment movements are immutable."
+msgstr "已過帳的寄品動帳不可修改。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Posted consignment movements cannot be deleted."
+msgstr "已過帳的寄品動帳無法刪除。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_line__qty_remaining
+msgid "Posted movement balance before active Hold allocations."
+msgstr "已過帳動帳的餘額，尚未扣除有效的保留分配。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_loyalty_consign_engine
+msgid "Private Consignment Entitlement Engine"
+msgstr "寄品權益內部引擎"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__product_id
+msgid "Product"
+msgstr "商品"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__product_desc_snapshot
+msgid "Product Desc Snapshot"
+msgstr "品項說明快照"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__product_uom_id
+msgid "Product Uom"
+msgstr "計量單位"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_card_token__program_id
+msgid "Program"
+msgstr "方案"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_list
+msgid "Program Name"
+msgstr "計劃名稱"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_program__program_type
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_list
+msgid "Program Type"
+msgstr "計劃類型"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "Projection %(projection)s is inconsistent in %(field)s."
+msgstr "寄品明細 %(projection)s 的 %(field)s 不一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "Projection schema backfill is only allowed in versioned migration."
+msgstr "寄品明細的結構補寫只能在版本升級時執行。"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_form
+msgid "Quantities and Amounts"
+msgstr "數量與金額"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__quantity
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__quantity
+msgid "Quantity"
+msgstr "數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__qty_redeemed
+msgid "Quantity for This Redemption"
+msgstr "本次核銷數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__qty_to_redeem
+msgid "Quantity to Redeem"
+msgstr "核銷數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__rating_ids
+msgid "Ratings"
+msgstr "評分"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_movement__movement_type__redeem
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_form
+msgid "Redeem"
+msgstr "核銷"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_movement__movement_type__redeem_reversal
+msgid "Redeem Reversal"
+msgstr "核銷沖回"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Redeemed"
+msgstr "已核銷"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__qty_redeemed
+msgid "Redeemed Quantity"
+msgstr "已核銷數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__date_redemption
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__date_redemption
+msgid "Redemption Date"
+msgstr "核銷日期"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/wizard/consign_redeem_wizard.py:0
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__redemption_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__redemption_id
+msgid "Redemption Document"
+msgstr "核銷單"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__line_ids
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__line_ids
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_form
+msgid "Redemption Lines"
+msgstr "核銷明細"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__name
+msgid "Redemption Number"
+msgstr "核銷單號"
+
+#. module: woow_loyalty_consign
+#: model:ir.actions.act_window,name:woow_loyalty_consign.loyalty_consign_redemption_action
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__consign_redemption_ids
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__redemption_line_ids
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_form
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_form
+msgid "Redemption Records"
+msgstr "核銷紀錄"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "Redemption document %(name)s is done: %(count)s item(s) redeemed."
+msgstr "核銷單 %(name)s 已完成，共核銷 %(count)s 筆品項。"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.actions.act_window,help:woow_loyalty_consign.loyalty_consign_redemption_action
+msgid ""
+"Redemption records are created automatically when consigned items are redeemed."
+msgstr "核銷紀錄會在核銷寄品時自動建立。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_refund_saga_cash_amount_nonnegative
+msgid "Refund cash amount cannot be negative."
+msgstr "退款現金金額不可為負數。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "Refund sagas are retained for audit and cannot be deleted."
+msgstr "退款流程須留存供稽核，無法刪除。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_operation__operation_type__release
+msgid "Release"
+msgstr "釋放"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_hold__state__released
+msgid "Released"
+msgstr "已釋放"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__released_at
+msgid "Released At"
+msgstr "釋放時間"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_tree
+msgid "Remaining Amount"
+msgstr "剩餘金額"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__amount_remaining
+msgid "Remaining Amount (excluding holds)"
+msgstr "剩餘金額（不含保留）"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_tree
+msgid "Remaining Quantity"
+msgstr "剩餘數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__qty_remaining
+msgid "Remaining Quantity (excluding holds)"
+msgstr "剩餘數量（不含保留）"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_form
+msgid "Repair Projection from Movements"
+msgstr "依動帳修復投影"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__requested_payload
+msgid "Requested Payload"
+msgstr "申請內容"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_card_consign_view_form
+msgid "Resend Notification"
+msgstr "重寄通知"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__activity_user_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__activity_user_id
+msgid "Responsible User"
+msgstr "責任使用者"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__result_json
+msgid "Result Json"
+msgstr "結果 (JSON)"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__retry_count
+msgid "Retry Count"
+msgstr "重試次數"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_refund_saga_retry_count_nonnegative
+msgid "Retry count cannot be negative."
+msgstr "重試次數不可為負數。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__reversal_operation_id
+msgid "Reversal Operation"
+msgstr "沖回作業"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "Reversal quantity must be positive after UoM rounding."
+msgstr "依計量單位進位後，沖回數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_operation__operation_type__reverse
+msgid "Reverse"
+msgstr "沖回"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__qty_reversed
+msgid "Reversed"
+msgstr "已沖回"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__qty_revoked
+msgid "Revoked"
+msgstr "已撤銷"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "簡訊發送錯誤"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields.selection,name:woow_loyalty_consign.selection__loyalty_consign_movement__source_channel__sale
+msgid "Sales"
+msgstr "銷售"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_sale_order
+msgid "Sales Order"
+msgstr "銷售訂單"
+
+#. module: woow_loyalty_consign
+#: model:ir.model,name:woow_loyalty_consign.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "銷售訂單資料行"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__access_token
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__access_token
+msgid "Security Token"
+msgstr "安全金鑰"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/wizard/consign_redeem_wizard.py:0
+msgid "Select at least one item to redeem."
+msgstr "請至少勾選一筆品項進行核銷。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__selected
+msgid "Selected"
+msgstr "勾選"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__service_note
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__service_note
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_redemption_view_form
+msgid "Service Note"
+msgstr "服務備註"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__staff_user_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__staff_user_id
+msgid "Service Staff"
+msgstr "服務人員"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_line_view_form
+msgid "Source"
+msgstr "來源"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__source_channel
+msgid "Source Channel"
+msgstr "來源管道"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__source_model
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__source_model
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__source_model
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__source_model
+msgid "Source Model"
+msgstr "來源模型"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_sale_order__consign_source_movement_ids
+msgid "Source Movements"
+msgstr "來源動帳"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__source_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__source_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__source_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__source_name
+msgid "Source Name"
+msgstr "來源名稱"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__sale_order_id
+msgid "Source Order"
+msgstr "來源訂單"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__sale_line_id
+msgid "Source Order Line"
+msgstr "來源訂單行"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__source_res_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__source_res_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__source_res_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__source_res_id
+msgid "Source Res"
+msgstr "來源紀錄"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_consign_movement_view_form
+msgid "Source Snapshot"
+msgstr "來源快照"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "Source unavailable"
+msgstr "無法開啟來源"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__state
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_operation__state
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__state
+msgid "State"
+msgstr "狀態"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__state
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__state
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Status"
+msgstr "狀態"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_card__activity_state
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"根據活動的狀態 \n"
+" 逾期：已經超過截止日期 \n"
+" 現今：活動日期是當天 \n"
+" 計劃：未來活動。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__storage_note
+msgid "Storage Note"
+msgstr "儲位備註"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__storage_snapshot
+msgid "Storage Snapshot"
+msgstr "儲位快照"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__submission_uuid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard__submission_uuid
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__submission_uuid
+msgid "Submission UUID"
+msgstr "提交識別碼 (UUID)"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__subtotal
+msgid "Subtotal"
+msgstr "小計"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "Task 4 only permits private Hold allocation quantity repair."
+msgstr "只允許由系統內部修復保留分配的數量。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_refund_saga__tax_basis_snapshot
+msgid "Tax Basis Snapshot"
+msgstr "稅基快照"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The %(label)s is required and must exist."
+msgstr "必須指定存在的%(label)s。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_hold_source_res_id_positive
+msgid "The Hold source must be valid."
+msgstr "保留的來源必須有效。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The adjustment card and source must belong to one exact company."
+msgstr "調整的寄品卡與來源必須屬於同一家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The adjustment card no longer exists."
+msgstr "要調整的寄品卡已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The adjustment dimensions changed while the command was locking."
+msgstr "鎖定期間調整內容已變更。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The adjustment product and UoM must have the same category."
+msgstr "調整的產品與計量單位必須屬於相同類別。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The adjustment product belongs to another company."
+msgstr "要調整的產品屬於另一家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The adjustment quantity cannot be zero after UoM rounding."
+msgstr "依計量單位進位後，調整數量不可為零。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The adjustment source company is not allowed for this user."
+msgstr "此使用者無權使用調整來源的公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The aggregate line belongs to another company."
+msgstr "此寄品明細屬於另一家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The aggregate line partner must match its card."
+msgstr "寄品明細的客戶必須與寄品卡一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The aggregate line program must match its card."
+msgstr "寄品明細的方案必須與寄品卡一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "The allocation projection no longer exists."
+msgstr "分配對應的寄品明細已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "The authorization Hold changed while locking."
+msgstr "鎖定期間授權保留已變更。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid ""
+"The authorization Hold must match the exact source, company, and customer."
+msgstr "授權保留必須與來源、公司及客戶完全一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "The authorization card no longer exists."
+msgstr "要授權的寄品卡已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The authorization card or product no longer exists."
+msgstr "要授權的寄品卡或產品已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The authorization product and UoM must have the same category."
+msgstr "授權的產品與計量單位必須屬於相同類別。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The authorization product belongs to another company."
+msgstr "要授權的產品屬於另一家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "The authorization projection no longer exists."
+msgstr "要授權的寄品明細已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The authorization request cannot be allocated to exact FIFO issues."
+msgstr "授權申請無法依先進先出分配到發放紀錄。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The authorization request exceeds authoritative available quantity."
+msgstr "授權申請超過實際可用數量。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The authorization source customer does not match the exact customer."
+msgstr "授權來源的客戶與指定的客戶不一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The authorization source must belong to an explicit company."
+msgstr "授權來源必須屬於明確指定的公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "The canonical payload hash must be SHA-256."
+msgstr "內容雜湊值必須是 SHA-256。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The card and program must belong to the exact authorization company."
+msgstr "寄品卡與方案必須屬於授權的公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The card creation serialization token is unavailable."
+msgstr "無法取得寄品卡建立權杖。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_card.py:0
+msgid "The consignment card no longer exists."
+msgstr "此寄品卡已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The consignment card owner must match the exact customer."
+msgstr "寄品卡持有人必須是指定的客戶。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The consignment program must belong to the exact source company."
+msgstr "寄品方案必須屬於來源的公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "The consignment projection UoM must exist."
+msgstr "寄品明細的計量單位必須存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The consignment projection no longer exists."
+msgstr "此寄品明細已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The customer belongs to another company."
+msgstr "此客戶屬於另一家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "The deposited quantity must be greater than 0."
+msgstr "存入數量必須大於 0。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The exact card, product variant, and base UoM projection is missing."
+msgstr "找不到與寄品卡、產品款式及基本計量單位相符的寄品明細。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The exact card, product, and base UoM projection is missing."
+msgstr "找不到與寄品卡、產品及基本計量單位相符的寄品明細。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid ""
+"The expired authorization Hold is currently changing; retry the cart update."
+msgstr "已逾期的授權保留正在變更，請重新更新購物車。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The grant product and UoM must have the same category."
+msgstr "授權的產品與計量單位必須屬於相同類別。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The grant product belongs to another company."
+msgstr "授權的產品屬於另一家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The grant source channel is invalid."
+msgstr "授權的來源管道無效。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_grant_line.py:0
+msgid ""
+"The granted product \"%(product)s\" and the unit of measure \"%(uom)s\" must have the same category."
+msgstr "授權產品「%(product)s」與計量單位「%(uom)s」的類別必須相同。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_grant_line.py:0
+msgid ""
+"The granted quantity must be greater than zero at the precision of \"%(uom)s\"."
+msgstr "授權數量必須依「%(uom)s」的精度大於零。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_grant_line.py:0
+msgid "The granted quantity must be greater than zero."
+msgstr "授權數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "The idempotency key is required."
+msgstr "必須提供防重複識別碼。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "The idempotency key was already used with a different payload."
+msgstr "此防重複識別碼已用於不同的內容。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The issue source must belong to an explicit company."
+msgstr "發放來源必須屬於明確指定的公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "The item and its unit of measure must belong to the same category."
+msgstr "品項與計量單位必須屬於相同類別。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The movement dimensions do not match the pending operation."
+msgstr "動帳內容與待處理的作業不一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The movement product belongs to another company."
+msgstr "動帳的產品屬於另一家公司。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_movement_source_res_id_positive
+msgid "The movement source record must be valid."
+msgstr "動帳的來源紀錄必須有效。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "The operation company and partner are required."
+msgstr "必須指定作業的公司與客戶。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "The operation idempotency token is unavailable."
+msgstr "無法取得作業防重複權杖。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_operation.py:0
+msgid "The operation partner belongs to another company."
+msgstr "作業的客戶屬於另一家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The operation source must be a trusted record."
+msgstr "作業來源必須是可信任的紀錄。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The operation source no longer exists."
+msgstr "作業來源已不存在。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_operation_source_res_id_positive
+msgid "The operation source record must be valid."
+msgstr "作業的來源紀錄必須有效。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The original consignment movement dimensions are invalid."
+msgstr "原始寄品動帳的內容無效。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The original movement has an incompatible type."
+msgstr "原始動帳的類型不相符。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid ""
+"The original movement must match the exact source, company, and customer."
+msgstr "原始動帳必須與來源、公司及客戶完全一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "The original movement no longer exists."
+msgstr "原始動帳已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The original movement operation is required."
+msgstr "必須有原始動帳的作業。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The original movement operation no longer exists."
+msgstr "原始動帳的作業已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_hold.py:0
+msgid "The prevalidated Hold allocation plan is invalid."
+msgstr "預先驗證的保留分配計畫無效。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The product and movement UoM categories must match."
+msgstr "產品與動帳的計量單位必須屬於相同類別。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "The projection product belongs to another company."
+msgstr "寄品明細的產品屬於另一家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_redemption.py:0
+msgid "The redemption quantity must be positive."
+msgstr "核銷數量必須大於零。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "The refund idempotency key was already used with a different payload."
+msgstr "此退款防重複識別碼已用於不同的內容。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "The refund payment state is invalid."
+msgstr "退款的付款狀態無效。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "The refund saga idempotency key is required."
+msgstr "必須提供退款流程的防重複識別碼。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "The refund source and customer must belong to one company."
+msgstr "退款來源與客戶必須屬於同一家公司。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "The refund source must be a trusted record."
+msgstr "退款來源必須是可信任的紀錄。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.constraint,message:woow_loyalty_consign.constraint_loyalty_consign_refund_saga_source_res_id_positive
+msgid "The refund source must be valid."
+msgstr "退款來源必須有效。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_refund_saga.py:0
+msgid "The refund source no longer exists."
+msgstr "退款來源已不存在。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The replayed Hold lifecycle command is not complete."
+msgstr "重送的保留作業尚未完成。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The replayed adjustment command is not complete."
+msgstr "重送的調整作業尚未完成。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The replayed authorization command is not complete."
+msgstr "重送的授權作業尚未完成。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The replayed command has no movement result."
+msgstr "重送的作業沒有動帳結果。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The replayed issue command is not complete."
+msgstr "重送的發放作業尚未完成。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The replayed reversal command is not complete."
+msgstr "重送的沖回作業尚未完成。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The source customer does not match the issue customer."
+msgstr "來源的客戶與發放的客戶不一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "The source program does not match the issue program."
+msgstr "來源的方案與發放的方案不一致。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_movement.py:0
+msgid "The source record is missing or you do not have access."
+msgstr "來源紀錄不存在，或您沒有存取權限。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/wizard/consign_redeem_wizard.py:0
+msgid "The submission UUID already belongs to another card."
+msgstr "此提交識別碼已屬於另一張寄品卡。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_grant_rule.py:0
+msgid ""
+"The trigger product \"%(product)s\" is already used by an active consignment program with an overlapping company scope."
+msgstr "觸發產品「%(product)s」已用於公司範圍重疊的有效寄品方案。"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_line.py:0
+msgid "There is no remaining quantity to cancel."
+msgstr "已無剩餘數量可取消。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__total_redeemed_value
+msgid "Total Redeemed Amount"
+msgstr "核銷總金額"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__consign_total_remaining_value
+msgid "Total Remaining Amount"
+msgstr "剩餘總金額"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_card__consign_total_remaining_qty
+msgid "Total Remaining Quantity"
+msgstr "剩餘總數量"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold__transition_user_id
+msgid "Transition User"
+msgstr "狀態變更人員"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_rule__trigger_product_id
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_list
+msgid "Trigger Product"
+msgstr "觸發產品"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.loyalty_program_consign_view_form
+msgid "Trigger Product Summary"
+msgstr "觸發產品摘要"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_card__activity_exception_decoration
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "記錄的異常活動的類型。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__unit_price
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__unit_price
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "Unit Price"
+msgstr "單價"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__unit_value
+msgid "Unit Value"
+msgstr "單位價值"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_adjust_wizard__product_uom_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_grant_line__product_uom_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_hold_allocation__product_uom_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_line__product_uom_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption_line__product_uom_id
+msgid "Unit of Measure"
+msgstr "計量單位"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_movement__value_delta
+msgid "Value Delta"
+msgstr "價值變動"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_loyalty_consign_redemption__website_message_ids
+msgid "Website Messages"
+msgstr "網站資訊"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,help:woow_loyalty_consign.field_loyalty_consign_redemption__website_message_ids
+msgid "Website communication history"
+msgstr "網站溝通記錄"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.actions.act_window,help:woow_loyalty_consign.loyalty_program_consign_action
+msgid ""
+"With a consignment card, customers leave purchased goods or services in your keeping and use them over several visits."
+msgstr "寄品卡讓客戶購買後寄存商品或服務，日後分次取用。"
+
+#. module: woow_loyalty_consign
+#: model:ir.model.fields,field_description:woow_loyalty_consign.field_consign_redeem_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "精靈"
+
+#. module: woow_loyalty_consign
+#: model:mail.template,subject:woow_loyalty_consign.mail_template_consign_card
+msgid "Your consignment card {{ object.code }} has been updated"
+msgstr "您的寄品卡 {{ object.code }} 已更新"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "adjustment UoM"
+msgstr "調整計量單位"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "adjustment product"
+msgstr "調整產品"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "authorization Hold"
+msgstr "授權保留"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "authorization UoM"
+msgstr "授權計量單位"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "authorization product variant"
+msgstr "授權產品款式"
+
+#. module: woow_loyalty_consign
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign.report_consign_card_document
+msgid "barcode"
+msgstr "條碼"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "consignment card"
+msgstr "寄品卡"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "consignment program"
+msgstr "寄品方案"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "customer"
+msgstr "客戶"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "grant UoM"
+msgstr "授權計量單位"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "grant product"
+msgstr "授權產品"
+
+#. module: woow_loyalty_consign
+#. odoo-python
+#: code:addons/woow_loyalty_consign/models/loyalty_consign_engine.py:0
+msgid "original consignment movement"
+msgstr "原始寄品動帳"
+
+#. module: woow_loyalty_consign
+#: model:ir.module.module,shortdesc:base.module_woow_loyalty_consign
+msgid "Loyalty Consignment Cards"
+msgstr "寄品卡 (Consignment Card)"
+
+#. module: woow_loyalty_consign
+#: model:ir.module.module,summary:base.module_woow_loyalty_consign
+msgid ""
+"Adds consignment cards to Loyalty: wine cellar storage, prepaid treatments and more"
+msgstr "延伸忠誠度模組，新增寄品卡功能：酒窖寄存、醫美療程預購等"
+
+#. module: woow_loyalty_consign
+#: model:ir.module.module,description:base.module_woow_loyalty_consign
+msgid ""
+"\n"
+"Consignment Card\n"
+"================\n"
+"\n"
+"Adds a consignment card type to Odoo's native Loyalty app.\n"
+"\n"
+"**Main features:**\n"
+"\n"
+"* Customers leave purchased goods or services with the shop and get an electronic card notification automatically\n"
+"* Staff redeem by scanning the card or searching for it, and the balance is reduced accordingly\n"
+"* Works for several kinds of business:\n"
+"  - Wine cellar storage: bought by the case and collected bottle by bottle, with lot number and storage location\n"
+"  - Medical and beauty treatments: prepaid sessions or doses used over several visits, with practitioner and dosage\n"
+"\n"
+"**Technical features:**\n"
+"\n"
+"* Extends loyalty.card and reuses its barcode scanning and e-mail notification\n"
+"* Separate redemption documents keep a complete record of every use\n"
+"* Members check their consignment balance in the portal\n"
+"* The consignment card is only created once the customer invoice has been paid\n"
+msgstr ""
+"\n"
+"寄品卡 (Consignment Card)\n"
+"=========================\n"
+"\n"
+"延伸 Odoo 18 原生 loyalty 模組，新增 consign（寄品卡）類型。\n"
+"\n"
+"**主要功能：**\n"
+"\n"
+"* 會員購買商品或服務後寄存於店家，系統自動發送電子卡片通知\n"
+"* 門市人員可透過掃碼或搜尋執行核銷，扣除對應數量\n"
+"* 支援多種場景：\n"
+"  - 酒窖寄存：整箱購入、逐瓶取用，記錄批號與儲位\n"
+"  - 醫美療程：預購次數或劑量，分次施打，記錄操作師與劑量\n"
+"\n"
+"**技術特色：**\n"
+"\n"
+"* 繼承 loyalty.card，沿用 barcode 掃碼與 email 通知機制\n"
+"* 獨立核銷單據，完整追蹤每次取用紀錄\n"
+"* Portal 入口讓會員自助查閱寄品餘額\n"
+"* 客戶發票完成付款後才自動建立寄品卡\n"

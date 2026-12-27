@@ -4,7 +4,7 @@
         <field name="name">consign.adjust.wizard.form</field>
         <field name="model">consign.adjust.wizard</field>
         <field name="arch" type="xml">
-            <form string="寄品調整">
+            <form string="Consignment Adjustment">
                 <group>
                     <group>
                         <field name="card_id"/>
@@ -19,11 +19,11 @@
                     </group>
                 </group>
                 <group>
-                    <field name="reason" required="1" placeholder="請說明調整原因..."/>
+                    <field name="reason" required="1" placeholder="Explain the reason for the adjustment..."/>
                 </group>
                 <footer>
-                    <button name="action_confirm" type="object" string="確認調整" class="btn-primary"/>
-                    <button string="取消" class="btn-secondary" special="cancel"/>
+                    <button name="action_confirm" type="object" string="Confirm Adjustment" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>

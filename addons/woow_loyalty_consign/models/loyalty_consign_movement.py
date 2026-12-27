@@ -107,15 +107,15 @@ class LoyaltyConsignMovement(models.Model):
     def create(self, vals_list):
         if self.env.context.get(_APPEND_CONTEXT_KEY) is not _APPEND_TOKEN:
             raise ValidationError(
-                'Movements can only be appended through the private ledger interface.'
+                _('Movements can only be appended through the private ledger interface.')
             )
         return super().create(vals_list)
 
     def write(self, vals):
-        raise ValidationError('Posted consignment movements are immutable.')
+        raise ValidationError(_('Posted consignment movements are immutable.'))
 
     def unlink(self):
-        raise ValidationError('Posted consignment movements cannot be deleted.')
+        raise ValidationError(_('Posted consignment movements cannot be deleted.'))
 
     @api.model
     def _operation_type_for_movement(self, movement_type):
@@ -132,7 +132,7 @@ class LoyaltyConsignMovement(models.Model):
         """Serialize linked-cap decisions on the original operation tuple."""
         operation_id = original_movement.operation_id.id
         if not operation_id:
-            raise ValidationError('The original movement operation is required.')
+            raise ValidationError(_('The original movement operation is required.'))
         self.env.cr.execute(
             '''
                 UPDATE loyalty_consign_operation
@@ -143,7 +143,7 @@ class LoyaltyConsignMovement(models.Model):
             (operation_id,),
         )
         if not self.env.cr.fetchone():
-            raise ValidationError('The original movement operation no longer exists.')
+            raise ValidationError(_('The original movement operation no longer exists.'))
 
     @api.model
     def _lock_projection_token(self, aggregate_line):
@@ -156,7 +156,7 @@ class LoyaltyConsignMovement(models.Model):
             (aggregate_line.id,),
         )
         if not self.env.cr.fetchone():
-            raise ValidationError('The consignment projection no longer exists.')
+            raise ValidationError(_('The consignment projection no longer exists.'))
         aggregate_line.invalidate_recordset([
             'qty_remaining', 'qty_available', 'amount_remaining', 'movement_ids',
         ])
@@ -192,7 +192,7 @@ class LoyaltyConsignMovement(models.Model):
                 remaining, 0.0, precision_rounding=rounding,
             ) < 0:
                 raise ValidationError(
-                    'Linked issue consumption exceeds the unreversed issue quantity.'
+                    _('Linked issue consumption exceeds the unreversed issue quantity.')
                 )
             states.append({'issue': issue, 'available': max(0.0, remaining)})
 
@@ -217,7 +217,7 @@ class LoyaltyConsignMovement(models.Model):
                 unlinked_remaining, 0.0, precision_rounding=rounding,
             ) < 0:
                 raise ValidationError(
-                    'Legacy redemption reversal exceeds its original quantity.'
+                    _('Legacy redemption reversal exceeds its original quantity.')
                 )
             matching_states = [
                 state for state in states
@@ -238,7 +238,7 @@ class LoyaltyConsignMovement(models.Model):
                 unlinked_remaining, 0.0, precision_rounding=rounding,
             ) > 0:
                 raise ValidationError(
-                    'Legacy redemption value cannot be reconciled to exact FIFO issues.'
+                    _('Legacy redemption value cannot be reconciled to exact FIFO issues.')
                 )
 
         # Adjustments do not identify an issue row. Attribute their net
@@ -265,7 +265,7 @@ class LoyaltyConsignMovement(models.Model):
             adjustment_consumption, 0.0, precision_rounding=rounding,
         ) > 0:
             raise ValidationError(
-                'Adjustment consumption exceeds exact FIFO issue capacity.'
+                _('Adjustment consumption exceeds exact FIFO issue capacity.')
             )
 
         if include_active_holds:
@@ -294,7 +294,7 @@ class LoyaltyConsignMovement(models.Model):
         company = card.company_id
         if not company or card.program_id.company_id != company:
             raise ValidationError(
-                'Movements require a card and program in one explicit company.'
+                _('Movements require a card and program in one explicit company.')
             )
         partner = card.partner_id
         product = aggregate_line.product_id
@@ -316,19 +316,19 @@ class LoyaltyConsignMovement(models.Model):
         if float_compare(
             rounded_quantity, 0.0, precision_rounding=uom.rounding,
         ) <= 0:
-            raise ValidationError('Movement quantity must be positive after UoM rounding.')
+            raise ValidationError(_('Movement quantity must be positive after UoM rounding.'))
         if not card.is_consign or (not card.active and not allow_inactive_card):
-            raise ValidationError('Movements require an active consignment card.')
+            raise ValidationError(_('Movements require an active consignment card.'))
         if aggregate_line.partner_id != partner or not partner:
-            raise ValidationError('The aggregate line partner must match its card.')
+            raise ValidationError(_('The aggregate line partner must match its card.'))
         if aggregate_line.program_id != card.program_id:
-            raise ValidationError('The aggregate line program must match its card.')
+            raise ValidationError(_('The aggregate line program must match its card.'))
         if product.uom_id.category_id != uom.category_id:
-            raise ValidationError('The product and movement UoM categories must match.')
+            raise ValidationError(_('The product and movement UoM categories must match.'))
         if product.company_id and product.company_id != company:
-            raise ValidationError('The movement product belongs to another company.')
+            raise ValidationError(_('The movement product belongs to another company.'))
         if aggregate_line.company_id and aggregate_line.company_id != company:
-            raise ValidationError('The aggregate line belongs to another company.')
+            raise ValidationError(_('The aggregate line belongs to another company.'))
 
         original_targets = {
             'redeem': 'issue',
@@ -338,10 +338,10 @@ class LoyaltyConsignMovement(models.Model):
         expected_original_type = original_targets.get(movement_type)
         original_required = movement_type in ('redeem_reversal', 'issue_reversal')
         if original_required and not original_movement:
-            raise ValidationError('A reversal must reference its original movement.')
+            raise ValidationError(_('A reversal must reference its original movement.'))
         if original_movement:
             if original_movement.movement_type != expected_original_type:
-                raise ValidationError('The original movement has an incompatible type.')
+                raise ValidationError(_('The original movement has an incompatible type.'))
             dimensions = (
                 ('company_id', company), ('partner_id', partner),
                 ('card_id', card), ('aggregate_line_id', aggregate_line),
@@ -349,7 +349,7 @@ class LoyaltyConsignMovement(models.Model):
                 ('currency_id', currency),
             )
             if any(getattr(original_movement, field) != value for field, value in dimensions):
-                raise ValidationError('Linked movements must preserve all original dimensions.')
+                raise ValidationError(_('Linked movements must preserve all original dimensions.'))
 
         if original_movement:
             if unit_value is not None and float_compare(
@@ -357,7 +357,7 @@ class LoyaltyConsignMovement(models.Model):
                 precision_rounding=currency.rounding,
             ) != 0:
                 raise ValidationError(
-                    'A linked movement must preserve its original unit value.'
+                    _('A linked movement must preserve its original unit value.')
                 )
             unit_value = original_movement.unit_value
         elif unit_value is None:
@@ -406,7 +406,7 @@ class LoyaltyConsignMovement(models.Model):
             if replay and existing:
                 return self.browse(existing.ids)
             if replay and operation.state == 'done':
-                raise ValidationError('The replayed command has no movement result.')
+                raise ValidationError(_('The replayed command has no movement result.'))
         else:
             operation = operation.sudo()
             operation.ensure_one()
@@ -417,7 +417,7 @@ class LoyaltyConsignMovement(models.Model):
                 or operation.operation_type != self._operation_type_for_movement(movement_type)
             ):
                 raise ValidationError(
-                    'The movement dimensions do not match the pending operation.'
+                    _('The movement dimensions do not match the pending operation.')
                 )
 
         outgoing_types = {'redeem', 'issue_reversal', 'adjustment_out'}
@@ -436,7 +436,7 @@ class LoyaltyConsignMovement(models.Model):
                 precision_rounding=currency.rounding,
             ) > 0:
                 raise ValidationError(
-                    'An outgoing movement cannot exceed projection availability.'
+                    _('An outgoing movement cannot exceed projection availability.')
                 )
 
         if original_movement:
@@ -447,7 +447,7 @@ class LoyaltyConsignMovement(models.Model):
                 )
             ):
                 raise ValidationError(
-                    'An issue with an active Consignment Hold allocation cannot be reversed.'
+                    _('An issue with an active Consignment Hold allocation cannot be reversed.')
                 )
             if movement_type in ('redeem', 'issue_reversal'):
                 states = self._fifo_issue_availability(
@@ -464,7 +464,7 @@ class LoyaltyConsignMovement(models.Model):
                     precision_rounding=uom.rounding,
                 ) > 0:
                     raise ValidationError(
-                        'A linked outgoing movement exceeds unused issue capacity.'
+                        _('A linked outgoing movement exceeds unused issue capacity.')
                     )
             else:
                 linked_quantity = sum(self.sudo().search([
@@ -477,12 +477,12 @@ class LoyaltyConsignMovement(models.Model):
                     precision_rounding=uom.rounding,
                 ) > 0:
                     raise ValidationError(
-                        'A linked movement cannot exceed its original movement.'
+                        _('A linked movement cannot exceed its original movement.')
                     )
         elif movement_type == 'redeem':
             if source_channel != 'migration':
                 raise ValidationError(
-                    'New redemption movements must reference an exact issue movement.'
+                    _('New redemption movements must reference an exact issue movement.')
                 )
             states = self._fifo_issue_availability(aggregate_line)
             matching_capacity = sum(
@@ -497,7 +497,7 @@ class LoyaltyConsignMovement(models.Model):
                 precision_rounding=uom.rounding,
             ) > 0:
                 raise ValidationError(
-                    'A legacy redemption cannot be matched to unused issue value.'
+                    _('A legacy redemption cannot be matched to unused issue value.')
                 )
 
         movement = self.with_context(**{

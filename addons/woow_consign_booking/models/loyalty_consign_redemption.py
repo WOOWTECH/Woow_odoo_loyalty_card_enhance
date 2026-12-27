@@ -7,7 +7,7 @@ class LoyaltyConsignRedemption(models.Model):
 
     booking_id = fields.Many2one(
         'appointment.booking',
-        string='關聯預約',
+        string='Related Booking',
         ondelete='set null',
-        help='由預約扣點自動建立時，關聯的預約單',
+        help='The booking this document was created from by the booking redemption',
     )

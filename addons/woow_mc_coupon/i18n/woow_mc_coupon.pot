@@ -1,0 +1,145 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_mc_coupon
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "<small class=\"text-muted\">Status</small>"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_list
+msgid "<span class=\"badge rounded-pill text-bg-danger\">Expired</span>"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_list
+msgid "<span class=\"badge rounded-pill text-bg-secondary\">Used</span>"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_list
+msgid "<span class=\"badge rounded-pill text-bg-success\">Available</span>"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "<strong>Coupon Code:</strong>"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "<strong>Created:</strong>"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "<strong>Expires:</strong>"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "<strong>Valid From:</strong>"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "<strong>Valid Until:</strong>"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "Communication"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.mc_hub_coupon_card
+msgid "Coupon"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_list
+msgid "Coupon Code"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_breadcrumb_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_list
+msgid "Coupons"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_list
+msgid "Description"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "Details"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_breadcrumb_coupon
+msgid "Member Center"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_list
+msgid "No coupons found."
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_list
+msgid "Program"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "Reward Details"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_list
+msgid "Status"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "Transaction History"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.mc_hub_coupon_card
+msgid "View Available Coupons"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model_terms:ir.ui.view,arch_db:woow_mc_coupon.portal_mc_coupon_detail
+msgid "barcode"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model:ir.module.module,shortdesc:base.module_woow_mc_coupon
+msgid "Member Center - Coupons"
+msgstr ""
+
+#. module: woow_mc_coupon
+#: model:ir.module.module,summary:base.module_woow_mc_coupon
+msgid "Coupons in the Member Center"
+msgstr ""

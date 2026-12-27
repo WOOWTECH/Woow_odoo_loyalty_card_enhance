@@ -1,0 +1,325 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_loyalty_consign_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "%s has no consignment cards available for redemption."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid ""
+"A POS consignment line must preserve its zero-priced persisted quantity and declared coverage."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "A customer is required for consignment redemption."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid ""
+"A selected consignment product is not available in this POS. Enable it in Point of Sale and reload the register."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "Added %s consignment item(s) for pickup"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,help:woow_loyalty_consign_pos.field_pos_config__enable_consign_redemption
+msgid "Allow online, server-authorized consignment redemption in this POS."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__authorized
+msgid "Authorized"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Available"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__captured
+msgid "Captured"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Card Code"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "Card validation failed"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Confirm Redemption"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "Consign"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_allocation_hash
+msgid "Consign Allocation Hash"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_authorize_operation_id
+msgid "Consign Authorize Operation"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_capture_operation_id
+msgid "Consign Capture Operation"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_hold_id
+msgid "Consign Hold"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_state
+msgid "Consign State"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.xml:0
+msgid "Consignment"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__consign_card_id
+msgid "Consignment Card"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__consign_covered_qty
+msgid "Consignment Covered Quantity"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__consign_line_id
+msgid "Consignment Line"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.ui.menu,name:woow_loyalty_consign_pos.menu_consign_pos
+msgid "Consignment Programs"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.js:0
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.js:0
+msgid "Consignment Redemption - %s"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/models/pos_order.js:0
+msgid ""
+"Consignment authorization failed. The order remains unpaid; refresh the card balance and retry."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
+msgid "Consignment card not found."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "Consignment redemption is disabled for this POS."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/models/pos_order.js:0
+msgid ""
+"Consignment redemption requires an online authorization before payment."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_config__enable_consign_redemption
+msgid "Enable Consignment Redemption"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "Failed to load consignment cards."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__is_consign_redemption
+msgid "Is Consignment Redemption"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Item"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Items"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
+msgid "No customer selected."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__none
+msgid "None"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__exception
+msgid "Payment Exception"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model,name:woow_loyalty_consign_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model,name:woow_loyalty_consign_pos.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model,name:woow_loyalty_consign_pos.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model,name:woow_loyalty_consign_pos.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Program"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Redeem Qty"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__released
+msgid "Released"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Remaining Qty"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid ""
+"The POS consignment Hold expired before payment finalization. Do not complete this payment; re-authorize it online."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "The POS consignment authorization is invalid."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid ""
+"The authorized consignment customer changed. Cancel the order or restore the original customer before syncing."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "The consignment card customer is unavailable."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "This card belongs to %s, not the current customer."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
+msgid "This card does not belong to the selected customer."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.module.module,shortdesc:base.module_woow_loyalty_consign_pos
+msgid "Consignment Card - POS Integration"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.module.module,summary:base.module_woow_loyalty_consign_pos
+msgid "POS barcode scan and manual redemption for consignment cards"
+msgstr ""

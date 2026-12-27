@@ -1,5 +1,6 @@
 /** @odoo-module **/
 
+import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 
 async function updateConsignAllocation(button, quantity) {
@@ -23,7 +24,7 @@ async function updateConsignAllocation(button, quantity) {
         window.location.reload();
     } catch (error) {
         if (status) {
-            status.textContent = error?.data?.message || error?.message || "Unable to update the consignment balance.";
+            status.textContent = error?.data?.message || error?.message || _t("Unable to update the consignment balance.");
             status.classList.remove("d-none");
         }
         for (const current of buttons) {

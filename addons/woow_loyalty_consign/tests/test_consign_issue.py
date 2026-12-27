@@ -16,6 +16,8 @@ class TestConsignIssue(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The assertions compare the English source of the messages.
+        cls.env = cls.env(context=dict(cls.env.context, lang='en_US'))
         cls.partner = cls.env['res.partner'].create({
             'name': 'Issue Customer', 'company_id': cls.env.company.id,
         })

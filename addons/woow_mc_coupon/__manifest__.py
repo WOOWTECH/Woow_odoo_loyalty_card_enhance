@@ -1,8 +1,8 @@
 {
-    'name': '會員中心 - 優惠券',
-    'version': '18.0.1.0.3',
+    'name': 'Member Center - Coupons',
+    'version': '18.0.1.0.4',
     'category': 'Sales/Loyalty',
-    'summary': '會員中心優惠券功能模組',
+    'summary': 'Coupons in the Member Center',
     'author': 'WoowTech',
     'website': 'https://www.woowtech.com',
     'depends': [
