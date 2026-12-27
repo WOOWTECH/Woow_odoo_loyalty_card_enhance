@@ -15,20 +15,20 @@ class AppointmentType(models.Model):
     _inherit = 'appointment.type'
 
     consign_enabled = fields.Boolean(
-        '啟用寄品扣點',
-        help='舊版預約扣點設定；已停用，請改由電商購物車核銷。',
+        'Enable Consignment Redemption',
+        help='Former booking redemption setting; no longer used. Redeem in the website cart instead.',
     )
     consign_program_id = fields.Many2one(
         'loyalty.program',
-        string='寄品方案',
+        string='Consignment Program',
         domain=[('program_type', '=', 'consign'), ('active', '=', True)],
     )
     consign_product_id = fields.Many2one(
         'product.product',
-        string='扣點品項',
+        string='Redeemed Item',
     )
     consign_qty = fields.Float(
-        '每次扣點數量',
+        'Quantity Redeemed per Booking',
         default=1.0,
-        help='舊版預約扣點數量；新預約不再使用。',
+        help='Quantity redeemed by former bookings; new bookings no longer use it.',
     )

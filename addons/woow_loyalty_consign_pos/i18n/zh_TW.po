@@ -6,79 +6,57 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-25 00:00+0000\n"
-"PO-Revision-Date: 2026-05-25 00:00+0000\n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
 "Last-Translator: \n"
-"Language-Team: Chinese (Traditional)\n"
+"Language-Team: \n"
+"Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Language: zh_TW\n"
+"Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: woow_loyalty_consign_pos
-#: model:product.product,name:woow_loyalty_consign.consign_redemption_product
-msgid "Consignment Redemption"
-msgstr "寄品核銷"
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "%s has no consignment cards available for redemption."
+msgstr "%s 目前沒有可供核銷的寄品卡。"
 
 #. module: woow_loyalty_consign_pos
-#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__consign_line_id
-msgid "Consignment Line"
-msgstr "寄品明細"
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid ""
+"A POS consignment line must preserve its zero-priced persisted quantity and declared coverage."
+msgstr "POS 寄品核銷明細必須維持零元單價，且數量須與申報的核銷數量一致。"
 
 #. module: woow_loyalty_consign_pos
-#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__is_consign_redemption
-msgid "Is Consignment Redemption"
-msgstr "是否為寄品核銷"
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "A customer is required for consignment redemption."
+msgstr "寄品核銷必須先選擇客戶。"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.xml:0
-msgid "Consignment"
-msgstr "寄品核銷"
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid ""
+"A selected consignment product is not available in this POS. Enable it in Point of Sale and reload the register."
+msgstr "所選的寄品產品未在此 POS 開放。請在銷售點啟用後重新載入收銀台。"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.js:0
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.js:0
-msgid "Consignment Redemption - %s"
-msgstr "寄品核銷 - %s"
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "Added %s consignment item(s) for pickup"
+msgstr "已加入 %s 項寄品核銷品項"
 
 #. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
-msgid "Program"
-msgstr "方案"
+#: model:ir.model.fields,help:woow_loyalty_consign_pos.field_pos_config__enable_consign_redemption
+msgid "Allow online, server-authorized consignment redemption in this POS."
+msgstr "允許此 POS 在連線並經伺服器授權後進行寄品核銷。"
 
 #. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
-msgid "Card Code"
-msgstr "卡號"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
-msgid "Items"
-msgstr "品項數"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
-msgid "Remaining Qty"
-msgstr "剩餘數量"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
-msgid "Close"
-msgstr "關閉"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
-msgid "Item"
-msgstr "品項"
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__authorized
+msgid "Authorized"
+msgstr "已授權"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
@@ -89,56 +67,19 @@ msgstr "可用"
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
-msgid "Redeem Qty"
-msgstr "核銷數量"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
-msgid "Confirm Redemption"
-msgstr "確認核銷"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
 msgid "Cancel"
 msgstr "取消"
 
 #. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
-msgid "Failed to load consignment cards."
-msgstr "載入寄品卡失敗。"
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__captured
+msgid "Captured"
+msgstr "已扣帳"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
-msgid "%s has no consignment cards available for redemption."
-msgstr "%s 目前沒有可供核銷的寄品卡。"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
-msgid "Consignment redemption product not found. Please verify module installation."
-msgstr "找不到寄品核銷產品，請確認模組是否正確安裝。"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
-msgid "Consignment redemption product not found."
-msgstr "找不到寄品核銷產品。"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
-msgid "Consign"
-msgstr "寄品"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
-msgid "Added %s consignment item(s) for pickup"
-msgstr "已加入 %s 項寄品核銷品項"
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Card Code"
+msgstr "卡號"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
@@ -148,27 +89,86 @@ msgstr "卡片驗證失敗"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Close"
+msgstr "關閉"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Confirm Redemption"
+msgstr "確認核銷"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
-msgid "This card belongs to %s, not the current customer."
-msgstr "此卡片屬於 %s，非目前選擇的客戶。"
+msgid "Consign"
+msgstr "寄品"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_allocation_hash
+msgid "Consign Allocation Hash"
+msgstr "寄品分配雜湊值"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_authorize_operation_id
+msgid "Consign Authorize Operation"
+msgstr "寄品授權作業"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_capture_operation_id
+msgid "Consign Capture Operation"
+msgstr "寄品扣帳作業"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_hold_id
+msgid "Consign Hold"
+msgstr "寄品保留"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order__consign_state
+msgid "Consign State"
+msgstr "寄品狀態"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/payment_screen/payment_screen.js:0
-msgid "Consignment Redemption Error"
-msgstr "寄品核銷錯誤"
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.xml:0
+msgid "Consignment"
+msgstr "寄品核銷"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__consign_card_id
+msgid "Consignment Card"
+msgstr "寄品卡"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__consign_covered_qty
+msgid "Consignment Covered Quantity"
+msgstr "寄品核銷數量"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__consign_line_id
+msgid "Consignment Line"
+msgstr "寄品明細"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.ui.menu,name:woow_loyalty_consign_pos.menu_consign_pos
+msgid "Consignment Programs"
+msgstr "寄品方案"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/payment_screen/payment_screen.js:0
-msgid "Redemption failed"
-msgstr "核銷失敗"
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.js:0
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.js:0
+msgid "Consignment Redemption - %s"
+msgstr "寄品核銷 - %s"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/payment_screen/payment_screen.js:0
-msgid "Could not connect to server to confirm redemption. Please contact the administrator."
-msgstr "無法連線至伺服器確認核銷，請聯繫管理員。"
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/models/pos_order.js:0
+msgid ""
+"Consignment authorization failed. The order remains unpaid; refresh the card balance and retry."
+msgstr "寄品核銷授權失敗，訂單尚未付款；請重新整理卡片餘額後再試。"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-python
@@ -179,8 +179,44 @@ msgstr "找不到寄品卡。"
 #. module: woow_loyalty_consign_pos
 #. odoo-python
 #: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
-msgid "This card does not belong to the selected customer."
-msgstr "此卡片不屬於所選客戶。"
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "Consignment redemption is disabled for this POS."
+msgstr "此 POS 未啟用寄品核銷。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/models/pos_order.js:0
+msgid ""
+"Consignment redemption requires an online authorization before payment."
+msgstr "寄品核銷須在付款前連線取得授權。"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_config__enable_consign_redemption
+msgid "Enable Consignment Redemption"
+msgstr "啟用寄品核銷"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "Failed to load consignment cards."
+msgstr "載入寄品卡失敗。"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__is_consign_redemption
+msgid "Is Consignment Redemption"
+msgstr "是否為寄品核銷"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Item"
+msgstr "品項"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Items"
+msgstr "品項數"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-python
@@ -189,13 +225,102 @@ msgid "No customer selected."
 msgstr "未選擇客戶。"
 
 #. module: woow_loyalty_consign_pos
-#. odoo-python
-#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
-msgid "Invalid consignment card."
-msgstr "無效的寄品卡。"
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__none
+msgid "None"
+msgstr "無"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__exception
+msgid "Payment Exception"
+msgstr "付款異常"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model,name:woow_loyalty_consign_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "POS設定"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model,name:woow_loyalty_consign_pos.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "銷售點訂單資料行"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model,name:woow_loyalty_consign_pos.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "POS訂單"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model,name:woow_loyalty_consign_pos.model_product_product
+msgid "Product Variant"
+msgstr "產品款式"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Program"
+msgstr "方案"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Redeem Qty"
+msgstr "核銷數量"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__released
+msgid "Released"
+msgstr "已釋放"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
+msgid "Remaining Qty"
+msgstr "剩餘數量"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-python
 #: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
-msgid "POS Redemption - %s"
-msgstr "POS 核銷 - %s"
+msgid ""
+"The POS consignment Hold expired before payment finalization. Do not complete this payment; re-authorize it online."
+msgstr "寄品保留在付款完成前已逾期。請勿完成此筆付款，並重新連線取得授權。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "The POS consignment authorization is invalid."
+msgstr "POS 寄品授權無效。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid ""
+"The authorized consignment customer changed. Cancel the order or restore the original customer before syncing."
+msgstr "已授權寄品核銷的客戶已變更。請取消訂單，或改回原本的客戶後再同步。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "The consignment card customer is unavailable."
+msgstr "無法載入此寄品卡的客戶。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
+msgid "This card belongs to %s, not the current customer."
+msgstr "此卡片屬於 %s，非目前選擇的客戶。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
+msgid "This card does not belong to the selected customer."
+msgstr "此卡片不屬於所選客戶。"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.module.module,shortdesc:base.module_woow_loyalty_consign_pos
+msgid "Consignment Card - POS Integration"
+msgstr "寄品卡－POS 整合"
+
+#. module: woow_loyalty_consign_pos
+#: model:ir.module.module,summary:base.module_woow_loyalty_consign_pos
+msgid "POS barcode scan and manual redemption for consignment cards"
+msgstr "在 POS 以掃描條碼或手動方式核銷寄品卡"

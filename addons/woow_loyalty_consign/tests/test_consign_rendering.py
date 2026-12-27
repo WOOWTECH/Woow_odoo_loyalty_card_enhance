@@ -33,3 +33,24 @@ class TestConsignRendering(TransactionCase):
         self.assertIn('3.0', rendered)
         self.assertNotIn('qty_deposited', rendered)
         self.assertNotIn('date_expiry', rendered)
+
+    def test_mail_language_never_falls_back_to_english_on_a_chinese_site(self):
+        for code in ('en_US', 'zh_TW'):
+            self.env['res.lang']._activate_lang(code)
+        partner = self.card.partner_id
+        company_partner = self.card.company_id.partner_id
+        template = self.env.ref('woow_loyalty_consign.mail_template_consign_card')
+        template.lang = '{{ object._consign_mail_lang() }}'
+
+        def rendered_lang():
+            return template._render_lang([self.card.id])[self.card.id]
+
+        partner.lang = 'en_US'
+        self.assertEqual(rendered_lang(), 'en_US', 'the language the customer chose')
+        partner.lang = 'zh_TW'
+        self.assertEqual(rendered_lang(), 'zh_TW')
+        partner.lang = False
+        company_partner.lang = 'en_US'
+        self.assertEqual(rendered_lang(), 'zh_TW')
+        company_partner.lang = False
+        self.assertEqual(rendered_lang(), 'zh_TW')

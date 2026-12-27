@@ -6,21 +6,21 @@ class LoyaltyProgram(models.Model):
     _inherit = 'loyalty.program'
 
     program_type = fields.Selection(
-        selection_add=[('consign', '寄品卡')],
+        selection_add=[('consign', 'Consignment Card')],
         ondelete={'consign': 'set default'},
     )
     consign_card_count = fields.Integer(
-        string='寄品卡數量', compute='_compute_consign_card_count',
+        string='Consignment Card Count', compute='_compute_consign_card_count',
     )
     consign_grant_rule_ids = fields.One2many(
         'loyalty.consign.grant.rule',
         'program_id',
-        string='寄品授權規則',
+        string='Consignment Grant Rules',
         copy=True,
     )
     consign_trigger_product_ids = fields.Many2many(
         'product.product',
-        string='寄品觸發產品',
+        string='Consignment Trigger Products',
         compute='_compute_consign_trigger_product_ids',
     )
 
@@ -35,7 +35,7 @@ class LoyaltyProgram(models.Model):
     def _check_consign_grant_rules(self):
         for program in self:
             if program.consign_grant_rule_ids and program.program_type != 'consign':
-                raise ValidationError(_('只有寄品方案可以設定寄品授權規則。'))
+                raise ValidationError(_('Only consignment programs can have consignment grant rules.'))
             if program.active:
                 program.consign_grant_rule_ids._check_active_trigger_overlap()
 
@@ -52,7 +52,7 @@ class LoyaltyProgram(models.Model):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
-            'name': '寄品卡',
+            'name': _('Consignment Cards'),
             'res_model': 'loyalty.card',
             'view_mode': 'list,form',
             'domain': [('program_id', '=', self.id)],
@@ -78,7 +78,7 @@ class LoyaltyProgram(models.Model):
             'applies_on': 'future',
             'trigger': 'auto',
             'portal_visible': True,
-            'portal_point_name': '品項',
+            'portal_point_name': _('Items'),
             'is_nominative': True,
             'rule_ids': [(5, 0, 0)],
             'reward_ids': [(5, 0, 0)],
@@ -88,7 +88,7 @@ class LoyaltyProgram(models.Model):
 
     def _program_items_name(self):
         res = super()._program_items_name()
-        res['consign'] = '寄品卡'
+        res['consign'] = _('Consignment Cards')
         return res
 
     @api.onchange('program_type')

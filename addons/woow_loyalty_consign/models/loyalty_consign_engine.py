@@ -2,7 +2,7 @@ from datetime import timedelta
 import hashlib
 import json
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import float_compare, float_round
 
@@ -42,11 +42,11 @@ class LoyaltyConsignEngine(models.AbstractModel):
     @api.model
     def _source_snapshot(self, source):
         if not isinstance(source, models.BaseModel):
-            raise ValidationError('The operation source must be a trusted record.')
+            raise ValidationError(_('The operation source must be a trusted record.'))
         source.ensure_one()
         source.check_access('read')
         if not source.exists() or not source.id:
-            raise ValidationError('The operation source no longer exists.')
+            raise ValidationError(_('The operation source no longer exists.'))
         return {
             'record': source,
             'model': source._name,
@@ -59,54 +59,54 @@ class LoyaltyConsignEngine(models.AbstractModel):
         record = value if isinstance(value, models.BaseModel) else self.env[model_name].browse(value)
         record.ensure_one()
         if record._name != model_name or not record.exists():
-            raise ValidationError(f'The {label} is required and must exist.')
+            raise ValidationError(_('The %(label)s is required and must exist.', label=label))
         return record
 
     @api.model
     def _command_company(self, source, partner, program):
         source_company = source.company_id if 'company_id' in source._fields else False
         if not source_company:
-            raise ValidationError('The issue source must belong to an explicit company.')
+            raise ValidationError(_('The issue source must belong to an explicit company.'))
         if not program.company_id or program.company_id != source_company:
             raise ValidationError(
-                'The consignment program must belong to the exact source company.'
+                _('The consignment program must belong to the exact source company.')
             )
         if partner.company_id and partner.company_id != source_company:
-            raise ValidationError('The customer belongs to another company.')
+            raise ValidationError(_('The customer belongs to another company.'))
         if (
             (source._name == 'res.partner' and source != partner)
             or ('partner_id' in source._fields and source.partner_id != partner)
         ):
-            raise ValidationError('The source customer does not match the issue customer.')
+            raise ValidationError(_('The source customer does not match the issue customer.'))
         if 'program_id' in source._fields and source.program_id != program:
-            raise ValidationError('The source program does not match the issue program.')
+            raise ValidationError(_('The source program does not match the issue program.'))
         return source_company
 
     @api.model
     def _normalize_grants(self, grants, default_source, company, partner):
         if not isinstance(grants, (list, tuple)) or not grants:
-            raise ValidationError('At least one positive consignment grant is required.')
+            raise ValidationError(_('At least one positive consignment grant is required.'))
         normalized = []
         for grant in grants:
             if not isinstance(grant, dict):
-                raise ValidationError('Every consignment grant must be a normalized mapping.')
+                raise ValidationError(_('Every consignment grant must be a normalized mapping.'))
             product = self._coerce_record(
-                'product.product', grant.get('product') or grant.get('product_id'), 'grant product',
+                'product.product', grant.get('product') or grant.get('product_id'), _('grant product'),
             )
             grant_uom = self._coerce_record(
                 'uom.uom',
                 grant.get('product_uom') or grant.get('product_uom_id')
                 or grant.get('uom') or product.uom_id,
-                'grant UoM',
+                _('grant UoM'),
             )
             if product.uom_id.category_id != grant_uom.category_id:
-                raise ValidationError('The grant product and UoM must have the same category.')
+                raise ValidationError(_('The grant product and UoM must have the same category.'))
             if product.company_id and product.company_id != company:
-                raise ValidationError('The grant product belongs to another company.')
+                raise ValidationError(_('The grant product belongs to another company.'))
             explicit_source = grant.get('source')
             source_line = grant.get('source_line')
             if explicit_source and source_line and explicit_source != source_line:
-                raise ValidationError('Grant source and source_line must identify the same record.')
+                raise ValidationError(_('Grant source and source_line must identify the same record.'))
             source_snapshot = self._source_snapshot(
                 source_line or explicit_source or default_source
             )
@@ -117,7 +117,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             )
             if not grant_company or grant_company != company:
                 raise ValidationError(
-                    'Every grant source must belong to the exact operation company.'
+                    _('Every grant source must belong to the exact operation company.')
                 )
             grant_partner = False
             if grant_source._name == 'res.partner':
@@ -130,7 +130,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 grant_partner = grant_source.order_id.partner_id
             if grant_partner and grant_partner != partner:
                 raise ValidationError(
-                    'Every grant source must belong to the exact issue customer.'
+                    _('Every grant source must belong to the exact issue customer.')
                 )
             quantity = grant_uom._compute_quantity(
                 grant.get('quantity', 0.0), product.uom_id, round=False,
@@ -139,7 +139,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             if float_compare(
                 quantity, 0.0, precision_rounding=product.uom_id.rounding,
             ) <= 0:
-                raise ValidationError('Grant quantity must be positive after UoM rounding.')
+                raise ValidationError(_('Grant quantity must be positive after UoM rounding.'))
             # Caller-provided prices are never audit authority. Task 4 uses the
             # trusted current product list price as the server-side snapshot.
             unit_value = company.currency_id.round(product.list_price or 0.0)
@@ -171,7 +171,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             'source_channel'
         ].selection)
         if any(grant['source_channel'] not in allowed_channels for grant in normalized):
-            raise ValidationError('The grant source channel is invalid.')
+            raise ValidationError(_('The grant source channel is invalid.'))
         # Mutable names, prices, descriptions, and storage snapshots are audit
         # data only. Input order and those snapshots are not command identity.
         return sorted(normalized, key=lambda item: json.dumps(
@@ -202,7 +202,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             (company.id, program.id, partner.id, self.env.uid, self.env.uid),
         )
         if not self.env.cr.fetchone():
-            raise ValidationError('The card creation serialization token is unavailable.')
+            raise ValidationError(_('The card creation serialization token is unavailable.'))
 
     @api.model
     def _find_or_create_card(self, company, program, partner):
@@ -227,7 +227,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
         ))
         if len(cards) > 1:
             raise ValidationError(
-                'Multiple active consignment cards already exist for this customer and program.'
+                _('Multiple active consignment cards already exist for this customer and program.')
             )
         if cards:
             return cards, False
@@ -245,10 +245,10 @@ class LoyaltyConsignEngine(models.AbstractModel):
     def _issue(self, source, partner, program, grants, idempotency_key):
         """Validate and idempotently issue one command with many grant facts."""
         source_snapshot = self._source_snapshot(source)
-        partner = self._coerce_record('res.partner', partner, 'customer')
-        program = self._coerce_record('loyalty.program', program, 'consignment program')
+        partner = self._coerce_record('res.partner', partner, _('customer'))
+        program = self._coerce_record('loyalty.program', program, _('consignment program'))
         if program.program_type != 'consign' or not program.active:
-            raise ValidationError('Issues require an active consignment program.')
+            raise ValidationError(_('Issues require an active consignment program.'))
         company = self._command_company(source_snapshot['record'], partner, program)
         normalized_grants = self._normalize_grants(
             grants, source_snapshot['record'], company, partner,
@@ -282,7 +282,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
         )
         if replay:
             if operation.state != 'done':
-                raise ValidationError('The replayed issue command is not complete.')
+                raise ValidationError(_('The replayed issue command is not complete.'))
             return operation
 
         card, card_created = self._find_or_create_card(company, program, partner)
@@ -342,10 +342,10 @@ class LoyaltyConsignEngine(models.AbstractModel):
         company = source.company_id if 'company_id' in source._fields else False
         if not company:
             raise ValidationError(
-                'The authorization source must belong to an explicit company.'
+                _('The authorization source must belong to an explicit company.')
             )
         if partner.company_id and partner.company_id != company:
-            raise ValidationError('The customer belongs to another company.')
+            raise ValidationError(_('The customer belongs to another company.'))
         source_partner = False
         if source._name == 'res.partner':
             source_partner = source
@@ -355,7 +355,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             source_partner = source.order_id.partner_id
         if source_partner and source_partner != partner:
             raise ValidationError(
-                'The authorization source customer does not match the exact customer.'
+                _('The authorization source customer does not match the exact customer.')
             )
         return company
 
@@ -363,7 +363,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
     def _normalize_authorization_requests(self, requests, company, partner):
         """Canonicalize request facts without consulting mutable card state."""
         if not isinstance(requests, (list, tuple)) or not requests:
-            raise ValidationError('At least one positive authorization request is required.')
+            raise ValidationError(_('At least one positive authorization request is required.'))
         forbidden = {
             'price', 'price_unit', 'unit_price', 'unit_value', 'amount',
             'value', 'value_delta', 'issue', 'issue_id', 'issue_movement',
@@ -374,35 +374,35 @@ class LoyaltyConsignEngine(models.AbstractModel):
         for request in requests:
             if not isinstance(request, dict):
                 raise ValidationError(
-                    'Every authorization request must be a normalized mapping.'
+                    _('Every authorization request must be a normalized mapping.')
                 )
             if forbidden & set(request):
                 raise ValidationError(
-                    'Authorization requests cannot provide price or issue movement data.'
+                    _('Authorization requests cannot provide price or issue movement data.')
                 )
             card = self._coerce_record(
                 'loyalty.card',
                 request.get('card') or request.get('card_id')
                 or request.get('loyalty_card') or request.get('loyalty_card_id'),
-                'consignment card',
+                _('consignment card'),
             )
             product = self._coerce_record(
                 'product.product',
                 request.get('product') or request.get('product_id'),
-                'authorization product variant',
+                _('authorization product variant'),
             )
             request_uom = self._coerce_record(
                 'uom.uom',
                 request.get('product_uom') or request.get('product_uom_id')
                 or request.get('uom') or request.get('uom_id') or product.uom_id,
-                'authorization UoM',
+                _('authorization UoM'),
             )
             card.check_access('read')
             product.check_access('read')
             request_uom.check_access('read')
             if product.uom_id.category_id != request_uom.category_id:
                 raise ValidationError(
-                    'The authorization product and UoM must have the same category.'
+                    _('The authorization product and UoM must have the same category.')
                 )
             raw_quantity = request.get(
                 'quantity', request.get('qty', request.get('requested_quantity', 0.0)),
@@ -412,7 +412,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             )
             if quantity <= 0.0:
                 raise ValidationError(
-                    'Every authorization quantity must be positive before aggregation.'
+                    _('Every authorization quantity must be positive before aggregation.')
                 )
             key = (card.id, product.id, product.uom_id.id)
             if key not in aggregated:
@@ -437,7 +437,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 precision_rounding=product.uom_id.rounding,
             ) <= 0:
                 raise ValidationError(
-                    'Authorization quantity must be positive after UoM rounding.'
+                    _('Authorization quantity must be positive after UoM rounding.')
                 )
             item['request_uom_ids'] = sorted(item['request_uom_ids'])
             normalized.append(item)
@@ -450,33 +450,33 @@ class LoyaltyConsignEngine(models.AbstractModel):
             card = self.env['loyalty.card'].sudo().browse(item['card_id']).exists()
             product = self.env['product.product'].sudo().browse(item['product_id']).exists()
             if not card or not product:
-                raise ValidationError('The authorization card or product no longer exists.')
+                raise ValidationError(_('The authorization card or product no longer exists.'))
             if not card.active or not card.is_consign:
-                raise ValidationError('Authorization requires an active consignment card.')
+                raise ValidationError(_('Authorization requires an active consignment card.'))
             if not card.partner_id or card.partner_id != partner:
                 raise ValidationError(
-                    'The consignment card owner must match the exact customer.'
+                    _('The consignment card owner must match the exact customer.')
                 )
             if (
                 not card.company_id or not card.program_id.company_id
                 or card.company_id != company or card.program_id.company_id != company
             ):
                 raise ValidationError(
-                    'The card and program must belong to the exact authorization company.'
+                    _('The card and program must belong to the exact authorization company.')
                 )
             if not card.program_id.active or card.program_id.program_type != 'consign':
                 raise ValidationError(
-                    'Authorization requires an active consignment program.'
+                    _('Authorization requires an active consignment program.')
                 )
             if product.company_id and product.company_id != company:
-                raise ValidationError('The authorization product belongs to another company.')
+                raise ValidationError(_('The authorization product belongs to another company.'))
             request_uoms = self.env['uom.uom'].sudo().browse(item['request_uom_ids'])
             if len(request_uoms) != len(item['request_uom_ids']) or any(
                 request_uom.category_id != product.uom_id.category_id
                 for request_uom in request_uoms
             ):
                 raise ValidationError(
-                    'The authorization product and UoM must have the same category.'
+                    _('The authorization product and UoM must have the same category.')
                 )
             projection = self.env['loyalty.consign.line'].sudo().search([
                 ('card_id', '=', card.id),
@@ -485,7 +485,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             ], limit=1)
             if not projection:
                 raise ValidationError(
-                    'The exact card, product variant, and base UoM projection is missing.'
+                    _('The exact card, product variant, and base UoM projection is missing.')
                 )
             item['projection_id'] = projection.id
 
@@ -510,7 +510,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             return False
         if operation.payload_hash != payload_hash:
             raise ValidationError(
-                'The idempotency key was already used with a different payload.'
+                _('The idempotency key was already used with a different payload.')
             )
         if operation.state == 'done' and len(operation.hold_ids) == 1:
             return operation_model.browse(operation.ids)
@@ -538,7 +538,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             return False
         if operation.payload_hash != payload_hash:
             raise ValidationError(
-                'The idempotency key was already used with a different payload.'
+                _('The idempotency key was already used with a different payload.')
             )
         if (
             operation.state == 'done'
@@ -553,7 +553,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
         self, source_snapshot, partner, company, hold,
     ):
         """Validate immutable command dimensions before a new lifecycle journal."""
-        hold = self._coerce_record('loyalty.consign.hold', hold, 'authorization Hold')
+        hold = self._coerce_record('loyalty.consign.hold', hold, _('authorization Hold'))
         hold.check_access('read')
         if (
             hold.company_id != company or hold.partner_id != partner
@@ -561,12 +561,12 @@ class LoyaltyConsignEngine(models.AbstractModel):
             or hold.source_res_id != source_snapshot['res_id']
         ):
             raise ValidationError(
-                'The authorization Hold must match the exact source, company, and customer.'
+                _('The authorization Hold must match the exact source, company, and customer.')
             )
         if hold.state != 'active':
-            raise ValidationError('Capture or release requires an active Hold.')
+            raise ValidationError(_('Capture or release requires an active Hold.'))
         if hold.expires_at <= fields.Datetime.now():
-            raise ValidationError('Capture or release requires an unexpired Hold.')
+            raise ValidationError(_('Capture or release requires an unexpired Hold.'))
         return hold
 
     @api.model
@@ -592,16 +592,16 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 or operation.operation_type != operation_type
                 or (operation.result_json or {}).get('hold_id') != hold.id
             ):
-                raise ValidationError('The replayed Hold lifecycle command is not complete.')
+                raise ValidationError(_('The replayed Hold lifecycle command is not complete.'))
         return operation, replay
 
     @api.model
     def _capture(self, source, partner, hold, idempotency_key):
         """Append exact redeem facts and atomically capture one authorization Hold."""
         source_snapshot = self._source_snapshot(source)
-        partner = self._coerce_record('res.partner', partner, 'customer')
+        partner = self._coerce_record('res.partner', partner, _('customer'))
         company = self._authorization_company(source_snapshot['record'], partner)
-        hold = self._coerce_record('loyalty.consign.hold', hold, 'authorization Hold')
+        hold = self._coerce_record('loyalty.consign.hold', hold, _('authorization Hold'))
         replay = self._find_completed_hold_lifecycle_replay(
             'capture', company, partner, source_snapshot, idempotency_key, hold.id,
         )
@@ -657,9 +657,9 @@ class LoyaltyConsignEngine(models.AbstractModel):
     def _release(self, source, partner, hold, idempotency_key):
         """Release one active authorization Hold without appending a movement."""
         source_snapshot = self._source_snapshot(source)
-        partner = self._coerce_record('res.partner', partner, 'customer')
+        partner = self._coerce_record('res.partner', partner, _('customer'))
         company = self._authorization_company(source_snapshot['record'], partner)
-        hold = self._coerce_record('loyalty.consign.hold', hold, 'authorization Hold')
+        hold = self._coerce_record('loyalty.consign.hold', hold, _('authorization Hold'))
         replay = self._find_completed_hold_lifecycle_replay(
             'release', company, partner, source_snapshot, idempotency_key, hold.id,
         )
@@ -717,7 +717,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             return False
         if operation.payload_hash != payload_hash:
             raise ValidationError(
-                'The idempotency key was already used with a different payload.'
+                _('The idempotency key was already used with a different payload.')
             )
         if (
             operation.state == 'done'
@@ -735,11 +735,11 @@ class LoyaltyConsignEngine(models.AbstractModel):
     ):
         """Validate trusted source and immutable original movement dimensions."""
         original = self._coerce_record(
-            'loyalty.consign.movement', original, 'original consignment movement',
+            'loyalty.consign.movement', original, _('original consignment movement'),
         )
         original.check_access('read')
         if original.movement_type != expected_type:
-            raise ValidationError('The original movement has an incompatible type.')
+            raise ValidationError(_('The original movement has an incompatible type.'))
         if (
             original.company_id != company
             or original.partner_id != partner
@@ -747,7 +747,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             or original.source_res_id != source_snapshot['res_id']
         ):
             raise ValidationError(
-                'The original movement must match the exact source, company, and customer.'
+                _('The original movement must match the exact source, company, and customer.')
             )
         if (
             not original.card_id.is_consign
@@ -755,7 +755,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             or original.aggregate_line_id.partner_id != partner
             or original.aggregate_line_id.company_id != company
         ):
-            raise ValidationError('The original consignment movement dimensions are invalid.')
+            raise ValidationError(_('The original consignment movement dimensions are invalid.'))
         return original
 
     @api.model
@@ -766,7 +766,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
         if float_compare(
             rounded, 0.0, precision_rounding=original.product_uom_id.rounding,
         ) <= 0:
-            raise ValidationError('Reversal quantity must be positive after UoM rounding.')
+            raise ValidationError(_('Reversal quantity must be positive after UoM rounding.'))
         return rounded
 
     @api.model
@@ -798,7 +798,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 or (operation.result_json or {}).get('movement_type') != movement_type
                 or len(operation.movement_ids) != 1
             ):
-                raise ValidationError('The replayed reversal command is not complete.')
+                raise ValidationError(_('The replayed reversal command is not complete.'))
         return operation, replay
 
     @api.model
@@ -808,10 +808,10 @@ class LoyaltyConsignEngine(models.AbstractModel):
     ):
         """Append one exact linked reversal under a durable reverse operation."""
         source_snapshot = self._source_snapshot(source)
-        partner = self._coerce_record('res.partner', partner, 'customer')
+        partner = self._coerce_record('res.partner', partner, _('customer'))
         company = self._authorization_company(source_snapshot['record'], partner)
         original = self._coerce_record(
-            'loyalty.consign.movement', original, 'original consignment movement',
+            'loyalty.consign.movement', original, _('original consignment movement'),
         )
         quantity = self._normalized_reverse_quantity(original, quantity)
         replay = self._find_completed_reverse_replay(
@@ -877,7 +877,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             'woow_loyalty_consign.group_consign_manager'
         ):
             raise ValidationError(
-                'Only Consign Managers may execute manual consignment adjustments.'
+                _('Only Consign Managers may execute manual consignment adjustments.')
             )
 
     @api.model
@@ -891,22 +891,22 @@ class LoyaltyConsignEngine(models.AbstractModel):
         """
         self._require_manual_manager()
         source_snapshot = self._source_snapshot(source)
-        card = self._coerce_record('loyalty.card', card, 'consignment card')
-        product = self._coerce_record('product.product', product, 'adjustment product')
-        uom = self._coerce_record('uom.uom', uom or product.uom_id, 'adjustment UoM')
+        card = self._coerce_record('loyalty.card', card, _('consignment card'))
+        product = self._coerce_record('product.product', product, _('adjustment product'))
+        uom = self._coerce_record('uom.uom', uom or product.uom_id, _('adjustment UoM'))
         if not (reason or '').strip():
-            raise ValidationError('An adjustment reason is required.')
+            raise ValidationError(_('An adjustment reason is required.'))
         if product.uom_id.category_id != uom.category_id:
-            raise ValidationError('The adjustment product and UoM must have the same category.')
+            raise ValidationError(_('The adjustment product and UoM must have the same category.'))
         company = source_snapshot['record'].company_id if 'company_id' in source_snapshot['record']._fields else False
         if not company or company not in self.env.companies:
-            raise ValidationError('The adjustment source company is not allowed for this user.')
+            raise ValidationError(_('The adjustment source company is not allowed for this user.'))
         if card.company_id != company or card.program_id.company_id != company:
-            raise ValidationError('The adjustment card and source must belong to one exact company.')
+            raise ValidationError(_('The adjustment card and source must belong to one exact company.'))
         if not card.is_consign or not card.active or not card.partner_id:
-            raise ValidationError('Adjustments require an active consignment card with an owner.')
+            raise ValidationError(_('Adjustments require an active consignment card with an owner.'))
         if product.company_id and product.company_id != company:
-            raise ValidationError('The adjustment product belongs to another company.')
+            raise ValidationError(_('The adjustment product belongs to another company.'))
         normalized_quantity = uom._compute_quantity(quantity, product.uom_id, round=False)
         normalized_quantity = float_round(
             normalized_quantity, precision_rounding=product.uom_id.rounding,
@@ -914,13 +914,13 @@ class LoyaltyConsignEngine(models.AbstractModel):
         if float_compare(
             normalized_quantity, 0.0, precision_rounding=product.uom_id.rounding,
         ) == 0:
-            raise ValidationError('The adjustment quantity cannot be zero after UoM rounding.')
+            raise ValidationError(_('The adjustment quantity cannot be zero after UoM rounding.'))
         line = self.env['loyalty.consign.line'].sudo().search([
             ('card_id', '=', card.id), ('product_id', '=', product.id),
             ('product_uom_id', '=', product.uom_id.id),
         ], limit=1)
         if not line:
-            raise ValidationError('The exact card, product, and base UoM projection is missing.')
+            raise ValidationError(_('The exact card, product, and base UoM projection is missing.'))
         movement_type = 'adjustment_in' if normalized_quantity > 0 else 'adjustment_out'
         absolute_quantity = abs(normalized_quantity)
         payload = {
@@ -939,10 +939,10 @@ class LoyaltyConsignEngine(models.AbstractModel):
         ], limit=1)
         if existing:
             if existing.payload_hash != payload_hash:
-                raise ValidationError('The idempotency key was already used with a different payload.')
+                raise ValidationError(_('The idempotency key was already used with a different payload.'))
             if existing.state == 'done' and existing.operation_type == 'adjust' and len(existing.movement_ids) == 1:
                 return operation_model.browse(existing.ids)
-            raise ValidationError('The replayed adjustment command is not complete.')
+            raise ValidationError(_('The replayed adjustment command is not complete.'))
         operation, replay = operation_model._open_command(
             operation_type='adjust', company=company, partner=card.partner_id,
             source_model=card._name, source_res_id=card.id,
@@ -958,7 +958,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
             (card.id,),
         )
         if not self.env.cr.fetchone():
-            raise ValidationError('The adjustment card no longer exists.')
+            raise ValidationError(_('The adjustment card no longer exists.'))
         movement_model = self.env['loyalty.consign.movement']
         movement_model._lock_projection_token(line)
         self.env.cr.execute(
@@ -981,7 +981,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
         card.invalidate_recordset()
         line.invalidate_recordset()
         if not card.active or not card.is_consign or line.card_id != card:
-            raise ValidationError('The adjustment dimensions changed while the command was locking.')
+            raise ValidationError(_('The adjustment dimensions changed while the command was locking.'))
         line._reconcile_projection()
         movement = movement_model._append_to_operation(
             operation=operation, aggregate_line=line, movement_type=movement_type,
@@ -1008,7 +1008,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 (card_id,),
             )
             if not self.env.cr.fetchone():
-                raise ValidationError('The authorization card no longer exists.')
+                raise ValidationError(_('The authorization card no longer exists.'))
         for projection_id in projection_ids:
             self.env.cr.execute(
                 '''UPDATE loyalty_consign_line SET write_date = write_date
@@ -1016,7 +1016,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 (projection_id,),
             )
             if not self.env.cr.fetchone():
-                raise ValidationError('The authorization projection no longer exists.')
+                raise ValidationError(_('The authorization projection no longer exists.'))
         cards = self.env['loyalty.card'].sudo().browse(card_ids)
         projections = self.env['loyalty.consign.line'].sudo().browse(projection_ids)
         cards.invalidate_recordset()
@@ -1035,7 +1035,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 or line.product_uom_id.id != item['product_uom_id']
             ):
                 raise ValidationError(
-                    'An authorization dimension changed while the command was locking.'
+                    _('An authorization dimension changed while the command was locking.')
                 )
         projections._reconcile_projection()
 
@@ -1087,7 +1087,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 remaining, line.qty_available, precision_rounding=rounding,
             ) > 0:
                 raise ValidationError(
-                    'The authorization request exceeds authoritative available quantity.'
+                    _('The authorization request exceeds authoritative available quantity.')
                 )
             states = movement_model._fifo_issue_availability(
                 line, include_active_holds=True,
@@ -1115,7 +1115,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 remaining, 0.0, precision_rounding=rounding,
             ) > 0:
                 raise ValidationError(
-                    'The authorization request cannot be allocated to exact FIFO issues.'
+                    _('The authorization request cannot be allocated to exact FIFO issues.')
                 )
         return plan
 
@@ -1123,7 +1123,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
     def _authorize(self, source, partner, requests, idempotency_key):
         """Atomically authorize exact card/product quantities for 30 minutes."""
         source_snapshot = self._source_snapshot(source)
-        partner = self._coerce_record('res.partner', partner, 'customer')
+        partner = self._coerce_record('res.partner', partner, _('customer'))
         company = self._authorization_company(source_snapshot['record'], partner)
         normalized = self._normalize_authorization_requests(
             requests, company, partner,
@@ -1157,7 +1157,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
         )
         if replay:
             if operation.state != 'done' or len(operation.hold_ids) != 1:
-                raise ValidationError('The replayed authorization command is not complete.')
+                raise ValidationError(_('The replayed authorization command is not complete.'))
             return operation
 
         cards, projections = self._lock_authorization_dimensions(

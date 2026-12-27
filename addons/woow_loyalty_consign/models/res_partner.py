@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class ResPartner(models.Model):
     _inherit = 'res.partner'
 
     consign_card_count = fields.Integer(
-        string='寄品卡', compute='_compute_consign_card_count',
+        string='Consignment Cards', compute='_compute_consign_card_count',
     )
 
     def _compute_consign_card_count(self):
@@ -25,7 +25,7 @@ class ResPartner(models.Model):
         ])
         action = {
             'type': 'ir.actions.act_window',
-            'name': '寄品卡',
+            'name': _('Consignment Cards'),
             'res_model': 'loyalty.card',
             'view_mode': 'list,form',
             'domain': [('id', 'in', cards.ids)],

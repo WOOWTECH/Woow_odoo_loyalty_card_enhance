@@ -1,6 +1,6 @@
 import json
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import float_compare
 
@@ -71,10 +71,10 @@ class LoyaltyConsignRefundSaga(models.Model):
     def _check_idempotency_key(self):
         for saga in self:
             if not (saga.idempotency_key or '').strip():
-                raise ValidationError('The refund saga idempotency key is required.')
+                raise ValidationError(_('The refund saga idempotency key is required.'))
 
     def unlink(self):
-        raise ValidationError('Refund sagas are retained for audit and cannot be deleted.')
+        raise ValidationError(_('Refund sagas are retained for audit and cannot be deleted.'))
 
     @api.model
     def _canonical_payload(self, payload):
@@ -91,31 +91,31 @@ class LoyaltyConsignRefundSaga(models.Model):
         must never call this method directly.
         """
         if not isinstance(source, models.BaseModel):
-            raise ValidationError('The refund source must be a trusted record.')
+            raise ValidationError(_('The refund source must be a trusted record.'))
         source.ensure_one()
         partner.ensure_one()
         currency.ensure_one()
         company = source.company_id if 'company_id' in source._fields else False
         if not company or partner.company_id and partner.company_id != company:
-            raise ValidationError('The refund source and customer must belong to one company.')
+            raise ValidationError(_('The refund source and customer must belong to one company.'))
         if not idempotency_key or not idempotency_key.strip():
-            raise ValidationError('A refund idempotency key is required.')
+            raise ValidationError(_('A refund idempotency key is required.'))
         if cash_amount < 0:
-            raise ValidationError('Refund cash amount cannot be negative.')
+            raise ValidationError(_('Refund cash amount cannot be negative.'))
         normalized = []
         for item in reversals or []:
             if not isinstance(item, dict):
-                raise ValidationError('Every refund reversal must be a mapping.')
+                raise ValidationError(_('Every refund reversal must be a mapping.'))
             movement = self.env['loyalty.consign.movement'].browse(item.get('movement_id'))
             movement.ensure_one()
             if not movement.exists() or movement.company_id != company:
-                raise ValidationError('A refund reversal movement is invalid for this company.')
+                raise ValidationError(_('A refund reversal movement is invalid for this company.'))
             kind = item.get('kind')
             if kind not in ('redeem', 'issue') or movement.movement_type != kind:
-                raise ValidationError('A refund reversal must name its exact original movement type.')
+                raise ValidationError(_('A refund reversal must name its exact original movement type.'))
             quantity = float(item.get('quantity', 0.0))
             if float_compare(quantity, 0.0, precision_rounding=movement.product_uom_id.rounding) <= 0:
-                raise ValidationError('A refund reversal quantity must be positive.')
+                raise ValidationError(_('A refund reversal quantity must be positive.'))
             normalized.append({
                 'kind': kind, 'movement_id': movement.id, 'quantity': quantity,
             })
@@ -131,7 +131,7 @@ class LoyaltyConsignRefundSaga(models.Model):
         ], limit=1)
         if existing:
             if self._canonical_payload(existing.requested_payload) != canonical:
-                raise ValidationError('The refund idempotency key was already used with a different payload.')
+                raise ValidationError(_('The refund idempotency key was already used with a different payload.'))
             return existing
         return self.sudo().create({
             'company_id': company.id,
@@ -151,7 +151,7 @@ class LoyaltyConsignRefundSaga(models.Model):
         """Advance one refund saga; only terminal done restores entitlement."""
         self.ensure_one()
         if payment_state not in ('pending', 'done', 'error', 'cancel'):
-            raise ValidationError('The refund payment state is invalid.')
+            raise ValidationError(_('The refund payment state is invalid.'))
         if child_transaction:
             child_transaction.ensure_one()
             self.write({
@@ -162,19 +162,19 @@ class LoyaltyConsignRefundSaga(models.Model):
         if self.state == 'done':
             if payment_state == 'done':
                 return self
-            raise ValidationError('A completed refund saga cannot change payment state.')
+            raise ValidationError(_('A completed refund saga cannot change payment state.'))
         if payment_state != 'done':
             self.write({'state': payment_state})
             return self
         source = self.env[self.source_model].browse(self.source_res_id).exists()
         if not source:
-            raise ValidationError('The refund source no longer exists.')
+            raise ValidationError(_('The refund source no longer exists.'))
         engine = self.env['loyalty.consign.engine']
         operations = self.env['loyalty.consign.operation']
         for item in self.coverage_snapshot.get('reversals', []):
             movement = self.env['loyalty.consign.movement'].browse(item['movement_id']).exists()
             if not movement:
-                raise ValidationError('The original movement no longer exists.')
+                raise ValidationError(_('The original movement no longer exists.'))
             key = '%s:%s:%s' % (self.idempotency_key, item['kind'], movement.id)
             if item['kind'] == 'redeem':
                 operation = engine._reverse_redeem(

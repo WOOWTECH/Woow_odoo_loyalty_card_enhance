@@ -1,0 +1,113 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_mc_membership
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Canceled"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "End Date"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Expired"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Fee"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Free Member"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Invoiced"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_breadcrumb_membership
+msgid "Member Center"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.mc_hub_membership_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_breadcrumb_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Membership"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Membership Plan"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Membership Status"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "None"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Paid"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Start Date"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Status"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.mc_hub_membership_card
+msgid "View Membership Plans &amp; Duration"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "Waiting"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model_terms:ir.ui.view,arch_db:woow_mc_membership.portal_mc_membership
+msgid "You have not joined any membership plan yet."
+msgstr ""
+
+#. module: woow_mc_membership
+#: model:ir.module.module,shortdesc:base.module_woow_mc_membership
+msgid "Member Center - Membership"
+msgstr ""
+
+#. module: woow_mc_membership
+#: model:ir.module.module,summary:base.module_woow_mc_membership
+msgid "Membership status and plans in the Member Center"
+msgstr ""

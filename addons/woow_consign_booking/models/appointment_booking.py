@@ -15,29 +15,29 @@ class AppointmentBooking(models.Model):
 
     consign_line_id = fields.Many2one(
         'loyalty.consign.line',
-        string='寄品明細',
+        string='Consignment Line',
         ondelete='set null',
         copy=False,
-        help='舊版預約扣點留下的歷史關聯；新預約不再寫入。',
+        help='Historical link left by the former booking redemption; new bookings no longer write it.',
     )
     consign_card_id = fields.Many2one(
         'loyalty.card',
-        string='寄品卡',
+        string='Consignment Card',
         related='consign_line_id.card_id',
         store=True,
     )
     consign_reserved_qty = fields.Float(
-        '已預留數量',
+        'Reserved Quantity (legacy)',
         default=0.0,
         copy=False,
-        help='舊版預約預留的歷史數值；新預約不再預留寄品數量。',
+        help='Historical value reserved by former bookings; new bookings no longer reserve consignment quantities.',
     )
     consign_redemption_id = fields.Many2one(
         'loyalty.consign.redemption',
-        string='核銷單',
+        string='Redemption Document',
         ondelete='set null',
         copy=False,
-        help='舊版預約扣點建立的歷史核銷單；新預約不再建立。',
+        help='Historical redemption document created by the former booking redemption; new bookings no longer create one.',
     )
     consign_enabled = fields.Boolean(
         related='appointment_type_id.consign_enabled',

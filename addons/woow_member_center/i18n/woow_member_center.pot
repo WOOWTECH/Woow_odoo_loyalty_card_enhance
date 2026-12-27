@@ -1,0 +1,162 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_member_center
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: woow_member_center
+#. odoo-python
+#: code:addons/woow_member_center/controllers/portal.py:0
+msgid "Coupon"
+msgstr ""
+
+#. module: woow_member_center
+#. odoo-python
+#: code:addons/woow_member_center/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_mc_card_history
+msgid "Date"
+msgstr ""
+
+#. module: woow_member_center
+#. odoo-python
+#: code:addons/woow_member_center/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_mc_card_history
+msgid "Description"
+msgstr ""
+
+#. module: woow_member_center
+#. odoo-python
+#: code:addons/woow_member_center/controllers/portal.py:0
+msgid "E-Wallet"
+msgstr ""
+
+#. module: woow_member_center
+#. odoo-python
+#: code:addons/woow_member_center/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_mc_card_history
+msgid "Earned"
+msgstr ""
+
+#. module: woow_member_center
+#. odoo-python
+#: code:addons/woow_member_center/controllers/portal.py:0
+msgid "Gift Card"
+msgstr ""
+
+#. module: woow_member_center
+#: model:ir.model,name:woow_member_center.model_loyalty_history
+msgid "History for Loyalty cards and Ewallets"
+msgstr ""
+
+#. module: woow_member_center
+#. odoo-python
+#: code:addons/woow_member_center/controllers/portal.py:0
+msgid "Loyalty Card"
+msgstr ""
+
+#. module: woow_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_breadcrumb_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_my_home_member_center
+msgid "Member Center"
+msgstr ""
+
+#. module: woow_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_my_home_member_center
+msgid "My Member Services"
+msgstr ""
+
+#. module: woow_member_center
+#: model:ir.model.fields,field_description:woow_member_center.field_loyalty_history__balance_after
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_mc_card_history
+msgid "New Balance"
+msgstr ""
+
+#. module: woow_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_member_center_hub
+msgid "No member services available."
+msgstr ""
+
+#. module: woow_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_mc_card_history
+msgid "No transaction history available."
+msgstr ""
+
+#. module: woow_member_center
+#: model:ir.model.fields,field_description:woow_member_center.field_loyalty_history__balance_before
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_mc_card_history
+msgid "Previous Balance"
+msgstr ""
+
+#. module: woow_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_mc_card_history
+msgid "Related Order"
+msgstr ""
+
+#. module: woow_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_breadcrumb_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_mc_card_history
+msgid "Transaction History"
+msgstr ""
+
+#. module: woow_member_center
+#. odoo-python
+#: code:addons/woow_member_center/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_mc_card_history
+msgid "Used"
+msgstr ""
+
+#. module: woow_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+msgid "View All History ("
+msgstr ""
+
+#. module: woow_member_center
+#: model_terms:ir.ui.view,arch_db:woow_member_center.portal_loyalty_history_table
+msgid "records)"
+msgstr ""
+
+#. module: woow_member_center
+#: model:ir.module.module,shortdesc:base.module_woow_member_center
+msgid "Loyalty Member Center"
+msgstr ""
+
+#. module: woow_member_center
+#: model:ir.module.module,summary:base.module_woow_member_center
+msgid "Member Center portal hub: modular, install only the features you need"
+msgstr ""
+
+#. module: woow_member_center
+#: model:ir.module.module,description:base.module_woow_member_center
+msgid ""
+"\n"
+"Member Center portal hub\n"
+"========================\n"
+"One Member Center page for the portal; the feature modules add their cards to it by xpath:\n"
+"\n"
+"Modules that go with it:\n"
+"- woow_mc_ewallet: eWallet\n"
+"- woow_mc_loyalty: loyalty cards\n"
+"- woow_mc_gift_card: gift cards\n"
+"- woow_mc_coupon: coupons\n"
+"- woow_mc_consign: consignment cards\n"
+"- woow_mc_membership: membership\n"
+msgstr ""

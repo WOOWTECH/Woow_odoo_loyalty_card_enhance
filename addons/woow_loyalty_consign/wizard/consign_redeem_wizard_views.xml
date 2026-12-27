@@ -6,7 +6,7 @@
         <field name="name">consign.redeem.wizard.form</field>
         <field name="model">consign.redeem.wizard</field>
         <field name="arch" type="xml">
-            <form string="寄品核銷">
+            <form string="Consignment Redemption">
                 <group>
                     <group>
                         <field name="card_id"/>
@@ -30,12 +30,12 @@
                     </list>
                 </field>
                 <group>
-                    <field name="service_note" required="1" placeholder="施打劑量、操作師、備註..."/>
+                    <field name="service_note" required="1" placeholder="Dosage, practitioner, notes..."/>
                 </group>
                 <footer>
                     <button name="action_confirm" type="object"
-                            string="確認核銷" class="btn-primary"/>
-                    <button string="取消" class="btn-secondary" special="cancel"/>
+                            string="Confirm Redemption" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>

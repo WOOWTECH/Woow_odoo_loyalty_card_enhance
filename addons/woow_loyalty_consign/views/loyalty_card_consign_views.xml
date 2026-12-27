@@ -12,16 +12,16 @@
                 <header invisible="not is_consign">
                     <button name="action_send_consign_card"
                             type="object"
-                            string="重寄通知"
+                            string="Resend Notification"
                             class="btn-secondary"/>
                     <button name="action_open_redeem_wizard"
                             type="object"
-                            string="核銷"
+                            string="Redeem"
                             groups="woow_loyalty_consign.group_consign_manager"
                             class="btn-primary"/>
                     <button name="action_open_adjust_wizard"
                             type="object"
-                            string="調整"
+                            string="Adjust"
                             groups="woow_loyalty_consign.group_consign_manager"
                             class="btn-secondary"/>
                 </header>
@@ -61,7 +61,7 @@
             <!-- 在 partner_id 後顯示寄品卡現值總額 -->
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="is_consign" invisible="1"/>
-                <label string="寄品現值" for="consign_total_remaining_value"
+                <label string="Consignment Value" for="consign_total_remaining_value"
                        invisible="not is_consign"/>
                 <div invisible="not is_consign">
                     <field name="consign_total_remaining_value" nolabel="1"
@@ -71,7 +71,7 @@
 
             <!-- 在 notebook 中加入寄品頁籤 -->
             <xpath expr="//notebook" position="inside">
-                <page string="寄品明細" name="consign_lines"
+                <page string="Consignment Lines" name="consign_lines"
                       invisible="not is_consign">
                     <group>
                         <group>
@@ -100,7 +100,7 @@
                         </list>
                     </field>
                 </page>
-                <page string="核銷紀錄" name="consign_redemptions"
+                <page string="Redemption Records" name="consign_redemptions"
                       invisible="not is_consign">
                     <field name="consign_redemption_ids" nolabel="1">
                         <list>
@@ -124,10 +124,10 @@
             <list decoration-muted="not active">
                 <field name="code"/>
                 <field name="partner_id"/>
-                <field name="consign_total_remaining_qty" string="剩餘數量"/>
-                <field name="consign_total_remaining_value" string="剩餘金額"/>
-                <field name="consign_active_lines" string="有效品項"/>
-                <field name="create_date" string="建立日期"/>
+                <field name="consign_total_remaining_qty" string="Remaining Quantity"/>
+                <field name="consign_total_remaining_value" string="Remaining Amount"/>
+                <field name="consign_active_lines" string="Active Items"/>
+                <field name="create_date" string="Created On"/>
                 <field name="program_id"/>
                 <field name="active" column_invisible="True"/>
             </list>
@@ -143,19 +143,19 @@
                 <field name="code"/>
                 <field name="partner_id"/>
                 <field name="program_id"/>
-                <filter name="filter_active" string="有效" domain="[('active', '=', True)]"/>
-                <filter name="filter_has_remaining" string="有剩餘"
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="filter_has_remaining" string="Has Remaining"
                         domain="[('consign_total_remaining_qty', '>', 0)]"/>
                 <separator/>
-                <filter name="group_partner" string="依客戶" context="{'group_by': 'partner_id'}"/>
-                <filter name="group_program" string="依方案" context="{'group_by': 'program_id'}"/>
+                <filter name="group_partner" string="By Customer" context="{'group_by': 'partner_id'}"/>
+                <filter name="group_program" string="By Program" context="{'group_by': 'program_id'}"/>
             </search>
         </field>
     </record>
 
     <!-- 寄品卡動作 -->
     <record id="loyalty_card_consign_action" model="ir.actions.act_window">
-        <field name="name">寄品卡</field>
+        <field name="name">Consignment Cards</field>
         <field name="res_model">loyalty.card</field>
         <field name="view_mode">list,form</field>
         <field name="domain">[('is_consign', '=', True)]</field>
@@ -163,10 +163,10 @@
         <field name="context">{'search_default_filter_active': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                目前沒有寄品卡
+                No consignment cards yet
             </p>
             <p>
-                寄品卡會在銷售訂單確認時自動建立。
+                Consignment cards are created automatically when a sales order is confirmed.
             </p>
         </field>
     </record>

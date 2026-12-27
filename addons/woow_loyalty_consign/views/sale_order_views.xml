@@ -16,7 +16,7 @@
                         icon="fa-archive"
                         invisible="consign_line_count == 0">
                     <field name="consign_line_count" widget="statinfo"
-                           string="寄品"/>
+                           string="Consignment"/>
                 </button>
                 <button name="action_view_consign_movements"
                         type="object"

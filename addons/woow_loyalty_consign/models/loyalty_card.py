@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 
@@ -9,13 +9,13 @@ class LoyaltyCard(models.Model):
     _description = 'Loyalty Card'
 
     is_consign = fields.Boolean(
-        string='是寄品卡', compute='_compute_is_consign', store=True,
+        string='Is Consignment Card', compute='_compute_is_consign', store=True,
     )
     consign_line_ids = fields.One2many(
-        'loyalty.consign.line', 'card_id', string='寄品明細', copy=False,
+        'loyalty.consign.line', 'card_id', string='Consignment Lines', copy=False,
     )
     consign_redemption_ids = fields.One2many(
-        'loyalty.consign.redemption', 'card_id', string='核銷紀錄', copy=False,
+        'loyalty.consign.redemption', 'card_id', string='Redemption Records', copy=False,
     )
     consign_movement_ids = fields.One2many(
         'loyalty.consign.movement', 'card_id', string='Ledger Movements', copy=False,
@@ -24,14 +24,14 @@ class LoyaltyCard(models.Model):
         string='Movement Count', compute='_compute_consign_movement_count',
     )
     consign_total_remaining_qty = fields.Float(
-        string='剩餘總數量', compute='_compute_consign_totals', store=True,
+        string='Total Remaining Quantity', compute='_compute_consign_totals', store=True,
     )
     consign_total_remaining_value = fields.Monetary(
-        string='剩餘總金額', compute='_compute_consign_totals', store=True,
+        string='Total Remaining Amount', compute='_compute_consign_totals', store=True,
         currency_field='currency_id',
     )
     consign_active_lines = fields.Integer(
-        string='有效品項數', compute='_compute_consign_totals', store=True,
+        string='Active Item Count', compute='_compute_consign_totals', store=True,
     )
 
     def write(self, vals):
@@ -47,7 +47,7 @@ class LoyaltyCard(models.Model):
                         (card_id,),
                     )
                     if not self.env.cr.fetchone():
-                        raise ValidationError('The consignment card no longer exists.')
+                        raise ValidationError(_('The consignment card no longer exists.'))
                 self.env.cr.execute(
                     '''SELECT hold.id
                          FROM loyalty_consign_hold hold
@@ -66,7 +66,7 @@ class LoyaltyCard(models.Model):
                 )
                 if self.env.cr.fetchall():
                     raise ValidationError(
-                        'A consignment card with an active Hold cannot be deactivated.'
+                        _('A consignment card with an active Hold cannot be deactivated.')
                     )
         return super().write(vals)
 
@@ -113,6 +113,25 @@ class LoyaltyCard(models.Model):
             lambda line: line.state == 'active' and line.qty_available > 0
         )
 
+    def _consign_mail_lang(self):
+        """Language of the deposit notification (``lang`` of its template).
+
+        The mail is often sent without a logged-in user, so never rely on the
+        environment language: the customer's language, then the company's. When
+        that is English or unset, an active zh_TW wins, because a Taiwanese
+        site often still has en_US on its company contact.
+        """
+        self.ensure_one()
+        installed = {code for code, _name in self.env['res.lang'].get_installed()}
+        if self.partner_id.lang in installed:
+            return self.partner_id.lang
+        company_lang = self.company_id.partner_id.lang
+        if company_lang in installed and not company_lang.startswith('en'):
+            return company_lang
+        if 'zh_TW' in installed:
+            return 'zh_TW'
+        return company_lang if company_lang in installed else 'en_US'
+
     def _compute_access_url(self):
         super()._compute_access_url()
         for card in self:
@@ -158,7 +177,7 @@ class LoyaltyCard(models.Model):
     def action_view_consign_movements(self):
         self.ensure_one()
         return {
-            'name': 'Consignment Movements',
+            'name': _('Consignment Movements'),
             'type': 'ir.actions.act_window',
             'res_model': 'loyalty.consign.movement',
             'view_mode': 'list,form',
@@ -177,14 +196,14 @@ class LoyaltyCard(models.Model):
         if not self.env.is_superuser() and not self.env.user.has_group(
             'woow_loyalty_consign.group_consign_manager'
         ):
-            raise AccessError('Only Consign Managers may execute manual consignment commands.')
+            raise AccessError(_('Only Consign Managers may execute manual consignment commands.'))
 
     def action_open_redeem_wizard(self):
         """Open the manager-only backend redemption adapter."""
         self.ensure_one()
         self._require_consign_manager()
         return {
-            'name': '寄品核銷', 'type': 'ir.actions.act_window',
+            'name': _('Consignment Redemption'), 'type': 'ir.actions.act_window',
             'res_model': 'consign.redeem.wizard', 'view_mode': 'form',
             'target': 'new', 'context': {'default_card_id': self.id},
         }
@@ -193,7 +212,7 @@ class LoyaltyCard(models.Model):
         self.ensure_one()
         self._require_consign_manager()
         return {
-            'name': '寄品調整', 'type': 'ir.actions.act_window',
+            'name': _('Consignment Adjustment'), 'type': 'ir.actions.act_window',
             'res_model': 'consign.adjust.wizard', 'view_mode': 'form',
             'target': 'new', 'context': {'default_card_id': self.id},
         }

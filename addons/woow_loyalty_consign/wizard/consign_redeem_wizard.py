@@ -1,6 +1,6 @@
 import uuid
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 
@@ -8,34 +8,34 @@ class ConsignRedeemWizard(models.TransientModel):
     """Manager UI adapter for one idempotent authorize/capture command."""
 
     _name = 'consign.redeem.wizard'
-    _description = '寄品核銷精靈'
+    _description = 'Consignment Redemption Wizard'
     _check_company_auto = True
 
     card_id = fields.Many2one(
-        'loyalty.card', string='寄品卡', required=True, check_company=True,
+        'loyalty.card', string='Consignment Card', required=True, check_company=True,
         domain=[('is_consign', '=', True)],
     )
     company_id = fields.Many2one(related='card_id.company_id', store=True)
-    partner_id = fields.Many2one(related='card_id.partner_id', string='客戶')
-    date_redemption = fields.Datetime(string='核銷日期', default=fields.Datetime.now)
-    staff_user_id = fields.Many2one('res.users', string='服務人員', default=lambda self: self.env.user)
-    service_note = fields.Text(string='服務備註')
+    partner_id = fields.Many2one(related='card_id.partner_id', string='Customer')
+    date_redemption = fields.Datetime(string='Redemption Date', default=fields.Datetime.now)
+    staff_user_id = fields.Many2one('res.users', string='Service Staff', default=lambda self: self.env.user)
+    service_note = fields.Text(string='Service Note')
     submission_uuid = fields.Char(
         string='Submission UUID', required=True, copy=False, readonly=True,
         default=lambda self: uuid.uuid4().hex,
     )
     redemption_id = fields.Many2one(
-        'loyalty.consign.redemption', string='核銷單', readonly=True, copy=False,
+        'loyalty.consign.redemption', string='Redemption Document', readonly=True, copy=False,
         check_company=True,
     )
-    line_ids = fields.One2many('consign.redeem.wizard.line', 'wizard_id', string='核銷明細')
+    line_ids = fields.One2many('consign.redeem.wizard.line', 'wizard_id', string='Redemption Lines')
 
     @api.model
     def _require_manager(self):
         if not self.env.is_superuser() and not self.env.user.has_group(
             'woow_loyalty_consign.group_consign_manager'
         ):
-            raise AccessError('Only Consign Managers may execute manual redemptions.')
+            raise AccessError(_('Only Consign Managers may execute manual redemptions.'))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -74,12 +74,12 @@ class ConsignRedeemWizard(models.TransientModel):
         if self.redemption_id:
             return self._document_action(self.redemption_id)
         if not (self.service_note or '').strip():
-            raise ValidationError('A service note/reason is required before capture.')
+            raise ValidationError(_('A service note/reason is required before capture.'))
         if not (self.submission_uuid or '').strip():
-            raise ValidationError('A stable submission UUID is required before capture.')
+            raise ValidationError(_('A stable submission UUID is required before capture.'))
         selected_lines = self.line_ids.filtered('selected')
         if not selected_lines:
-            raise ValidationError('請至少勾選一筆品項進行核銷。')
+            raise ValidationError(_('Select at least one item to redeem.'))
         existing = self.env['loyalty.consign.redemption'].search([
             ('company_id', '=', self.company_id.id),
             ('submission_uuid', '=', self.submission_uuid),
@@ -88,14 +88,14 @@ class ConsignRedeemWizard(models.TransientModel):
             self._document_values(selected_lines)
         )
         if document.card_id != self.card_id:
-            raise ValidationError('The submission UUID already belongs to another card.')
+            raise ValidationError(_('The submission UUID already belongs to another card.'))
         document.action_done()
         self.write({'redemption_id': document.id})
         return self._document_action(document)
 
     def _document_action(self, document):
         return {
-            'name': '核銷單', 'type': 'ir.actions.act_window',
+            'name': _('Redemption Document'), 'type': 'ir.actions.act_window',
             'res_model': 'loyalty.consign.redemption', 'res_id': document.id,
             'view_mode': 'form', 'target': 'current',
         }
@@ -103,16 +103,16 @@ class ConsignRedeemWizard(models.TransientModel):
 
 class ConsignRedeemWizardLine(models.TransientModel):
     _name = 'consign.redeem.wizard.line'
-    _description = '寄品核銷精靈明細'
+    _description = 'Consignment Redemption Wizard Line'
 
-    wizard_id = fields.Many2one('consign.redeem.wizard', string='精靈', ondelete='cascade')
-    consign_line_id = fields.Many2one('loyalty.consign.line', string='寄品明細')
-    product_id = fields.Many2one(related='consign_line_id.product_id', string='品項')
-    product_desc = fields.Char(related='consign_line_id.product_desc', string='品項說明')
-    qty_available = fields.Float(related='consign_line_id.qty_available', string='可用數量')
-    selected = fields.Boolean(string='勾選', default=False)
-    qty_to_redeem = fields.Float(string='核銷數量')
-    note = fields.Char(string='備註')
+    wizard_id = fields.Many2one('consign.redeem.wizard', string='Wizard', ondelete='cascade')
+    consign_line_id = fields.Many2one('loyalty.consign.line', string='Consignment Line')
+    product_id = fields.Many2one(related='consign_line_id.product_id', string='Item')
+    product_desc = fields.Char(related='consign_line_id.product_desc', string='Item Description')
+    qty_available = fields.Float(related='consign_line_id.qty_available', string='Available Quantity')
+    selected = fields.Boolean(string='Selected', default=False)
+    qty_to_redeem = fields.Float(string='Quantity to Redeem')
+    note = fields.Char(string='Note')
 
     @api.onchange('selected')
     def _onchange_selected(self):

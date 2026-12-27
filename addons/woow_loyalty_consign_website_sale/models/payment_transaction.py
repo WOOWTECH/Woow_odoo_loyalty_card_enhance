@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -56,15 +56,15 @@ class PaymentTransaction(models.Model):
         order._lock_website_consign_payment()
         order.invalidate_recordset(['consign_allocation_version', 'consign_payment_transaction_id'])
         if order.consign_allocation_version != self.consign_allocation_version:
-            raise ValidationError('The checkout cart changed before payment completion.')
+            raise ValidationError(_('The checkout cart changed before payment completion.'))
         if order.consign_payment_transaction_id and order.consign_payment_transaction_id != self:
-            raise ValidationError('Another payment transaction already owns this checkout version.')
+            raise ValidationError(_('Another payment transaction already owns this checkout version.'))
         hold = self.consign_hold_id.exists()
         if not hold or hold.state != 'active':
             # A repeat callback after a successful capture has no side effect.
             if order.consign_payment_transaction_id == self and hold and hold.state == 'captured':
                 return order.consign_capture_operation_id
-            raise ValidationError('The checkout authorization is no longer available.')
+            raise ValidationError(_('The checkout authorization is no longer available.'))
         operation = self.env['loyalty.consign.engine']._capture(
             order, order.partner_id, hold,
             'website-payment-capture-%s-%s-%s' % (self.id, order.id, self.consign_allocation_version),

@@ -1,8 +1,8 @@
 {
-    'name': '會員中心 - 集點卡',
-    'version': '18.0.1.0.2',
+    'name': 'Member Center - Loyalty Cards',
+    'version': '18.0.1.0.3',
     'category': 'Sales/Loyalty',
-    'summary': '會員中心集點卡功能模組',
+    'summary': 'Loyalty cards in the Member Center',
     'author': 'WoowTech',
     'website': 'https://www.woowtech.com',
     'depends': [

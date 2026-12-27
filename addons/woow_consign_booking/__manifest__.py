@@ -1,8 +1,8 @@
 {
-    'name': '寄品卡預約扣點 (Consign Booking Bridge)',
-    'version': '18.0.2.0.1',
+    'name': 'Consignment Booking Bridge',
+    'version': '18.0.2.0.2',
     'category': 'Sales/Loyalty',
-    'summary': '舊版預約寄品扣點相容層；新核銷改由電商購物車處理',
+    'summary': 'Compatibility layer for consignment redemption from former bookings; new redemptions are made in the website cart',
     'author': 'Woow Tech',
     'website': 'https://www.woow.tw',
     'license': 'LGPL-3',

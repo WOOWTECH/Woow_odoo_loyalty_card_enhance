@@ -12,7 +12,7 @@ class LoyaltyConsignGrantLine(models.Model):
 
     rule_id = fields.Many2one(
         'loyalty.consign.grant.rule',
-        string='授權規則',
+        string='Grant Rule',
         required=True,
         ondelete='cascade',
         index=True,
@@ -25,7 +25,7 @@ class LoyaltyConsignGrantLine(models.Model):
     )
     entitlement_product_id = fields.Many2one(
         'product.product',
-        string='授權產品',
+        string='Granted Product',
         required=True,
         index=True,
         check_company=True,
@@ -35,12 +35,12 @@ class LoyaltyConsignGrantLine(models.Model):
     )
     product_uom_id = fields.Many2one(
         'uom.uom',
-        string='計量單位',
+        string='Unit of Measure',
         required=True,
         domain="[('category_id', '=', entitlement_uom_category_id)]",
     )
     quantity = fields.Float(
-        string='授權數量',
+        string='Granted Quantity',
         required=True,
         digits='Product Unit of Measure',
     )
@@ -50,7 +50,7 @@ class LoyaltyConsignGrantLine(models.Model):
         # ``quantity`` is database-required, so reject omitted/false values
         # before INSERT can expose a PostgreSQL NotNullViolation to callers.
         if any(not vals.get('quantity') for vals in vals_list):
-            raise ValidationError(_('授權數量必須大於零。'))
+            raise ValidationError(_('The granted quantity must be greater than zero.'))
 
         lines = super().create(vals_list)
         # Retain unconditional rounded-quantity and UoM-category validation
@@ -78,7 +78,7 @@ class LoyaltyConsignGrantLine(models.Model):
                 precision_rounding=line.product_uom_id.rounding,
             ) <= 0:
                 raise ValidationError(_(
-                    '授權數量必須依「%(uom)s」的精度大於零。',
+                    'The granted quantity must be greater than zero at the precision of "%(uom)s".',
                     uom=line.product_uom_id.display_name,
                 ))
 
@@ -92,7 +92,7 @@ class LoyaltyConsignGrantLine(models.Model):
                 != line.entitlement_product_id.uom_id.category_id
             ):
                 raise ValidationError(_(
-                    '授權產品「%(product)s」與計量單位「%(uom)s」的類別必須相同。',
+                    'The granted product "%(product)s" and the unit of measure "%(uom)s" must have the same category.',
                     product=line.entitlement_product_id.display_name,
                     uom=line.product_uom_id.display_name,
                 ))
