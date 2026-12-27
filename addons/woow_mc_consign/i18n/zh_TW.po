@@ -34,7 +34,7 @@ msgstr "<strong>有效品項：</strong>"
 #. module: woow_mc_consign
 #: model_terms:ir.ui.view,arch_db:woow_mc_consign.portal_consign_redemption_detail
 msgid "<strong>Consignment Card:</strong>"
-msgstr "<strong>寄賣卡：</strong>"
+msgstr "<strong>寄品卡：</strong>"
 
 #. module: woow_mc_consign
 #: model_terms:ir.ui.view,arch_db:woow_mc_consign.portal_consign_redemption_detail
