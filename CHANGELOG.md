@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-12-28
+
+### Fixed
+
+#### woow_loyalty_consign_pos (18.0.1.0.5)
+- POS 寄品核銷視窗的「＋」「－」改為一次 1 個單位（原本照計量單位的進位精度，預設單位都是一次 0.01）；
+  進位精度大於 1 的單位維持以該數量為一級，小數仍可直接輸入
+- 輸入超過可用數量或負數後，欄位會顯示實際採用的數量，不再停留在被拒絕的數字
+- 可用數量、剩餘數量與輸入的小數不再出現 10.870000000000001 這類尾數
+- 可用數量的底色與字級改為看得清楚，數量欄位加寬到放得下小數
+- 中文介面的「品項」欄名不再隨機變成「項目」（與內建模組的同一個英文詞衝突）
+- 掃描已用完的寄品卡時顯示「這張寄品卡已沒有可核銷的品項。」，不再只有空白表格
+
+### Changed
+
+- 文件改用中性的示例名稱與網址
+
 ## [Unreleased] - 2026-12-27
 
 所有模組改為英文原文、中文走翻譯檔，並補上模組圖示；同時包含先前已合併、尚未發版的修正。
@@ -40,12 +57,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - 2026-10-19
 
-收編 mujimed／inzense 兩站的站上修改（woow_paas_platform#1861）。
+收編兩個客戶站的站上修改。
 
 ### Fixed
 
 #### woow_member_center (18.0.2.0.1)
-- Portal 首頁的會員中心入口卡片加上 `config_card`，計數為 0 時也顯示（與各子模組卡片一致；來自 mujimed）
+- Portal 首頁的會員中心入口卡片加上 `config_card`，計數為 0 時也顯示（與各子模組卡片一致）
 - 明細歷史頁的麵包屑標籤（E-Wallet／Loyalty Card／Gift Card／Coupon）改為可翻譯，補 zh_TW
 
 #### woow_mc_coupon／woow_mc_ewallet／woow_mc_gift_card／woow_mc_loyalty (18.0.1.0.1)

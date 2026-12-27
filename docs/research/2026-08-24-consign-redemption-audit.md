@@ -9,12 +9,12 @@ Audited current `main` (`3bc3ee1`) across:
 - optional POS bridge: `woow_loyalty_consign_pos`;
 - portal exposure;
 - native Odoo 18 `website_sale_loyalty` checkout seams;
-- live MujiMed module/channel inventory (read-only);
+- live customer module/channel inventory (read-only);
 - isolated Odoo 18 diagnostic databases only for mutation tests.
 
-No diagnostic record was created in the MujiMed production database.
+No diagnostic record was created in the customer production database.
 
-## Live MujiMed inventory
+## Live customer inventory
 
 - `website_sale` and `website_sale_loyalty`: installed.
 - `woow_loyalty_consign`: installed (`18.0.1.2.0`).
@@ -22,7 +22,7 @@ No diagnostic record was created in the MujiMed production database.
 - `point_of_sale`, `pos_loyalty`, `woow_loyalty_consign_pos`: uninstalled.
 - Existing consign data: 3 cards, 7 lines, deposited quantity 40, redeemed quantity 0, no redemptions.
 
-Therefore MujiMed currently has backend/manual support and read-only portal data, but no active POS channel and no eCommerce redemption channel.
+Therefore the customer site currently has backend/manual support and read-only portal data, but no active POS channel and no eCommerce redemption channel.
 
 ## Executed evidence
 
@@ -137,6 +137,6 @@ Recommended boundary:
 
 - `addons/woow_loyalty_consign/tests/test_redemption_audit.py`
 - `addons/woow_loyalty_consign_pos/tests/test_pos_redemption_audit.py`
-- Remote redacted logs: `/root/mujimed-consign-audit/` on the K3s admin node.
+- Redacted logs are kept outside this repository.
 
 These tests intentionally encode currently missing invariants and remain red until implementation hardens each path.

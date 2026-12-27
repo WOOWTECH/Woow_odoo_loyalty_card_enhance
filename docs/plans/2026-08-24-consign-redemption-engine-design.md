@@ -133,7 +133,7 @@ POS obtains a Hold before payment. The Hold token and requested allocations are 
 
 Entitlement never expires. Remove the nonexistent `date_expiry` references from email and PDF templates.
 
-Current MujiMed cards, lines, and redemptions are fake test transactions and may be deleted before deployment after a final count and explicit confirmation. Preserve programs, rules, products, templates, and other configuration. No opening-balance migration is required.
+Current customer database cards, lines, and redemptions are fake test transactions and may be deleted before deployment after a final count and explicit confirmation. Preserve programs, rules, products, templates, and other configuration. No opening-balance migration is required.
 
 ## Delivery Sequence
 
@@ -142,7 +142,7 @@ Current MujiMed cards, lines, and redemptions are fake test transactions and may
 3. Website Cart, checkout, payment, and refund flow.
 4. POS online authorization/capture.
 
-Each phase is feature-gated and must pass clean install, upgrade, invariant, concurrency, security, and channel integration tests in an isolated database. Then run independent review, backup MujiMed, perform a disabled-feature smoke upgrade, and enable only after verification. Merge to `main` only after all gates pass.
+Each phase is feature-gated and must pass clean install, upgrade, invariant, concurrency, security, and channel integration tests in an isolated database. Then run independent review, back up the customer database, perform a disabled-feature smoke upgrade, and enable only after verification. Merge to `main` only after all gates pass.
 
 ## Rejected Approaches
 
@@ -154,4 +154,4 @@ Each phase is feature-gated and must pass clean install, upgrade, invariant, con
 - Monetary wallet semantics: consignment is exact-product quantity entitlement.
 - Editing or deleting completed entries: destroys auditability.
 - Card-level or line-level expiry: all entitlement is permanent.
-- Migrating current MujiMed transactions: they are confirmed test data and will be reset with approval.
+- Migrating current customer database transactions: they are confirmed test data and will be reset with approval.
