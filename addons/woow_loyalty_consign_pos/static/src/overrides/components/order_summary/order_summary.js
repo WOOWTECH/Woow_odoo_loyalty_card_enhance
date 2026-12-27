@@ -13,6 +13,12 @@ patch(OrderSummary.prototype, {
     async updateSelectedOrderline({ key }) {
         const order = this.currentOrder;
         const line = order?.get_selected_orderline();
+        if (!line && key === "-") {
+            // Nothing to negate: Odoo itself fails here without a selected line,
+            // as after removing a consignment line below.
+            this.numberBuffer.reset();
+            return;
+        }
         if (!line?.consign_card_id) {
             return super.updateSelectedOrderline(...arguments);
         }

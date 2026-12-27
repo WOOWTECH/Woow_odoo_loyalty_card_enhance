@@ -240,6 +240,16 @@ registry.category("web_tour.tours").add("ConsignLineNumpadTour", {
             ProductScreen.clickLine("Consign Tour Beans", lineQty("1.13")),
             ProductScreen.clickNumpad("⌫", "⌫"),
             Order.doesNotHaveLine({ productName: "Consign Tour Beans" }),
+            {
+                // No line is selected, so only a real keyboard can still do this.
+                content: "press - on the keyboard",
+                trigger: "body:not(:has(div.numpad))",
+                run: async () => {
+                    window.dispatchEvent(new KeyboardEvent("keyup", { key: "-", bubbles: true }));
+                    await new Promise((resolve) => setTimeout(resolve, 500));
+                },
+            },
+            { content: "no error", trigger: "body:not(:has(.modal))" },
             hasLine("Consign Tour Bottle", "2.00"),
 
             // An ordinary line of the same order still takes the numpad.
