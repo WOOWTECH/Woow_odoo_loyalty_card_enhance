@@ -1,4 +1,5 @@
 from odoo import _, fields, models
+from odoo.tools import float_round
 
 
 class PosConfig(models.Model):
@@ -71,6 +72,7 @@ class PosConfig(models.Model):
             ('program_id.active', '=', True),
         ])
 
+        qty_digits = self.env['decimal.precision'].precision_get('Product Unit of Measure')
         result = []
         for card in cards:
             active_lines = card.consign_line_ids.filtered(
@@ -80,8 +82,10 @@ class PosConfig(models.Model):
                 continue
             payload = self._prepare_consign_card_payload(card, active_lines)
             payload['active_items'] = len(active_lines)
-            payload['total_available_qty'] = sum(
-                line.qty_available for line in active_lines
+            # Without rounding the cashier sees sums such as 3.3000000000000003.
+            payload['total_available_qty'] = float_round(
+                sum(line.qty_available for line in active_lines),
+                precision_digits=qty_digits,
             )
             result.append(payload)
 
@@ -104,7 +108,10 @@ class PosConfig(models.Model):
                 'id': line.id,
                 'product_id': line.product_id.id,
                 'product_name': line.product_desc or line.product_id.display_name,
-                'qty_available': line.qty_available,
+                # Drop float noise such as 10.870000000000001 left by the ledger sum.
+                'qty_available': float_round(
+                    line.qty_available, precision_rounding=line.product_uom_id.rounding,
+                ),
                 'uom_rounding': line.product_uom_id.rounding,
                 'unit_price': line.unit_price,
             } for line in active_lines],

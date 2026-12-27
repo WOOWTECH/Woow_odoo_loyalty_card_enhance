@@ -132,6 +132,12 @@ msgstr "寄品狀態"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Consigned Item"
+msgstr "品項"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.xml:0
 msgid "Consignment"
 msgstr "寄品核銷"
@@ -208,12 +214,6 @@ msgstr "是否為寄品核銷"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
-msgid "Item"
-msgstr "品項"
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
 msgid "Items"
 msgstr "品項數"
@@ -223,6 +223,12 @@ msgstr "品項數"
 #: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
 msgid "No customer selected."
 msgstr "未選擇客戶。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "No items left on this card."
+msgstr "這張寄品卡已沒有可核銷的品項。"
 
 #. module: woow_loyalty_consign_pos
 #: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__none

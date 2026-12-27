@@ -131,6 +131,12 @@ msgstr ""
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "Consigned Item"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.xml:0
 msgid "Consignment"
 msgstr ""
@@ -207,12 +213,6 @@ msgstr ""
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
-#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
-msgid "Item"
-msgstr ""
-
-#. module: woow_loyalty_consign_pos
-#. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_list_popup/consign_card_list_popup.xml:0
 msgid "Items"
 msgstr ""
@@ -221,6 +221,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
 msgid "No customer selected."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/consign_card_popup/consign_card_popup.xml:0
+msgid "No items left on this card."
 msgstr ""
 
 #. module: woow_loyalty_consign_pos
