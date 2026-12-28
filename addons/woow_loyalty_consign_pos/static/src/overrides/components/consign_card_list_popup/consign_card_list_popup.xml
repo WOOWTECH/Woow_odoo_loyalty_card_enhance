@@ -21,10 +21,10 @@
                                     <code t-esc="card.card_code"/>
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge bg-secondary" t-esc="card.active_items"/>
+                                    <span class="badge text-bg-secondary fs-6" t-esc="card.active_items"/>
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge bg-info" t-esc="card.total_available_qty"/>
+                                    <span class="badge text-bg-secondary fs-6" t-esc="card.total_available_qty"/>
                                 </td>
                                 <td class="text-end">
                                     <button class="btn btn-sm btn-primary">

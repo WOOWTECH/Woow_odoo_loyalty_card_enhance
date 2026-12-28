@@ -2,15 +2,15 @@
 
 ## Environment
 
-- Web UI: `https://woowtech-odooo.woowtech.io/odoo`
+- Web UI: `https://odoo.example.com/odoo`
 - Odoo: 18.0-20260806
 - Web-visible DB: `test_consign_all_20260825`
-- Odoo container: `app_1b7b4ce7_odoo18ce`
+- Odoo container: `<odoo add-on container>`
 - Persistent addons: `/data/addons`
 - Clean concurrency DBs retained:
   - `test_consign_concurrency_20260826`
   - `test_consign_task6_20260826`
-- Browser evidence: `/data/pi-agent/haos-validation-evidence/2026-08-26-consign-webui`
+- Browser evidence: kept outside this repository
 - HAOS logs: `/data/odoo/logs/consign-*.log`
 
 `maindb` was preserved. No production deployment or push was performed.

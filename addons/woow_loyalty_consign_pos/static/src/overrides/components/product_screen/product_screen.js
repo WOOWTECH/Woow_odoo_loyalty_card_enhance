@@ -6,6 +6,19 @@ import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { ConsignCardPopup } from "@woow_loyalty_consign_pos/overrides/components/consign_card_popup/consign_card_popup";
 import { ConsignCardListPopup } from "@woow_loyalty_consign_pos/overrides/components/consign_card_list_popup/consign_card_list_popup";
+import { remainingForOrder } from "@woow_loyalty_consign_pos/overrides/utils/consign_availability";
+
+/** Server id of the order, or false while it only exists in this register. */
+function serverOrderId(order) {
+    return typeof order.id === "number" ? order.id : false;
+}
+
+function remainingOnCard(pos, card, order) {
+    const precision = pos.models["decimal.precision"].find(
+        (dp) => dp.name === "Product Unit of Measure"
+    );
+    return remainingForOrder(card, order, precision.digits);
+}
 
 async function addPersistedConsignLines(component, order, consignSelection) {
     const card = component.pos.models["loyalty.card"].get(consignSelection.card_id);
@@ -62,7 +75,7 @@ patch(ControlButtons.prototype, {
             result = await this.pos.data.call(
                 "pos.config",
                 "get_partner_consign_cards",
-                [[this.pos.config.id], partner.id]
+                [[this.pos.config.id], partner.id, serverOrderId(order)]
             );
         } catch (error) {
             console.error("[ConsignCard] get_partner_consign_cards RPC failed:", error);
@@ -77,10 +90,15 @@ patch(ControlButtons.prototype, {
             return;
         }
 
-        const cards = result.payload.cards || [];
+        const allCards = result.payload.cards || [];
+        const cards = allCards
+            .map((card) => remainingOnCard(this.pos, card, order))
+            .filter((card) => card.lines.length);
         if (!cards.length) {
             this.notification.add(
-                _t("%s has no consignment cards available for redemption.", partner.name),
+                allCards.length
+                    ? _t("All consigned items of %s are already in this order.", partner.name)
+                    : _t("%s has no consignment cards available for redemption.", partner.name),
                 { type: "warning" }
             );
             return;
@@ -116,7 +134,7 @@ patch(ProductScreen.prototype, {
             result = await this.pos.data.call(
                 "pos.config",
                 "use_consign_card_code",
-                [[this.pos.config.id], code.base_code, partnerId]
+                [[this.pos.config.id], code.base_code, partnerId, serverOrderId(order)]
             );
         } catch (error) {
             console.error("[ConsignCard] Lookup RPC failed, falling back:", error);
@@ -149,8 +167,16 @@ patch(ProductScreen.prototype, {
             }
             order.set_partner(cardPartner);
         }
+        const remaining = remainingOnCard(this.pos, cardData, order);
+        if (cardData.lines.length && !remaining.lines.length) {
+            this.notification.add(
+                _t("All items on this consignment card are already in this order."),
+                { type: "warning" }
+            );
+            return;
+        }
         this.dialog.add(ConsignCardPopup, {
-            cardData,
+            cardData: remaining,
             getPayload: async (selection) => {
                 await addPersistedConsignLines(this, order, selection);
             },

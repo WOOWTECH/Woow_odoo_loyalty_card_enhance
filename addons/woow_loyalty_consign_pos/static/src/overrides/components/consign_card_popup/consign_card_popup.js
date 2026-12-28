@@ -3,6 +3,7 @@
 import { Component, useState } from "@odoo/owl";
 import { Dialog } from "@web/core/dialog/dialog";
 import { _t } from "@web/core/l10n/translation";
+import { roundPrecision } from "@web/core/utils/numbers";
 
 export class ConsignCardPopup extends Component {
     static template = "woow_loyalty_consign_pos.ConsignCardPopup";
@@ -36,26 +37,42 @@ export class ConsignCardPopup extends Component {
     }
 
     _roundedQty(line, value) {
-        const rounding = line.uom_rounding || 1;
-        const rounded = Math.round(value / rounding) * rounding;
+        const rounded = roundPrecision(value, line.uom_rounding || 1);
         return Math.max(0, Math.min(rounded, line.qty_available));
+    }
+
+    /**
+     * The +/- buttons count whole units. The UoM rounding is only a precision
+     * (0.01 for every default unit); it is the step only when it is coarser.
+     */
+    _buttonStep(line) {
+        return Math.max(1, line.uom_rounding || 1);
+    }
+
+    /** "any" keeps typed decimals valid while the arrow keys still move by 1. */
+    inputStep(line) {
+        const step = this._buttonStep(line);
+        return step > 1 ? step : "any";
     }
 
     increment(line) {
         line.qty_to_redeem = this._roundedQty(
-            line, line.qty_to_redeem + (line.uom_rounding || 1)
+            line, line.qty_to_redeem + this._buttonStep(line)
         );
     }
 
     decrement(line) {
         line.qty_to_redeem = this._roundedQty(
-            line, line.qty_to_redeem - (line.uom_rounding || 1)
+            line, line.qty_to_redeem - this._buttonStep(line)
         );
     }
 
     setQty(line, ev) {
         const value = Number.parseFloat(ev.target.value) || 0;
         line.qty_to_redeem = this._roundedQty(line, value);
+        // No re-render happens when the corrected quantity equals the previous
+        // one, so the field would keep showing the refused number.
+        ev.target.value = line.qty_to_redeem;
     }
 
     confirm() {

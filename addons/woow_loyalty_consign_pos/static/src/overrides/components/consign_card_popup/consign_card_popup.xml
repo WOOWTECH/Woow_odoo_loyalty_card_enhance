@@ -9,7 +9,7 @@
                 <table class="table table-hover align-middle">
                     <thead>
                         <tr>
-                            <th>Item</th>
+                            <th>Consigned Item</th>
                             <th class="text-center">Available</th>
                             <th class="text-center">Redeem Qty</th>
                         </tr>
@@ -21,7 +21,7 @@
                                     <span t-esc="line.product_name"/>
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge bg-info" t-esc="line.qty_available"/>
+                                    <span class="badge text-bg-secondary fs-6" t-esc="line.qty_available"/>
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex align-items-center">
@@ -31,10 +31,10 @@
                                         </button>
                                         <input type="number"
                                                class="form-control form-control-sm text-center mx-1"
-                                               style="width: 60px;"
+                                               style="width: 90px;"
                                                t-att-value="line.qty_to_redeem"
                                                t-att-max="line.qty_available"
-                                               t-att-step="line.uom_rounding || 1"
+                                               t-att-step="this.inputStep(line)"
                                                min="0"
                                                t-on-change="(ev) => this.setQty(line, ev)"/>
                                         <button class="btn btn-sm btn-outline-secondary"
@@ -45,6 +45,9 @@
                                 </td>
                             </tr>
                         </t>
+                        <tr t-if="!state.lines.length">
+                            <td colspan="3" class="text-center text-muted">No items left on this card.</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

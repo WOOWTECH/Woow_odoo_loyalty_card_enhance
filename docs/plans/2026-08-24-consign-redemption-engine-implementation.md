@@ -14,11 +14,11 @@
 
 - Use @odoo-18, @tdd, @diagnosing-bugs, and @verification-before-completion.
 - Work in a dedicated worktree on `feature/atomic-consign-redemption-engine`, based on `origin/main`, while retaining `research/consign-redemption-audit` as evidence.
-- Never test mutations in the MujiMed production database. Use a disposable database until the deployment task.
+- Never test mutations in the customer production database. Use a disposable database until the deployment task.
 - Do not merge intentionally red audit tests into `main`. As each invariant is fixed, move it into a focused `standard` test class.
-- Use Git author `Elmo <woowtech@designsmart.com.tw>`.
+- Use the Git author configured for this repository.
 - Keep website and POS disabled by default until their phase gate passes.
-- Before deleting MujiMed test transactions, show fresh counts and obtain explicit approval.
+- Before deleting the customer database's test transactions, show fresh counts and obtain explicit approval.
 
 ## Target Module Layout
 
@@ -838,7 +838,7 @@ git add docs addons
 git commit -m "docs: add consign redemption operations runbook"
 ```
 
-### Task 18: MujiMed reset, disabled-feature upgrade, and staged enablement
+### Task 18: Customer database reset, disabled-feature upgrade, and staged enablement
 
 **Files:**
 - No source changes unless verification finds a defect.
@@ -913,4 +913,4 @@ Fast-forward or merge the reviewed feature branch to `main`, push, and verify lo
 - No-show never restores entitlement.
 - Sales issues only after verified payment from explicit grant rules.
 - POS is online-only, server-authoritative, and UUID-idempotent.
-- MujiMed remains feature-disabled until each phase gate is green.
+- The customer database remains feature-disabled until each phase gate is green.
