@@ -1,5 +1,6 @@
 from odoo import _, fields, models
-from odoo.tools import float_compare, float_round
+from odoo.exceptions import ValidationError
+from odoo.tools import float_compare, float_round, format_date, formatLang
 
 
 class PosConfig(models.Model):
@@ -96,6 +97,48 @@ class PosConfig(models.Model):
             result.append(payload)
 
         return {'successful': True, 'payload': {'cards': result}}
+
+    def check_consign_refund(self, refunds, partner_id):
+        """Tell the cashier, before payment, what goes back to the consignment card.
+
+        ``refunds`` is a list of [redemption order line id, quantity]. Nothing
+        is written: the quantities go back when the refund order is paid.
+        """
+        self.ensure_one()
+        lines = self.env['pos.order.line'].browse([line_id for line_id, _qty in refunds])
+        lines.check_access('read')
+        requests = [
+            (line, quantity, line)
+            for line, (_line_id, quantity) in zip(lines, refunds)
+            if line.consign_card_id and quantity > 0
+        ]
+        try:
+            self.env['pos.order']._plan_consign_return(
+                requests, self.env['res.partner'].browse(partner_id or []), self.company_id,
+            )
+        except ValidationError as error:
+            return {'successful': False, 'payload': {'error_message': error.args[0]}}
+        cards = lines.sudo().consign_card_id
+        message = _(
+            'After payment, this goes back to the consignment card of %(customer)s: %(items)s',
+            customer=', '.join(cards.partner_id.mapped('name')),
+            items=', '.join(
+                '%s × %s' % (
+                    line.product_id.display_name,
+                    formatLang(self.env, quantity, dp='Product Unit of Measure'),
+                )
+                for line, quantity, _line in requests
+            ),
+        )
+        # The expiration date does not stop a redemption, so the items do go back.
+        expired = cards.filtered(
+            lambda card: card.expiration_date and card.expiration_date < fields.Date.context_today(card)
+        )
+        if expired:
+            message += '\n' + _(
+                'This card expired on %s.', format_date(self.env, min(expired.mapped('expiration_date'))),
+            )
+        return {'successful': True, 'payload': {'message': message, 'expired': bool(expired)}}
 
     def _get_consign_qty_held_by_order(self, order_id):
         """Return {consign line id: quantity} reserved by this draft order itself.

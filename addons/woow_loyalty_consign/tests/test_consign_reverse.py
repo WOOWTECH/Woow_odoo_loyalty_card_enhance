@@ -221,6 +221,34 @@ class TestConsignCaptureRelease(TransactionCase):
         self.assertFalse(reversal.result_json.get('payment_id'))
         self.assertFalse(reversal.result_json.get('cash_amount'))
 
+    def test_redeem_reversal_names_the_document_that_causes_it(self):
+        hold, _issue = self._hold('test:reverse:document', quantity=2)
+        redeem = self._capture('test:reverse:document:capture', hold).movement_ids
+        engine = self.env['loyalty.consign.engine']
+        document = self.env['loyalty.card'].with_context(loyalty_no_mail=True).create({
+            'program_id': self.program.id, 'partner_id': self.partner.id, 'points': 0,
+        })
+
+        def reverse(key, **values):
+            return engine._reverse_redeem(
+                source=self.partner, partner=self.partner, redeem_movement=redeem,
+                quantity=1, idempotency_key=key, **values,
+            )
+
+        operation = reverse('test:reverse:document:1', document=document)
+        for record in (operation, operation.movement_ids):
+            self.assertRecordValues(record, [{
+                'source_model': 'loyalty.card', 'source_res_id': document.id,
+                'source_name': document.display_name,
+            }])
+        self.assertEqual(reverse('test:reverse:document:1', document=document), operation)
+        with self.assertRaisesRegex(ValidationError, 'different payload'):
+            reverse('test:reverse:document:1')
+        document.partner_id = self.other_partner
+        with self.assertRaisesRegex(ValidationError, 'does not match the exact customer'):
+            reverse('test:reverse:document:2', document=document)
+        self.assertEqual(redeem.aggregate_line_id.qty_available, 9)
+
     def test_issue_clawback_is_unused_unheld_and_source_safe(self):
         issue = self._issue('test:lifecycle:clawback:issue', 10).movement_ids
         line = issue.aggregate_line_id

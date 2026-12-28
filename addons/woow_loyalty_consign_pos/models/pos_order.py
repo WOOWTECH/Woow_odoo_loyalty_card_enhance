@@ -3,7 +3,7 @@ import json
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.tools import float_compare
+from odoo.tools import float_compare, float_round
 
 
 # The POS client receives these with every other order field and sends its copy
@@ -38,6 +38,10 @@ class PosOrder(models.Model):
         self.ensure_one()
         requests = []
         for line in self.lines.filtered('consign_card_id'):
+            if line.refunded_orderline_id and line.qty < 0:
+                # A refund made in the backend by an earlier version copied the
+                # card. It gives back, see _return_consign_redemption.
+                continue
             rounding = line.product_uom_id.rounding
             if (
                 not line.is_consign_redemption
@@ -163,6 +167,110 @@ class PosOrder(models.Model):
         if operation:
             self.sudo().write({'consign_state': 'released'})
         return operation
+
+    def _consign_refund_requests(self):
+        """Return (redemption line, quantity, refund line) for each refund line."""
+        self.ensure_one()
+        return [
+            (line.refunded_orderline_id, -line.qty, line)
+            for line in self.lines
+            if line.qty < 0 and line.refunded_orderline_id.consign_card_id
+        ]
+
+    @api.model
+    def _plan_consign_return(self, requests, partner, company, refund_order=None):
+        """Split refunded redemptions over the ledger movements that took them.
+
+        ``requests`` comes from ``_consign_refund_requests``. Nothing is
+        written; an item that cannot be given back raises a message for the
+        cashier. Returns a list of (refund line, redeem movement, quantity).
+        """
+        movement_model = self.env['loyalty.consign.movement'].sudo()
+        refund_order = refund_order or self.browse()
+        plan, taken, asked = [], {}, {}
+        for origin, quantity, refund_line in requests:
+            # Cashiers cannot read the ledger, see _capture_consign_redemption.
+            origin = origin.sudo()
+            card, product = origin.consign_card_id, origin.product_id
+            rounding = origin.product_uom_id.rounding
+            names = {'item': product.display_name, 'customer': card.partner_id.name or ''}
+            if origin.company_id != company:
+                raise ValidationError(_(
+                    '%(item)s was redeemed in another company and cannot be refunded here.', **names,
+                ))
+            if not card.active or not card.program_id.active:
+                raise ValidationError(_(
+                    'The consignment card for %(item)s is archived, so nothing can be given back to it. '
+                    'Ask a manager to restore the card, or remove this item from the refund.', **names,
+                ))
+            movements = movement_model.search([
+                ('source_model', '=', 'pos.order'),
+                ('source_res_id', '=', origin.order_id.id),
+                ('movement_type', '=', 'redeem'),
+                ('card_id', '=', card.id),
+                ('product_id', '=', product.id),
+            ], order='id desc')
+            if not partner or card.partner_id != partner or movements.partner_id - partner:
+                raise ValidationError(_(
+                    '%(item)s was redeemed from a consignment card of %(customer)s. '
+                    'Only an order of that customer can give it back.', **names,
+                ))
+            # Refunds paid before this feature gave nothing back, but their
+            # quantity is used up as well.
+            refunded = -sum(origin.refund_orderline_ids.filtered(
+                lambda line: line.order_id != refund_order
+                and line.order_id.state in ('paid', 'done', 'invoiced')
+            ).mapped('qty'))
+            asked[origin.id] = asked.get(origin.id, 0.0) + quantity
+            remaining = quantity
+            if float_compare(
+                refunded + asked[origin.id], origin.qty, precision_rounding=rounding,
+            ) <= 0:
+                returned = dict(movement_model._read_group([
+                    ('movement_type', '=', 'redeem_reversal'),
+                    ('original_movement_id', 'in', movements.ids),
+                ], ['original_movement_id'], ['quantity:sum']))
+                for movement in movements:
+                    part = float_round(min(
+                        remaining,
+                        movement.quantity - returned.get(movement, 0.0) - taken.get(movement.id, 0.0),
+                    ), precision_rounding=rounding)
+                    if float_compare(part, 0.0, precision_rounding=rounding) <= 0:
+                        continue
+                    taken[movement.id] = taken.get(movement.id, 0.0) + part
+                    plan.append((refund_line, movement, part))
+                    remaining = float_round(remaining - part, precision_rounding=rounding)
+            if float_compare(remaining, 0.0, precision_rounding=rounding) > 0:
+                raise ValidationError(_(
+                    'This order cannot give back that much of %(item)s to the consignment card. '
+                    'Lower the quantity, or remove this item from the refund.', **names,
+                ))
+        return plan
+
+    def _return_consign_redemption(self):
+        """Give refunded redemptions back to their card, once per refund order."""
+        self.ensure_one()
+        requests = self._consign_refund_requests()
+        if not requests or self.env['loyalty.consign.movement'].sudo().search_count([
+            ('source_model', '=', 'pos.order'),
+            ('source_res_id', '=', self.id),
+            ('movement_type', '=', 'redeem_reversal'),
+        ], limit=1):
+            return
+        plan = self._plan_consign_return(requests, self.partner_id, self.company_id, self)
+        for refund_line, movement, quantity in plan:
+            self.env['loyalty.consign.engine']._reverse_redeem(
+                refund_line.refunded_orderline_id.order_id, self.partner_id, movement, quantity,
+                'pos-refund-%s-line-%s-movement-%s' % (self.id, refund_line.id, movement.id),
+                document=self,
+            )
+
+    def _process_saved_order(self, draft):
+        """Every payment ends here, in the POS as well as in the backend."""
+        result = super()._process_saved_order(draft)
+        if self.state in ('paid', 'done', 'invoiced'):
+            self._return_consign_redemption()
+        return result
 
     @api.model
     def _process_order(self, order, existing_order):

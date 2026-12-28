@@ -17,6 +17,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "%(item)s was redeemed from a consignment card of %(customer)s. Only an order of that customer can give it back."
+msgstr "「%(item)s」是從%(customer)s的寄品卡核銷的，只有該顧客的訂單可以退回。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "%(item)s was redeemed in another company and cannot be refunded here."
+msgstr "「%(item)s」是在其他公司核銷的，無法在這裡退款。"
+
+#. module: woow_loyalty_consign_pos
 #. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
 msgid "%s has no consignment cards available for redemption."
@@ -55,6 +67,12 @@ msgstr "所選的寄品產品未在此 POS 開放。請在銷售點啟用後重�
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
 msgid "Added %s consignment item(s) for pickup"
 msgstr "已加入 %s 項寄品核銷品項"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
+msgid "After payment, this goes back to the consignment card of %(customer)s: %(items)s"
+msgstr "付款完成後會退回%(customer)s的寄品卡：%(items)s"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
@@ -158,6 +176,12 @@ msgstr "品項"
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/models/pos_order.js:0
+msgid "Consigned items can only be refunded online. Check the connection and retry."
+msgstr "寄品品項的退款需要連線，請檢查網路後再試一次。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.xml:0
 msgid "Consignment"
 msgstr "寄品核銷"
@@ -226,6 +250,13 @@ msgstr "啟用寄品核銷"
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
 msgid "Failed to load consignment cards."
 msgstr "載入寄品卡失敗。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order_line.py:0 code:addons/woow_loyalty_consign_pos/static/src/overrides/components/ticket_screen/ticket_screen.js:0
+msgid "Goes back to the consignment card"
+msgstr "退回寄品卡"
 
 #. module: woow_loyalty_consign_pos
 #: model:ir.model.fields,field_description:woow_loyalty_consign_pos.field_pos_order_line__is_consign_redemption
@@ -330,6 +361,12 @@ msgid "The consignment card customer is unavailable."
 msgstr "無法載入此寄品卡的客戶。"
 
 #. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "The consignment card for %(item)s is archived, so nothing can be given back to it. Ask a manager to restore the card, or remove this item from the refund."
+msgstr "「%(item)s」的寄品卡已封存，無法退回。請主管恢復這張卡，或把這個品項從退款中移除。"
+
+#. module: woow_loyalty_consign_pos
 #. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
 msgid "This card belongs to %s, not the current customer."
@@ -350,3 +387,15 @@ msgstr "寄品卡－POS 整合"
 #: model:ir.module.module,summary:base.module_woow_loyalty_consign_pos
 msgid "POS barcode scan and manual redemption for consignment cards"
 msgstr "在 POS 以掃描條碼或手動方式核銷寄品卡"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
+msgid "This card expired on %s."
+msgstr "這張卡已於 %s 到期。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "This order cannot give back that much of %(item)s to the consignment card. Lower the quantity, or remove this item from the refund."
+msgstr "這張訂單可退回寄品卡的「%(item)s」沒有這麼多。請減少數量，或把這個品項從退款中移除。"

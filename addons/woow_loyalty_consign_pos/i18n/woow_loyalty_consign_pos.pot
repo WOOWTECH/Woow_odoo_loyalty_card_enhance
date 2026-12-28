@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "%(item)s was redeemed from a consignment card of %(customer)s. Only an order of that customer can give it back."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "%(item)s was redeemed in another company and cannot be refunded here."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
 #. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
 msgid "%s has no consignment cards available for redemption."
@@ -53,6 +65,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
 msgid "Added %s consignment item(s) for pickup"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
+msgid "After payment, this goes back to the consignment card of %(customer)s: %(items)s"
 msgstr ""
 
 #. module: woow_loyalty_consign_pos
@@ -157,6 +175,12 @@ msgstr ""
 
 #. module: woow_loyalty_consign_pos
 #. odoo-javascript
+#: code:addons/woow_loyalty_consign_pos/static/src/overrides/models/pos_order.js:0
+msgid "Consigned items can only be refunded online. Check the connection and retry."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.xml:0
 msgid "Consignment"
 msgstr ""
@@ -224,6 +248,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
 msgid "Failed to load consignment cards."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-javascript
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order_line.py:0 code:addons/woow_loyalty_consign_pos/static/src/overrides/components/ticket_screen/ticket_screen.js:0
+msgid "Goes back to the consignment card"
 msgstr ""
 
 #. module: woow_loyalty_consign_pos
@@ -329,6 +360,12 @@ msgid "The consignment card customer is unavailable."
 msgstr ""
 
 #. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "The consignment card for %(item)s is archived, so nothing can be given back to it. Ask a manager to restore the card, or remove this item from the refund."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
 #. odoo-javascript
 #: code:addons/woow_loyalty_consign_pos/static/src/overrides/components/product_screen/product_screen.js:0
 msgid "This card belongs to %s, not the current customer."
@@ -348,4 +385,16 @@ msgstr ""
 #. module: woow_loyalty_consign_pos
 #: model:ir.module.module,summary:base.module_woow_loyalty_consign_pos
 msgid "POS barcode scan and manual redemption for consignment cards"
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_config.py:0
+msgid "This card expired on %s."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "This order cannot give back that much of %(item)s to the consignment card. Lower the quantity, or remove this item from the refund."
 msgstr ""
