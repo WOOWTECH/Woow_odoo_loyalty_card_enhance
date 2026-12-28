@@ -112,12 +112,11 @@ class TestConsignPosInstall(TransactionCase):
         self.assertFalse(
             self.env['pos.config'].new({}).enable_consign_redemption
         )
-        # Odoo 18 deliberately returns an empty field list for pos.config;
-        # search_read then loads every readable field, including our flag.
-        self.assertNotIn(
-            'enable_consign_redemption',
-            self.env['pos.config']._load_pos_data_fields(False),
-        )
+        # The POS must receive the flag. Odoo 18 returns an empty field list for
+        # pos.config, which loads every field; another module may write it out.
+        loaded_fields = self.env['pos.config']._load_pos_data_fields(False)
+        if loaded_fields:
+            self.assertIn('enable_consign_redemption', loaded_fields)
 
     def test_redemption_product_reuses_legacy_xmlid(self):
         redemption_product = self.env.ref(

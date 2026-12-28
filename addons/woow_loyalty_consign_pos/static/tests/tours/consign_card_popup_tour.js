@@ -49,6 +49,32 @@ function type(name, typed, expected) {
     ];
 }
 
+/** Type without leaving the field, then use "+" on another item. */
+function typeAndIncrementOther(name, typed, other, expected) {
+    return [
+        {
+            content: `type ${typed} for ${name} and stay in the field`,
+            trigger: `${row(name)} input`,
+            run() {
+                this.anchor.focus();
+                this.anchor.value = typed;
+                this.anchor.dispatchEvent(new Event("input", { bubbles: true }));
+            },
+        },
+        {
+            content: `plus on ${other}, the field of ${name} keeps the focus`,
+            trigger: `${row(other)} button:has(.fa-plus)`,
+            run() {
+                this.anchor.click();
+            },
+        },
+        {
+            content: `${other} becomes ${expected}`,
+            trigger: `${row(other)} input:value(${exactly(expected)})`,
+        },
+    ];
+}
+
 function available(name, expected) {
     return {
         content: `${expected} of ${name} available`,
@@ -65,6 +91,9 @@ function notListed(name) {
 
 /** The order shows "2.00", or "1.13 kg" when the unit is not the default one. */
 const lineQty = (value) => `/^\\s*${value.replace(".", "[.]")}(?![0-9.])/`;
+
+/** "$ 0.00" or "NT$ 0": the currency decides on the decimals. */
+const zeroPrice = "/^[^1-9]*0[^1-9]*$/";
 
 function hasLine(productName, quantity) {
     return Order.hasLine({ productName, quantity: lineQty(quantity) });
@@ -96,6 +125,22 @@ registry.category("web_tour.tours").add("ConsignCardPopupQuantityTour", {
             click("Consign Tour Bottle", "plus", "3"),
             click("Consign Tour Bottle", "minus", "2"),
 
+            // A quantity still being typed survives the render for another item.
+            typeAndIncrementOther("Consign Tour Beans", "2.3", "Consign Tour Bottle", "3"),
+            qtyIs("Consign Tour Beans", "2.3"),
+            typeAndIncrementOther("Consign Tour Beans", "99", "Consign Tour Bottle", "4"),
+            qtyIs("Consign Tour Beans", "99"),
+            {
+                content: "leaving the field shows the accepted quantity",
+                trigger: `${row("Consign Tour Beans")} input`,
+                run() {
+                    this.anchor.blur();
+                },
+            },
+            qtyIs("Consign Tour Beans", "2.55"),
+            click("Consign Tour Bottle", "minus", "3"),
+            click("Consign Tour Bottle", "minus", "2"),
+
             // Decimals can still be typed, up to what is available, cleanly rounded.
             type("Consign Tour Beans", "2.3", "2.3"),
             click("Consign Tour Beans", "plus", "2.55"),
@@ -110,9 +155,17 @@ registry.category("web_tour.tours").add("ConsignCardPopupQuantityTour", {
             click("Consign Tour Six", "plus", "12"),
             type("Consign Tour Six", "7", "6"),
 
-            confirmRedemption,
-            hasLine("Consign Tour Bottle", "2.00"),
-            hasLine("Consign Tour Beans", "1.13"),
+            // The quantity on the screen is redeemed, also when still in the field.
+            typeAndIncrementOther("Consign Tour Beans", "1.2", "Consign Tour Bottle", "3"),
+            {
+                content: "confirm without leaving the field",
+                trigger: confirmRedemption.trigger,
+                run() {
+                    this.anchor.click();
+                },
+            },
+            hasLine("Consign Tour Bottle", "3.00"),
+            hasLine("Consign Tour Beans", "1.20"),
             hasLine("Consign Tour Six", "6.00"),
             Chrome.endTour(),
         ].flat(),
@@ -222,10 +275,14 @@ registry.category("web_tour.tours").add("ConsignLineNumpadTour", {
             ProductScreen.clickPartnerButton(),
             ProductScreen.clickCustomer("Consign Tour Customer"),
             ProductScreen.clickControlButton("Consignment"),
-            type("Consign Tour Bottle", "2", "2"),
+            // One at a time: the order of the items in the dialog is not fixed,
+            // and the line added last is the selected one.
             type("Consign Tour Beans", "1.13", "1.13"),
             confirmRedemption,
             hasLine("Consign Tour Beans", "1.13"),
+            ProductScreen.clickControlButton("Consignment"),
+            type("Consign Tour Bottle", "2", "2"),
+            confirmRedemption,
 
             // Quantity and price both make the server refuse the payment.
             Order.hasLine({ productName: "Consign Tour Bottle", withClass: ".selected" }),
@@ -233,7 +290,7 @@ registry.category("web_tour.tours").add("ConsignLineNumpadTour", {
             Notification.has("cannot be changed with the numpad"),
             ProductScreen.clickNumpad("+/-", "Price", "5", "Qty"),
             Order.hasLine({
-                productName: "Consign Tour Bottle", quantity: lineQty("2.00"), price: "0.00",
+                productName: "Consign Tour Bottle", quantity: lineQty("2.00"), price: zeroPrice,
             }),
 
             // Two presses remove one line, not also the next one.

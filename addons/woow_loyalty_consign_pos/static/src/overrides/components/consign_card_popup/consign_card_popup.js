@@ -21,6 +21,10 @@ export class ConsignCardPopup extends Component {
                 qty_to_redeem: 0,
             })),
         });
+        // Text of the fields being edited, by line id. Every render writes the
+        // fields again, which must not replace what is still being typed. Not in
+        // the state: a render for each key would turn "2." into "2".
+        this.typed = {};
     }
 
     get title() {
@@ -55,27 +59,50 @@ export class ConsignCardPopup extends Component {
         return step > 1 ? step : "any";
     }
 
+    fieldValue(line) {
+        return this.typed[line.id] ?? line.qty_to_redeem;
+    }
+
     increment(line) {
+        this._useTyped(line);
         line.qty_to_redeem = this._roundedQty(
             line, line.qty_to_redeem + this._buttonStep(line)
         );
     }
 
     decrement(line) {
+        this._useTyped(line);
         line.qty_to_redeem = this._roundedQty(
             line, line.qty_to_redeem - this._buttonStep(line)
         );
     }
 
+    typeQty(line, ev) {
+        // An unfinished number such as "-" reads as empty.
+        if (!ev.target.validity.badInput) {
+            this.typed[line.id] = ev.target.value;
+        }
+    }
+
+    _useTyped(line) {
+        if (line.id in this.typed) {
+            const value = Number.parseFloat(this.typed[line.id]) || 0;
+            delete this.typed[line.id];
+            line.qty_to_redeem = this._roundedQty(line, value);
+        }
+    }
+
+    /** Leaving the field shows the quantity that is really used. */
     setQty(line, ev) {
-        const value = Number.parseFloat(ev.target.value) || 0;
-        line.qty_to_redeem = this._roundedQty(line, value);
+        this.typeQty(line, ev);
+        this._useTyped(line);
         // No re-render happens when the corrected quantity equals the previous
         // one, so the field would keep showing the refused number.
         ev.target.value = line.qty_to_redeem;
     }
 
     confirm() {
+        this.state.lines.forEach((line) => this._useTyped(line));
         const selectedLines = this.state.lines
             .filter((l) => l.qty_to_redeem > 0)
             .map((l) => ({

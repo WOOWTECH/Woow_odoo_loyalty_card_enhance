@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+#### woow_loyalty_consign_pos (18.0.1.0.6)
+- POS 寄品核銷視窗：數量還在輸入、尚未離開欄位時，其他品項的數量變動不再把它改回原本的數字；
+  按「確認核銷」會採用畫面上輸入的數量（仍以可用數量為上限）
+- 測試不再依賴產品編號順序、幣別小數位數，以及是否安裝其他會列出 POS 設定欄位的模組
+
 #### woow_loyalty_consign_pos (18.0.1.0.5)
 - POS 寄品核銷視窗的「＋」「－」改為一次 1 個單位（原本照計量單位的進位精度，預設單位都是一次 0.01）；
   進位精度大於 1 的單位維持以該數量為一級，小數仍可直接輸入
