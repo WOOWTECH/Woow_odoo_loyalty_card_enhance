@@ -2,38 +2,38 @@
 <odoo>
     <data noupdate="1">
         <record id="mail_template_consign_card" model="mail.template">
-            <field name="name">寄品卡 - 存入通知</field>
+            <field name="name">Consignment Card - Deposit Notification</field>
             <field name="model_id" ref="loyalty.model_loyalty_card"/>
-            <field name="subject">您的寄品卡 {{ object.code }} 已更新</field>
+            <field name="subject">Your consignment card {{ object.code }} has been updated</field>
             <field name="email_from">{{ (object.company_id.email or user.email) }}</field>
             <field name="email_to">{{ object.partner_id.email }}</field>
-            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="lang">{{ object._consign_mail_lang() }}</field>
             <field name="body_html" type="html">
 <div style="margin: 0px; padding: 0px; font-size: 13px;">
     <p style="margin: 0px; padding: 0px; font-size: 13px;">
-        親愛的 <t t-out="object.partner_id.name or ''">客戶</t> 您好，
+        Dear <t t-out="object.partner_id.name or ''">Customer</t>,
     </p>
     <br/>
     <p style="margin: 0px; padding: 0px; font-size: 13px;">
-        您的寄品卡已更新，以下是目前寄存品項：
+        Your consignment card has been updated. These are the items currently in our keeping:
     </p>
     <br/>
     <p style="margin: 0px; padding: 0px; font-size: 13px;">
-        <strong>寄品卡號：</strong> <t t-out="object.code or ''">CARD-CODE</t>
+        <strong>Consignment card number:</strong> <t t-out="object.code or ''">CARD-CODE</t>
     </p>
     <br/>
     <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
         <thead>
             <tr style="background-color: #875A7B; color: white;">
-                <th style="padding: 8px; text-align: left; border: 1px solid #ddd;">品項</th>
-                <th style="padding: 8px; text-align: center; border: 1px solid #ddd;">可用數量</th>
+                <th style="padding: 8px; text-align: left; border: 1px solid #ddd;">Item</th>
+                <th style="padding: 8px; text-align: center; border: 1px solid #ddd;">Available Quantity</th>
             </tr>
         </thead>
         <tbody>
             <t t-foreach="object._consign_recipient_balance_lines()" t-as="line">
                 <tr>
                     <td style="padding: 8px; border: 1px solid #ddd;">
-                        <t t-out="line.product_desc or line.product_id.name">品項名稱</t>
+                        <t t-out="line.product_desc or line.product_id.name">Item name</t>
                     </td>
                     <td style="padding: 8px; text-align: center; border: 1px solid #ddd;">
                         <strong><t t-out="line.qty_available">0</t></strong>
@@ -44,11 +44,11 @@
     </table>
     <br/>
     <p style="margin: 0px; padding: 0px; font-size: 13px;">
-        如有任何疑問，歡迎隨時與我們聯繫。
+        If you have any questions, please feel free to contact us.
     </p>
     <br/>
     <p style="margin: 0px; padding: 0px; font-size: 13px;">
-        謝謝您的惠顧！
+        Thank you for your business!
     </p>
 </div>
             </field>

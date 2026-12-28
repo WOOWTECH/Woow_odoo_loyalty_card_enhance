@@ -6,7 +6,7 @@
     <menuitem
         id="menu_consign_pos"
         action="woow_loyalty_consign.loyalty_program_consign_action"
-        name="寄品方案"
+        name="Consignment Programs"
         parent="point_of_sale.pos_config_menu_catalog"
         groups="point_of_sale.group_pos_manager"
         sequence="93"

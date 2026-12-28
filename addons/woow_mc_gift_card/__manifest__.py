@@ -1,8 +1,8 @@
 {
-    'name': '會員中心 - 禮品卡',
-    'version': '18.0.1.0.3',
+    'name': 'Member Center - Gift Cards',
+    'version': '18.0.1.0.4',
     'category': 'Sales/Loyalty',
-    'summary': '會員中心禮品卡功能模組',
+    'summary': 'Gift cards in the Member Center',
     'author': 'WoowTech',
     'website': 'https://www.woowtech.com',
     'depends': [

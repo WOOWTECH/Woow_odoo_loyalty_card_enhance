@@ -21,13 +21,15 @@ async function addPersistedConsignLines(component, order, consignSelection) {
         return false;
     }
 
+    // The term extractor does not see _t() inside a template literal.
+    const consignTag = _t("Consign");
     for (const { line, product } of selections) {
         await component.pos.addLineToCurrentOrder(
             {
                 product_id: product,
                 qty: line.qty_redeemed,
                 price_unit: 0,
-                customer_note: `[${_t("Consign")}] ${line.product_name}`,
+                customer_note: `[${consignTag}] ${line.product_name}`,
                 consign_card_id: card,
                 consign_covered_qty: line.qty_redeemed,
                 is_consign_redemption: true,

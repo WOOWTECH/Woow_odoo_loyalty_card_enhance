@@ -1,0 +1,133 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_mc_gift_card
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "<small class=\"text-muted\">Balance</small>"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_list
+msgid "<span class=\"badge rounded-pill text-bg-secondary\">Expired</span>"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_list
+msgid "<span class=\"badge rounded-pill text-bg-success\">Active</span>"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_list
+msgid "<span class=\"badge rounded-pill text-bg-warning\">Zero Balance</span>"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "<strong>Card No.:</strong>"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "<strong>Created:</strong>"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "<strong>Expires:</strong>"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "<strong>Program End:</strong>"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "<strong>Program Start:</strong>"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_list
+msgid "Balance"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_list
+msgid "Card No."
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "Communication"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "Details"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.mc_hub_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_breadcrumb_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_list
+msgid "Gift Card"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_breadcrumb_gift_card
+msgid "Member Center"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_list
+msgid "No gift cards found."
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_list
+msgid "Program"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_list
+msgid "Status"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "Transaction History"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.mc_hub_gift_card
+msgid "View Gift Card Balance"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model_terms:ir.ui.view,arch_db:woow_mc_gift_card.portal_mc_gift_card_detail
+msgid "barcode"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model:ir.module.module,shortdesc:base.module_woow_mc_gift_card
+msgid "Member Center - Gift Cards"
+msgstr ""
+
+#. module: woow_mc_gift_card
+#: model:ir.module.module,summary:base.module_woow_mc_gift_card
+msgid "Gift cards in the Member Center"
+msgstr ""

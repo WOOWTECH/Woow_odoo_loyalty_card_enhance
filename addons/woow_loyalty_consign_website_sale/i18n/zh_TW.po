@@ -1,0 +1,368 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_loyalty_consign_website_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.constraint,message:woow_loyalty_consign_website_sale.constraint_sale_order_consign_allocation_allocation_identity
+msgid "A card may select a product only once per order and UoM."
+msgstr "同一張訂單中，每張卡的同一產品與計量單位只能選擇一次。"
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "A consignment quantity was adjusted to match the current cart."
+msgstr "寄品核銷數量已依目前的購物車調整。"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__allocation_id
+msgid "Allocation"
+msgstr "分配"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/payment_transaction.py:0
+msgid "Another payment transaction already owns this checkout version."
+msgstr "此次結帳已由另一筆付款交易處理。"
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Apply"
+msgstr "套用"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__card_id
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Card"
+msgstr "卡片"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "Card, product, and order must belong to one company."
+msgstr "寄品卡、產品與訂單必須屬於同一家公司。"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_allocation_ids
+msgid "Consign Allocation"
+msgstr "寄品分配"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_payment_transaction__consign_allocation_version
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_allocation_version
+msgid "Consign Allocation Version"
+msgstr "寄品分配版本"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_allocation_warning
+msgid "Consign Allocation Warning"
+msgstr "寄品分配提醒"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_capture_operation_id
+msgid "Consign Capture Operation"
+msgstr "寄品扣帳作業"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_line__consign_generated_reward
+msgid "Consign Generated Reward"
+msgstr "寄品核銷產生的折抵"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_payment_transaction__consign_hold_id
+msgid "Consign Hold"
+msgstr "寄品保留"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_hold_operation_id
+msgid "Consign Hold Operation"
+msgstr "寄品保留作業"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_hold_version
+msgid "Consign Hold Version"
+msgstr "寄品保留版本"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_payment_transaction__consign_order_id
+msgid "Consign Order"
+msgstr "寄品訂單"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_payment_transaction_id
+msgid "Consign Payment Transaction"
+msgstr "寄品付款交易"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_website__consign_redemption_enabled
+msgid "Consign Redemption Enabled"
+msgstr "啟用寄品核銷"
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.website_config_settings_view_form_consign
+msgid "Consignment"
+msgstr "寄品"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "Consignment redemption is not enabled for this website."
+msgstr "此網站未啟用寄品核銷。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "Consignment redemption: %s"
+msgstr "寄品核銷：%s"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__coverage_ids
+msgid "Coverage"
+msgstr "抵扣"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__covered_qty
+msgid "Covered Qty"
+msgstr "抵扣數量"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__create_uid
+msgid "Created by"
+msgstr "建立人員"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__create_date
+msgid "Created on"
+msgstr "建立於"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__display_name
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP 路由"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__id
+msgid "ID"
+msgstr "識別號"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__write_uid
+msgid "Last Updated by"
+msgstr "最後更新者"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__write_date
+msgid "Last Updated on"
+msgstr "最後更新於"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/controllers/main.py:0
+msgid "Only the authenticated cart owner may pay with a consignment balance."
+msgstr "只有已登入的購物車本人可以使用寄品餘額付款。"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__order_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__order_id
+msgid "Order"
+msgstr "訂單"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__order_line_id
+msgid "Order Line"
+msgstr "訂單明細"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "付款交易"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__price_tax_fingerprint
+msgid "Price Tax Fingerprint"
+msgstr "價格稅額識別碼"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__product_id
+msgid "Product"
+msgstr "商品"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__product_uom_id
+msgid "Product Uom"
+msgstr "計量單位"
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Quantity to redeem"
+msgstr "核銷數量"
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Remove"
+msgstr "移除"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__requested_qty
+msgid "Requested Qty"
+msgstr "申請數量"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__reward_line_id
+msgid "Reward Line"
+msgstr "折抵明細"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_sale_order
+msgid "Sales Order"
+msgstr "銷售訂單"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "銷售訂單資料行"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/payment_transaction.py:0
+msgid "The checkout authorization is no longer available."
+msgstr "此次結帳的授權已失效。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/payment_transaction.py:0
+msgid "The checkout cart changed before payment completion."
+msgstr "付款完成前購物車內容已變更。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/controllers/main.py:0
+msgid ""
+"The checkout consignment authorization could not be bound to this payment."
+msgstr "無法將寄品授權連結到此筆付款。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/controllers/main.py:0
+msgid ""
+"The consignment coverage changed the payable amount. Refresh the checkout."
+msgstr "寄品抵扣已改變應付金額，請重新整理結帳頁。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/controllers/main.py:0
+msgid "The current cart is not owned by this user."
+msgstr "目前的購物車不屬於此使用者。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The requested card or product is unavailable."
+msgstr "找不到所選的寄品卡或產品。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The selected card does not belong to the order customer."
+msgstr "所選的寄品卡不屬於訂單客戶。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid ""
+"The selected card, product, and cart must belong to one customer and company."
+msgstr "所選的寄品卡、產品與購物車必須屬於同一客戶與公司。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The selected product is not eligible in this cart."
+msgstr "所選產品不適用於此購物車。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The selected product quantity must be positive in its base UoM."
+msgstr "所選產品的數量必須大於零，並使用基本計量單位。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The zero-total consignment authorization is invalid."
+msgstr "零元訂單的寄品授權無效。"
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_website_sale/static/src/js/consign_cart.js:0
+msgid "Unable to update the consignment balance."
+msgstr "無法更新寄品餘額。"
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Use consignment balance"
+msgstr "使用寄品餘額"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__version
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__version
+msgid "Version"
+msgstr "版本"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_website
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.website_config_settings_view_form_consign
+msgid "Website"
+msgstr "網站"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_sale_order_consign_allocation
+msgid "Website Consignment Allocation Intent"
+msgstr "網站寄品分配意向"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_sale_order_consign_coverage
+msgid "Website Consignment Coverage (server projection)"
+msgstr "網站寄品抵扣（伺服器計算）"
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "· Available"
+msgstr "· 可用"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.module.module,shortdesc:base.module_woow_loyalty_consign_website_sale
+msgid "Website Consignment Redemption"
+msgstr "網站寄品核銷"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.module.module,summary:base.module_woow_loyalty_consign_website_sale
+msgid "Redeem consignment card balances in the website cart and at checkout"
+msgstr "在網站購物車與結帳時使用寄品卡餘額核銷"

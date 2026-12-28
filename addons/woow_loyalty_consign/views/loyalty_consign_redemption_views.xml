@@ -8,7 +8,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_done" type="object" string="確認核銷"
+                    <button name="action_done" type="object" string="Confirm Redemption"
                             invisible="state != 'draft'"
                             groups="woow_loyalty_consign.group_consign_manager"
                             class="btn-primary"/>
@@ -36,7 +36,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="核銷明細" name="lines">
+                        <page string="Redemption Lines" name="lines">
                             <field name="line_ids" nolabel="1"
                                    readonly="state == 'done'">
                                 <list editable="bottom">
@@ -53,9 +53,9 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="服務備註" name="service_note">
+                        <page string="Service Note" name="service_note">
                             <field name="service_note" nolabel="1"
-                                   placeholder="施打劑量、操作師、備註..."
+                                   placeholder="Dosage, practitioner, notes..."
                                    readonly="state == 'done'"/>
                         </page>
                         <page string="Ledger Movements" name="movements" invisible="not capture_operation_id">
@@ -102,16 +102,16 @@
                 <field name="card_id"/>
                 <field name="partner_id"/>
                 <field name="staff_user_id"/>
-                <filter name="filter_draft" string="草稿"
+                <filter name="filter_draft" string="Draft"
                         domain="[('state', '=', 'draft')]"/>
-                <filter name="filter_done" string="已完成"
+                <filter name="filter_done" string="Done"
                         domain="[('state', '=', 'done')]"/>
                 <separator/>
-                <filter name="group_partner" string="依客戶"
+                <filter name="group_partner" string="By Customer"
                         context="{'group_by': 'partner_id'}"/>
-                <filter name="group_staff" string="依服務人員"
+                <filter name="group_staff" string="By Service Staff"
                         context="{'group_by': 'staff_user_id'}"/>
-                <filter name="group_date" string="依日期"
+                <filter name="group_date" string="By Date"
                         context="{'group_by': 'date_redemption:month'}"/>
             </search>
         </field>
@@ -119,15 +119,15 @@
 
     <!-- 核銷單動作 -->
     <record id="loyalty_consign_redemption_action" model="ir.actions.act_window">
-        <field name="name">核銷紀錄</field>
+        <field name="name">Redemption Records</field>
         <field name="res_model">loyalty.consign.redemption</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                目前沒有核銷紀錄
+                No redemption records yet
             </p>
             <p>
-                核銷紀錄會在核銷寄品時自動建立。
+                Redemption records are created automatically when consigned items are redeemed.
             </p>
         </field>
     </record>

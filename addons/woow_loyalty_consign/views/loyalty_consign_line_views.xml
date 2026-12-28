@@ -8,13 +8,13 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_cancel" type="object" string="取消"
+                    <button name="action_cancel" type="object" string="Cancel"
                             invisible="state != 'active'"
-                            confirm="確定要取消此品項嗎？取消後無法恢復。"
+                            confirm="Are you sure you want to cancel this item? This cannot be undone."
                             groups="woow_loyalty_consign.group_consign_manager"
                             class="btn-secondary"/>
                     <button name="action_repair_projection" type="object"
-                            string="依動帳修復投影"
+                            string="Repair Projection from Movements"
                             groups="woow_loyalty_consign.group_consign_manager"
                             class="btn-secondary"/>
                     <field name="state" widget="statusbar"
@@ -22,7 +22,7 @@
                 </header>
                 <sheet>
                     <group>
-                        <group string="品項資訊">
+                        <group string="Item Information">
                             <field name="card_id" readonly="id"/>
                             <field name="partner_id"/>
                             <field name="product_id"/>
@@ -31,7 +31,7 @@
                             <field name="lot_id"/>
                             <field name="storage_note"/>
                         </group>
-                        <group string="數量與金額">
+                        <group string="Quantities and Amounts">
                             <field name="qty_deposited"/>
                             <field name="qty_redeemed"/>
                             <field name="qty_available" readonly="1"/>
@@ -45,17 +45,17 @@
                         </group>
                     </group>
                     <group>
-                        <group string="日期">
+                        <group string="Date">
                             <field name="date_deposited"/>
                         </group>
-                        <group string="來源">
+                        <group string="Source">
                             <field name="sale_line_id"/>
                             <field name="sale_order_id"/>
                             <field name="program_id"/>
                         </group>
                     </group>
                     <notebook invisible="not id">
-                        <page string="核銷紀錄" name="redemption_lines">
+                        <page string="Redemption Records" name="redemption_lines">
                             <field name="redemption_line_ids" nolabel="1">
                                 <list>
                                     <field name="redemption_id"/>
@@ -105,16 +105,16 @@
                 <field name="product_id"/>
                 <field name="partner_id"/>
                 <field name="card_id"/>
-                <filter name="filter_active" string="有效"
+                <filter name="filter_active" string="Active"
                         domain="[('state', '=', 'active')]"/>
-                <filter name="filter_depleted" string="已用完"
+                <filter name="filter_depleted" string="Depleted"
                         domain="[('state', '=', 'depleted')]"/>
                 <separator/>
-                <filter name="group_partner" string="依客戶"
+                <filter name="group_partner" string="By Customer"
                         context="{'group_by': 'partner_id'}"/>
-                <filter name="group_product" string="依品項"
+                <filter name="group_product" string="By Item"
                         context="{'group_by': 'product_id'}"/>
-                <filter name="group_card" string="依卡片"
+                <filter name="group_card" string="By Card"
                         context="{'group_by': 'card_id'}"/>
             </search>
         </field>
@@ -122,13 +122,13 @@
 
     <!-- 寄品明細動作 -->
     <record id="loyalty_consign_line_action" model="ir.actions.act_window">
-        <field name="name">寄品明細</field>
+        <field name="name">Consignment Lines</field>
         <field name="res_model">loyalty.consign.line</field>
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_filter_active': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                目前沒有寄品明細
+                No consignment lines yet
             </p>
         </field>
     </record>

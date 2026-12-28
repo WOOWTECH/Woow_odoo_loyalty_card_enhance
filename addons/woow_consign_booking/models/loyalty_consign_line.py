@@ -14,7 +14,7 @@ class LoyaltyConsignLine(models.Model):
     _inherit = 'loyalty.consign.line'
 
     reserved_qty = fields.Float(
-        '預留數量',
+        'Reserved Quantity',
         default=0.0,
-        help='舊版預約預留的歷史數值；不再作為可用餘額的扣減依據。',
+        help='Historical value reserved by former bookings; it is no longer deducted from the available balance.',
     )

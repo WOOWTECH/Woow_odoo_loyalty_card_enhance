@@ -1,20 +1,20 @@
 {
-    'name': '會員中心 (Member Center)',
-    'version': '18.0.2.0.2',
+    'name': 'Loyalty Member Center',
+    'version': '18.0.2.0.4',
     'category': 'Sales/Loyalty',
-    'summary': '會員中心 Portal Hub — 模組化架構，各功能可獨立安裝',
+    'summary': 'Member Center portal hub: modular, install only the features you need',
     'description': """
-        會員中心 Portal Hub
-        ===================
-        提供統一的會員中心入口頁面，各功能模組透過 xpath 注入卡片：
+        Member Center portal hub
+        ========================
+        One Member Center page for the portal; the feature modules add their cards to it by xpath:
 
-        可搭配的子模組：
-        - woow_mc_ewallet — 電子錢包
-        - woow_mc_loyalty — 集點卡
-        - woow_mc_gift_card — 禮品卡
-        - woow_mc_coupon — 優惠券
-        - woow_mc_consign — 寄品卡
-        - woow_mc_membership — 會員資格
+        Modules that go with it:
+        - woow_mc_ewallet: eWallet
+        - woow_mc_loyalty: loyalty cards
+        - woow_mc_gift_card: gift cards
+        - woow_mc_coupon: coupons
+        - woow_mc_consign: consignment cards
+        - woow_mc_membership: membership
     """,
     'author': 'WoowTech',
     'website': 'https://www.woowtech.com',

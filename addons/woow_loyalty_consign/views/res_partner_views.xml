@@ -13,7 +13,7 @@
                         class="oe_stat_button"
                         icon="fa-archive"
                         invisible="consign_card_count == 0">
-                    <field name="consign_card_count" widget="statinfo" string="寄品卡"/>
+                    <field name="consign_card_count" widget="statinfo" string="Consignment Cards"/>
                 </button>
             </xpath>
         </field>

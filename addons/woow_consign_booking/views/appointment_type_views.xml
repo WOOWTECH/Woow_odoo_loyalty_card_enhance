@@ -9,7 +9,7 @@
         <field name="active" eval="False"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='payment_per_person']/../.." position="after">
-                <group string="寄品扣點">
+                <group string="Consignment Redemption">
                     <field name="consign_enabled"/>
                     <field name="consign_program_id"
                            invisible="not consign_enabled"/>

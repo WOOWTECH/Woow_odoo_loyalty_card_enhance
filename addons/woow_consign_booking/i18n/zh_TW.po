@@ -1,0 +1,328 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_consign_booking
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<i class=\"fa fa-check me-1\"/>Deducted"
+msgstr "<i class=\"fa fa-check me-1\"/>已扣"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid ""
+"<i class=\"fa fa-check-circle me-2\"/>\n"
+"                    <strong>Consignment redemption completed</strong>"
+msgstr ""
+"<i class=\"fa fa-check-circle me-2\"/>\n"
+"                    <strong>寄品扣點完成</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<i class=\"fa fa-clock-o me-1\"/>Reserved"
+msgstr "<i class=\"fa fa-clock-o me-1\"/>預留"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid ""
+"<i class=\"fa fa-clock-o me-2\"/>\n"
+"                    <strong>Consignment reserved</strong>"
+msgstr ""
+"<i class=\"fa fa-clock-o me-2\"/>\n"
+"                    <strong>寄品預留中</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid ""
+"<i class=\"fa fa-exclamation-triangle me-2\"/>\n"
+"                        <strong>No consignment card yet</strong>"
+msgstr ""
+"<i class=\"fa fa-exclamation-triangle me-2\"/>\n"
+"                        <strong>尚無寄品卡</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid ""
+"<i class=\"fa fa-ticket me-2\"/>\n"
+"                        <strong>Consignment Card Redemption</strong>"
+msgstr ""
+"<i class=\"fa fa-ticket me-2\"/>\n"
+"                        <strong>寄品卡扣點</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid ""
+"<small class=\"text-muted mt-1 d-block\">It is deducted from the consignment card automatically after the booking is confirmed</small>"
+msgstr "<small class=\"text-muted mt-1 d-block\">確認預約後將自動從寄品卡扣除</small>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<small class=\"text-muted\">Consignment Redemption</small>"
+msgstr "<small class=\"text-muted\">寄品扣點</small>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Amount:</strong>"
+msgstr "<strong>金額：</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Consignment card:</strong>"
+msgstr "<strong>寄品卡：</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Item:</strong>"
+msgstr "<strong>品項：</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Order number:</strong>"
+msgstr "<strong>訂單編號：</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Redemption document:</strong>"
+msgstr "<strong>核銷單：</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Remaining quantity:</strong>"
+msgstr "<strong>剩餘數量：</strong>"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Status:</strong> Reserved"
+msgstr "<strong>狀態：</strong> 預留"
+
+#. module: woow_consign_booking
+#: model:ir.model,name:woow_consign_booking.model_appointment_booking
+msgid "Appointment Booking"
+msgstr "預約"
+
+#. module: woow_consign_booking
+#: model:ir.model,name:woow_consign_booking.model_appointment_type
+msgid "Appointment Type"
+msgstr "預約類型"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Available balance:"
+msgstr "可用餘額："
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Confirmed"
+msgstr "已確認"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_card_id
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_booking_consign_form
+msgid "Consignment Card"
+msgstr "寄品卡"
+
+#. module: woow_consign_booking
+#: model:ir.model,name:woow_consign_booking.model_loyalty_consign_line
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_line_id
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_booking_consign_form
+msgid "Consignment Line"
+msgstr "寄品明細"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_type__consign_program_id
+msgid "Consignment Program"
+msgstr "寄品方案"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_type_consign_form
+msgid "Consignment Redemption"
+msgstr "寄品扣點"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Consignment Redemption Details"
+msgstr "寄品扣點資訊"
+
+#. module: woow_consign_booking
+#: model:ir.model,name:woow_consign_booking.model_loyalty_consign_redemption
+msgid "Consignment Redemption Document"
+msgstr "寄品核銷單"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid "Currently available:"
+msgstr "目前可用："
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid "Deducted per booking:"
+msgstr "每次扣除："
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Deducted:"
+msgstr "已扣除："
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Done"
+msgstr "已完成"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Draft"
+msgstr "草稿"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_enabled
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_type__consign_enabled
+msgid "Enable Consignment Redemption"
+msgstr "啟用寄品扣點"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_booking__consign_enabled
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_type__consign_enabled
+msgid ""
+"Former booking redemption setting; no longer used. Redeem in the website cart instead."
+msgstr "舊版預約扣點設定；已停用，請改由電商購物車核銷。"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_booking__consign_line_id
+msgid ""
+"Historical link left by the former booking redemption; new bookings no longer write it."
+msgstr "舊版預約扣點留下的歷史關聯；新預約不再寫入。"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_booking__consign_redemption_id
+msgid ""
+"Historical redemption document created by the former booking redemption; new bookings no longer create one."
+msgstr "舊版預約扣點建立的歷史核銷單；新預約不再建立。"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_loyalty_consign_line__reserved_qty
+msgid ""
+"Historical value reserved by former bookings; it is no longer deducted from the available balance."
+msgstr "舊版預約預留的歷史數值；不再作為可用餘額的扣減依據。"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_booking__consign_reserved_qty
+msgid ""
+"Historical value reserved by former bookings; new bookings no longer reserve consignment quantities."
+msgstr "舊版預約預留的歷史數值；新預約不再預留寄品數量。"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Item:"
+msgstr "品項："
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_type__consign_qty
+msgid "Quantity Redeemed per Booking"
+msgstr "每次扣點數量"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_type__consign_qty
+msgid "Quantity redeemed by former bookings; new bookings no longer use it."
+msgstr "舊版預約扣點數量；新預約不再使用。"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_type__consign_product_id
+msgid "Redeemed Item"
+msgstr "扣點品項"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_redemption_id
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_booking_consign_form
+msgid "Redemption Document"
+msgstr "核銷單"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Redemption document:"
+msgstr "核銷單："
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_loyalty_consign_redemption__booking_id
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.loyalty_consign_redemption_add_booking
+msgid "Related Booking"
+msgstr "關聯預約"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Remaining:"
+msgstr "剩餘："
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_loyalty_consign_line__reserved_qty
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_booking_consign_form
+msgid "Reserved Quantity"
+msgstr "預留數量"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_reserved_qty
+msgid "Reserved Quantity (legacy)"
+msgstr "已預留數量"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Reserved:"
+msgstr "預留："
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Sales Order"
+msgstr "銷售訂單"
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_loyalty_consign_redemption__booking_id
+msgid "The booking this document was created from by the booking redemption"
+msgstr "由預約扣點自動建立時，關聯的預約單"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid ""
+"This booking is redeemed from a consignment card, but you do not have a matching card yet."
+msgstr "此預約需要寄品卡扣點，但您尚未擁有相關寄品卡。"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid "This item is not on the consignment card"
+msgstr "寄品卡中沒有此品項"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "session(s)"
+msgstr "堂"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "session(s) (deducted once confirmed)"
+msgstr "堂（確認後正式扣除）"
+
+#. module: woow_consign_booking
+#: model:ir.module.module,shortdesc:base.module_woow_consign_booking
+msgid "Consignment Booking Bridge"
+msgstr "寄品卡預約扣點 (Consign Booking Bridge)"
+
+#. module: woow_consign_booking
+#: model:ir.module.module,summary:base.module_woow_consign_booking
+msgid ""
+"Compatibility layer for consignment redemption from former bookings; new redemptions are made in the website cart"
+msgstr "舊版預約寄品扣點相容層；新核銷改由電商購物車處理"

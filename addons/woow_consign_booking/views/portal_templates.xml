@@ -21,25 +21,25 @@
                     )[:1]"/>
                     <div class="alert alert-info mb-3">
                         <i class="fa fa-ticket me-2"/>
-                        <strong>寄品卡扣點</strong>
+                        <strong>Consignment Card Redemption</strong>
                         <div class="mt-2">
-                            <div>品項：<strong><t t-out="appointment_type.consign_product_id.display_name"/></strong></div>
-                            <div>每次扣除：<strong><t t-out="appointment_type.consign_qty"/> 堂</strong></div>
+                            <div>Item: <strong><t t-out="appointment_type.consign_product_id.display_name"/></strong></div>
+                            <div>Deducted per booking: <strong><t t-out="appointment_type.consign_qty"/> session(s)</strong></div>
                             <t t-if="_cline">
-                                <div>目前可用：<strong class="text-success"><t t-out="_cline.qty_available"/> 堂</strong></div>
+                                <div>Currently available: <strong class="text-success"><t t-out="_cline.qty_available"/> session(s)</strong></div>
                             </t>
                             <t t-else="">
-                                <div class="text-danger">寄品卡中沒有此品項</div>
+                                <div class="text-danger">This item is not on the consignment card</div>
                             </t>
                         </div>
-                        <small class="text-muted mt-1 d-block">確認預約後將自動從寄品卡扣除</small>
+                        <small class="text-muted mt-1 d-block">It is deducted from the consignment card automatically after the booking is confirmed</small>
                     </div>
                 </t>
                 <t t-if="not _ccard and _cpartner">
                     <div class="alert alert-warning mb-3">
                         <i class="fa fa-exclamation-triangle me-2"/>
-                        <strong>尚無寄品卡</strong>
-                        <div class="mt-1 small">此預約需要寄品卡扣點，但您尚未擁有相關寄品卡。</div>
+                        <strong>No consignment card yet</strong>
+                        <div class="mt-1 small">This booking is redeemed from a consignment card, but you do not have a matching card yet.</div>
                     </div>
                 </t>
             </t>
@@ -60,12 +60,12 @@
             <t t-if="booking.consign_redemption_id and booking.consign_redemption_id.state == 'done'">
                 <div class="alert alert-success text-start my-3">
                     <i class="fa fa-check-circle me-2"/>
-                    <strong>寄品扣點完成</strong>
+                    <strong>Consignment redemption completed</strong>
                     <div class="mt-2 small">
-                        <div>品項：<t t-out="booking.consign_line_id.product_id.display_name"/></div>
-                        <div>已扣除：<t t-out="booking.consign_redemption_id.line_ids[:1].qty_redeemed"/> 堂</div>
-                        <div>剩餘：<t t-out="booking.consign_line_id.qty_available"/> 堂</div>
-                        <div class="text-muted">核銷單：<t t-out="booking.consign_redemption_id.name"/></div>
+                        <div>Item: <t t-out="booking.consign_line_id.product_id.display_name"/></div>
+                        <div>Deducted: <t t-out="booking.consign_redemption_id.line_ids[:1].qty_redeemed"/> session(s)</div>
+                        <div>Remaining: <t t-out="booking.consign_line_id.qty_available"/> session(s)</div>
+                        <div class="text-muted">Redemption document: <t t-out="booking.consign_redemption_id.name"/></div>
                     </div>
                 </div>
             </t>
@@ -73,11 +73,11 @@
             <t t-if="booking.consign_reserved_qty > 0 and not booking.consign_redemption_id">
                 <div class="alert alert-warning text-start my-3">
                     <i class="fa fa-clock-o me-2"/>
-                    <strong>寄品預留中</strong>
+                    <strong>Consignment reserved</strong>
                     <div class="mt-2 small">
-                        <div>品項：<t t-out="booking.consign_line_id.product_id.display_name"/></div>
-                        <div>預留：<t t-out="booking.consign_reserved_qty"/> 堂（確認後正式扣除）</div>
-                        <div>可用餘額：<t t-out="booking.consign_line_id.qty_available"/> 堂</div>
+                        <div>Item: <t t-out="booking.consign_line_id.product_id.display_name"/></div>
+                        <div>Reserved: <t t-out="booking.consign_reserved_qty"/> session(s) (deducted once confirmed)</div>
+                        <div>Available balance: <t t-out="booking.consign_line_id.qty_available"/> session(s)</div>
                     </div>
                 </div>
             </t>
@@ -97,21 +97,21 @@
         <xpath expr="//form[contains(@t-attf-action, 'cancel')]/.." position="before">
             <div t-if="booking.consign_line_id"
                  class="d-flex flex-column gap-2">
-                <h6><small class="text-muted">寄品扣點</small></h6>
+                <h6><small class="text-muted">Consignment Redemption</small></h6>
                 <div class="small">
                     <div><strong><t t-out="booking.consign_line_id.product_id.display_name"/></strong></div>
                     <t t-if="booking.consign_redemption_id and booking.consign_redemption_id.state == 'done'">
                         <span class="badge text-bg-success">
-                            <i class="fa fa-check me-1"/>已扣 <t t-out="booking.consign_redemption_id.line_ids[:1].qty_redeemed"/> 堂
+                            <i class="fa fa-check me-1"/>Deducted <t t-out="booking.consign_redemption_id.line_ids[:1].qty_redeemed"/> session(s)
                         </span>
                     </t>
                     <t t-if="booking.consign_reserved_qty > 0 and not booking.consign_redemption_id">
                         <span class="badge text-bg-warning">
-                            <i class="fa fa-clock-o me-1"/>預留 <t t-out="booking.consign_reserved_qty"/> 堂
+                            <i class="fa fa-clock-o me-1"/>Reserved <t t-out="booking.consign_reserved_qty"/> session(s)
                         </span>
                     </t>
                     <div class="mt-1 text-muted">
-                        剩餘：<t t-out="booking.consign_line_id.qty_available"/> 堂
+                        Remaining: <t t-out="booking.consign_line_id.qty_available"/> session(s)
                     </div>
                 </div>
             </div>
@@ -120,42 +120,42 @@
         <!-- Content: 在 card_body 尾部加寄品扣點詳情區塊（類似線上會議格式） -->
         <xpath expr="//div[@id='card_body']" position="inside">
             <div t-if="booking.consign_line_id" class="mb-4">
-                <h5 class="mb-1">寄品扣點資訊</h5>
+                <h5 class="mb-1">Consignment Redemption Details</h5>
                 <hr class="mt-1 mb-2"/>
                 <div class="row">
                     <div class="col-md-6">
-                        <div><strong>品項：</strong> <t t-out="booking.consign_line_id.product_id.display_name"/></div>
+                        <div><strong>Item:</strong> <t t-out="booking.consign_line_id.product_id.display_name"/></div>
                         <div t-if="booking.consign_redemption_id">
-                            <strong>核銷單：</strong>
+                            <strong>Redemption document:</strong>
                             <t t-out="booking.consign_redemption_id.name"/>
-                            <span t-if="booking.consign_redemption_id.state == 'done'" class="badge text-bg-success ms-1">已完成</span>
-                            <span t-if="booking.consign_redemption_id.state == 'draft'" class="badge text-bg-warning ms-1">草稿</span>
+                            <span t-if="booking.consign_redemption_id.state == 'done'" class="badge text-bg-success ms-1">Done</span>
+                            <span t-if="booking.consign_redemption_id.state == 'draft'" class="badge text-bg-warning ms-1">Draft</span>
                         </div>
                         <div t-if="booking.consign_reserved_qty > 0 and not booking.consign_redemption_id">
-                            <strong>狀態：</strong> 預留 <t t-out="booking.consign_reserved_qty"/> 堂
+                            <strong>Status:</strong> Reserved <t t-out="booking.consign_reserved_qty"/> session(s)
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div><strong>寄品卡：</strong> <t t-out="booking.consign_card_id.display_name"/></div>
-                        <div><strong>剩餘數量：</strong> <t t-out="booking.consign_line_id.qty_available"/> 堂</div>
+                        <div><strong>Consignment card:</strong> <t t-out="booking.consign_card_id.display_name"/></div>
+                        <div><strong>Remaining quantity:</strong> <t t-out="booking.consign_line_id.qty_available"/> session(s)</div>
                     </div>
                 </div>
             </div>
 
             <!-- 銷售訂單資訊 -->
             <div t-if="booking.sale_order_id" class="mb-4">
-                <h5 class="mb-1">銷售訂單</h5>
+                <h5 class="mb-1">Sales Order</h5>
                 <hr class="mt-1 mb-2"/>
                 <div>
-                    <strong>訂單編號：</strong>
+                    <strong>Order number:</strong>
                     <a t-attf-href="/my/orders/#{booking.sale_order_id.id}?access_token=#{booking.sale_order_id.access_token}">
                         <t t-out="booking.sale_order_id.name"/>
                     </a>
-                    <span t-if="booking.sale_order_id.state == 'sale'" class="badge text-bg-success ms-1">已確認</span>
-                    <span t-if="booking.sale_order_id.state == 'draft'" class="badge text-bg-secondary ms-1">草稿</span>
+                    <span t-if="booking.sale_order_id.state == 'sale'" class="badge text-bg-success ms-1">Confirmed</span>
+                    <span t-if="booking.sale_order_id.state == 'draft'" class="badge text-bg-secondary ms-1">Draft</span>
                 </div>
                 <div>
-                    <strong>金額：</strong>
+                    <strong>Amount:</strong>
                     <t t-out="'%.2f' % booking.sale_order_id.amount_total"/>
                     <t t-out="booking.sale_order_id.currency_id.symbol"/>
                 </div>

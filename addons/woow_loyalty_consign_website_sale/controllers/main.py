@@ -1,4 +1,4 @@
-from odoo import http
+from odoo import _, http
 from odoo.http import request
 from odoo.exceptions import AccessError, ValidationError
 
@@ -33,19 +33,19 @@ class ConsignPaymentPortal(WebsiteSalePaymentPortal):
             or sale_order.partner_id != request.env.user.partner_id
         ):
             raise AccessError(
-                'Only the authenticated cart owner may pay with a consignment balance.'
+                _('Only the authenticated cart owner may pay with a consignment balance.')
             )
         sale_order._prepare_website_consign_authorization()
         if sale_order.currency_id.compare_amounts(
             transaction.amount, sale_order.amount_total,
         ):
             raise ValidationError(
-                'The consignment coverage changed the payable amount. Refresh the checkout.'
+                _('The consignment coverage changed the payable amount. Refresh the checkout.')
             )
         transaction._bind_website_consign_hold()
         if not transaction.consign_hold_id:
             raise ValidationError(
-                'The checkout consignment authorization could not be bound to this payment.'
+                _('The checkout consignment authorization could not be bound to this payment.')
             )
         return result
 
@@ -57,14 +57,14 @@ class ConsignCartController(http.Controller):
     def consign_allocation(self, card_id, product_id, quantity, **kwargs):
         order = request.website.sale_get_order()
         if not order or order.partner_id != request.env.user.partner_id:
-            raise AccessError('The current cart is not owned by this user.')
+            raise AccessError(_('The current cart is not owned by this user.'))
         return order._set_website_consign_allocation(card_id, product_id, quantity)
 
     @http.route('/shop/consign/prepare', type='json', auth='user', website=True)
     def consign_prepare_checkout(self, **kwargs):
         order = request.website.sale_get_order()
         if not order or order.partner_id != request.env.user.partner_id:
-            raise AccessError('The current cart is not owned by this user.')
+            raise AccessError(_('The current cart is not owned by this user.'))
         operation = order._prepare_website_consign_authorization()
         return {'operation_id': operation.id if operation else False,
                 'hold_id': operation.hold_ids.id if operation else False,

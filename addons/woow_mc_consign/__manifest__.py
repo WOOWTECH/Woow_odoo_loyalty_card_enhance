@@ -1,8 +1,8 @@
 {
-    'name': '會員中心 - 寄品卡',
-    'version': '18.0.1.0.4',
+    'name': 'Member Center - Consignment Cards',
+    'version': '18.0.1.0.5',
     'category': 'Sales/Loyalty',
-    'summary': '會員中心寄品卡功能模組',
+    'summary': 'Consignment cards in the Member Center',
     'author': 'WoowTech',
     'website': 'https://www.woowtech.com',
     'depends': [

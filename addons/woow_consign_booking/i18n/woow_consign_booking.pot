@@ -1,0 +1,319 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_consign_booking
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<i class=\"fa fa-check me-1\"/>Deducted"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid ""
+"<i class=\"fa fa-check-circle me-2\"/>\n"
+"                    <strong>Consignment redemption completed</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<i class=\"fa fa-clock-o me-1\"/>Reserved"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid ""
+"<i class=\"fa fa-clock-o me-2\"/>\n"
+"                    <strong>Consignment reserved</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid ""
+"<i class=\"fa fa-exclamation-triangle me-2\"/>\n"
+"                        <strong>No consignment card yet</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid ""
+"<i class=\"fa fa-ticket me-2\"/>\n"
+"                        <strong>Consignment Card Redemption</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid ""
+"<small class=\"text-muted mt-1 d-block\">It is deducted from the consignment card automatically after the booking is confirmed</small>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<small class=\"text-muted\">Consignment Redemption</small>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Amount:</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Consignment card:</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Item:</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Order number:</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Redemption document:</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Remaining quantity:</strong>"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "<strong>Status:</strong> Reserved"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model,name:woow_consign_booking.model_appointment_booking
+msgid "Appointment Booking"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model,name:woow_consign_booking.model_appointment_type
+msgid "Appointment Type"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Available balance:"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Confirmed"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_card_id
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_booking_consign_form
+msgid "Consignment Card"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model,name:woow_consign_booking.model_loyalty_consign_line
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_line_id
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_booking_consign_form
+msgid "Consignment Line"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_type__consign_program_id
+msgid "Consignment Program"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_type_consign_form
+msgid "Consignment Redemption"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Consignment Redemption Details"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model,name:woow_consign_booking.model_loyalty_consign_redemption
+msgid "Consignment Redemption Document"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid "Currently available:"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid "Deducted per booking:"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Deducted:"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Done"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Draft"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_enabled
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_type__consign_enabled
+msgid "Enable Consignment Redemption"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_booking__consign_enabled
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_type__consign_enabled
+msgid ""
+"Former booking redemption setting; no longer used. Redeem in the website cart instead."
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_booking__consign_line_id
+msgid ""
+"Historical link left by the former booking redemption; new bookings no longer write it."
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_booking__consign_redemption_id
+msgid ""
+"Historical redemption document created by the former booking redemption; new bookings no longer create one."
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_loyalty_consign_line__reserved_qty
+msgid ""
+"Historical value reserved by former bookings; it is no longer deducted from the available balance."
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_booking__consign_reserved_qty
+msgid ""
+"Historical value reserved by former bookings; new bookings no longer reserve consignment quantities."
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Item:"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_type__consign_qty
+msgid "Quantity Redeemed per Booking"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_appointment_type__consign_qty
+msgid "Quantity redeemed by former bookings; new bookings no longer use it."
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_type__consign_product_id
+msgid "Redeemed Item"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_redemption_id
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_booking_consign_form
+msgid "Redemption Document"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Redemption document:"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_loyalty_consign_redemption__booking_id
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.loyalty_consign_redemption_add_booking
+msgid "Related Booking"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Remaining:"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_loyalty_consign_line__reserved_qty
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_booking_consign_form
+msgid "Reserved Quantity"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,field_description:woow_consign_booking.field_appointment_booking__consign_reserved_qty
+msgid "Reserved Quantity (legacy)"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "Reserved:"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "Sales Order"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.model.fields,help:woow_consign_booking.field_loyalty_consign_redemption__booking_id
+msgid "The booking this document was created from by the booking redemption"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid ""
+"This booking is redeemed from a consignment card, but you do not have a matching card yet."
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+msgid "This item is not on the consignment card"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_book_consign_info
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.portal_booking_consign_sidebar
+msgid "session(s)"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model_terms:ir.ui.view,arch_db:woow_consign_booking.appointment_confirm_consign_info
+msgid "session(s) (deducted once confirmed)"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.module.module,shortdesc:base.module_woow_consign_booking
+msgid "Consignment Booking Bridge"
+msgstr ""
+
+#. module: woow_consign_booking
+#: model:ir.module.module,summary:base.module_woow_consign_booking
+msgid ""
+"Compatibility layer for consignment redemption from former bookings; new redemptions are made in the website cart"
+msgstr ""

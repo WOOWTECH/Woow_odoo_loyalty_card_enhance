@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-12-27
+
+所有模組改為英文原文、中文走翻譯檔，並補上模組圖示；同時包含先前已合併、尚未發版的修正。
+
+### Changed
+
+- 模組名稱、欄位、選單、畫面、報表、通知信與錯誤訊息的原文改為英文，既有中文逐字移到 `i18n/zh_TW.po`；
+  使用正體中文的網站看到的字不變，使用英文的網站不再出現中文
+- 原本只有英文的錯誤訊息與欄位補上正體中文
+- 每個模組都附上完整的 `.pot`
+- 補上 10 個模組的圖示，會員中心原本的空白底圖也換成同一套樣式
+- 新的資料庫中，寄存通知信依序採用客戶語言、公司語言；網站有正體中文時不會因為客戶沒設語言而寄出英文。
+  既有資料庫的通知信範本內容與語言設定不動
+
+### Fixed
+
+- 舊資料庫的寄存通知信仍引用已移除的到期日欄位而寄不出去：升級時移除該欄並改用目前可用數量，保留各語言的自訂文字；
+  在編輯器改過的內文（含不斷行空白、多個最上層區塊）與最早一版的範本也會修復
+- 上述修復與原文改英文的升級步驟都移到 18.0.8.0.3，從 18.0.8.0.0、18.0.8.0.1、18.0.8.0.2 升級都會執行，重複執行不會改變結果
+- 會員入口的寄品卡列表在手機上直接看得到剩餘數量與金額；明細頁的「返回編輯」連到正確的後台畫面
+- 網站購物車可以用寄品餘額核銷未指定公司的共用商品
+- POS 收銀員不需要額外權限就能完成或取消自己訂單的寄品核銷
+
+| 模組 | 版本 |
+|---|---|
+| woow_loyalty_consign | 18.0.8.0.3 |
+| woow_consign_booking | 18.0.2.0.3 |
+| woow_member_center | 18.0.2.0.4 |
+| woow_loyalty_consign_pos | 18.0.1.0.4 |
+| woow_loyalty_consign_website_sale、woow_mc_membership | 18.0.1.0.3 |
+| woow_mc_consign | 18.0.1.0.5 |
+| woow_mc_coupon、woow_mc_ewallet、woow_mc_gift_card、woow_mc_loyalty | 18.0.1.0.4 |
+
 ## [Unreleased] - 2026-10-19
 
 收編 mujimed／inzense 兩站的站上修改（woow_paas_platform#1861）。

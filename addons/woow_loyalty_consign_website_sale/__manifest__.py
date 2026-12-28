@@ -1,6 +1,7 @@
 {
     'name': 'Website Consignment Redemption',
-    'version': '18.0.1.0.2',
+    'version': '18.0.1.0.3',
+    'summary': 'Redeem consignment card balances in the website cart and at checkout',
     'category': 'Website',
     'license': 'LGPL-3',
     'depends': [

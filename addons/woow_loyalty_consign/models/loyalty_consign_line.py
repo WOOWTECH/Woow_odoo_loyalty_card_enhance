@@ -14,66 +14,66 @@ class LoyaltyConsignLine(models.Model):
     """Authoritative aggregate projection of the immutable movement ledger."""
 
     _name = 'loyalty.consign.line'
-    _description = '寄品明細'
+    _description = 'Consignment Line'
     _order = 'date_deposited desc, id desc'
     _rec_name = 'product_desc'
     _check_company_auto = True
 
     card_id = fields.Many2one(
-        'loyalty.card', string='寄品卡', required=True, ondelete='cascade',
+        'loyalty.card', string='Consignment Card', required=True, ondelete='cascade',
         index=True, check_company=True, readonly=True,
     )
     company_id = fields.Many2one(
-        related='card_id.company_id', store=True, string='公司', index=True,
+        related='card_id.company_id', store=True, string='Company', index=True,
     )
     partner_id = fields.Many2one(
-        related='card_id.partner_id', store=True, string='客戶', index=True,
+        related='card_id.partner_id', store=True, string='Customer', index=True,
     )
     program_id = fields.Many2one(
-        related='card_id.program_id', store=True, string='寄品方案', index=True,
+        related='card_id.program_id', store=True, string='Consignment Program', index=True,
     )
     currency_id = fields.Many2one(related='card_id.currency_id', store=True)
     product_id = fields.Many2one(
-        'product.product', string='品項', required=True, check_company=True,
+        'product.product', string='Item', required=True, check_company=True,
         readonly=True,
     )
     product_uom_id = fields.Many2one(
-        'uom.uom', string='計量單位', required=True, index=True, readonly=True,
+        'uom.uom', string='Unit of Measure', required=True, index=True, readonly=True,
         default=lambda self: self.env.ref('uom.product_uom_unit'),
     )
-    product_desc = fields.Char(string='品項說明', readonly=True)
+    product_desc = fields.Char(string='Item Description', readonly=True)
     lot_id = fields.Many2one(
-        'stock.lot', string='批號', check_company=True, readonly=True,
+        'stock.lot', string='Lot Number', check_company=True, readonly=True,
     )
-    storage_note = fields.Char(string='儲位備註', readonly=True)
-    qty_deposited = fields.Float(string='存入數量', default=1.0, readonly=True)
-    qty_redeemed = fields.Float(string='已核銷數量', readonly=True)
+    storage_note = fields.Char(string='Storage Note', readonly=True)
+    qty_deposited = fields.Float(string='Deposited Quantity', default=1.0, readonly=True)
+    qty_redeemed = fields.Float(string='Redeemed Quantity', readonly=True)
     qty_remaining = fields.Float(
-        string='剩餘數量（不含保留）', readonly=True,
+        string='Remaining Quantity (excluding holds)', readonly=True,
         help='Posted movement balance before active Hold allocations.',
     )
-    unit_price = fields.Float(string='單價', readonly=True)
+    unit_price = fields.Float(string='Unit Price', readonly=True)
     amount_deposited = fields.Monetary(
-        string='存入金額', currency_field='currency_id', readonly=True,
+        string='Deposited Amount', currency_field='currency_id', readonly=True,
     )
     amount_remaining = fields.Monetary(
-        string='剩餘金額（不含保留）', currency_field='currency_id', readonly=True,
+        string='Remaining Amount (excluding holds)', currency_field='currency_id', readonly=True,
     )
-    date_deposited = fields.Date(string='存入日期', readonly=True)
+    date_deposited = fields.Date(string='Deposit Date', readonly=True)
     sale_line_id = fields.Many2one(
-        'sale.order.line', string='來源訂單行', ondelete='set null',
+        'sale.order.line', string='Source Order Line', ondelete='set null',
         check_company=True, readonly=True,
     )
     sale_order_id = fields.Many2one(
-        related='sale_line_id.order_id', store=True, string='來源訂單',
+        related='sale_line_id.order_id', store=True, string='Source Order',
     )
-    is_cancelled = fields.Boolean(string='已取消', default=False, readonly=True)
+    is_cancelled = fields.Boolean(string='Cancelled', default=False, readonly=True)
     state = fields.Selection(
-        [('active', '有效'), ('depleted', '已用完'), ('cancelled', '已取消')],
-        string='狀態', default='active', readonly=True,
+        [('active', 'Active'), ('depleted', 'Depleted'), ('cancelled', 'Cancelled')],
+        string='Status', default='active', readonly=True,
     )
     redemption_line_ids = fields.One2many(
-        'loyalty.consign.redemption.line', 'consign_line_id', string='核銷紀錄',
+        'loyalty.consign.redemption.line', 'consign_line_id', string='Redemption Records',
     )
     movement_ids = fields.One2many(
         'loyalty.consign.movement', 'aggregate_line_id', string='Ledger Movements',
@@ -114,16 +114,16 @@ class LoyaltyConsignLine(models.Model):
             product = self.env['product.product'].browse(vals.get('product_id'))
             card = self.env['loyalty.card'].browse(vals.get('card_id'))
             if not product.exists() or not card.exists():
-                raise ValidationError('A consignment card and product are required.')
+                raise ValidationError(_('A consignment card and product are required.'))
             uom = (
                 self.env['uom.uom'].browse(vals['product_uom_id'])
                 if vals.get('product_uom_id') else product.uom_id
             )
             if not uom.exists():
-                raise ValidationError('The consignment projection UoM must exist.')
+                raise ValidationError(_('The consignment projection UoM must exist.'))
             quantity = vals.get('qty_deposited', 1.0)
             if float_compare(quantity, 0.0, precision_rounding=uom.rounding) <= 0:
-                raise ValidationError('存入數量必須大於 0。')
+                raise ValidationError(_('The deposited quantity must be greater than 0.'))
             line = self._get_or_create_projection(
                 card=card, product=product, product_uom=uom,
                 metadata={
@@ -159,16 +159,16 @@ class LoyaltyConsignLine(models.Model):
         product.ensure_one()
         product_uom.ensure_one()
         if not card.is_consign or not card.partner_id:
-            raise ValidationError('A projection requires a consignment card with an owner.')
+            raise ValidationError(_('A projection requires a consignment card with an owner.'))
         if product.uom_id.category_id != product_uom.category_id:
-            raise ValidationError('品項與計量單位必須屬於相同類別。')
+            raise ValidationError(_('The item and its unit of measure must belong to the same category.'))
         company = card.company_id
         if not company or card.program_id.company_id != company:
             raise ValidationError(
-                'A projection requires a card and program in one explicit company.'
+                _('A projection requires a card and program in one explicit company.')
             )
         if product.company_id and product.company_id != company:
-            raise ValidationError('The projection product belongs to another company.')
+            raise ValidationError(_('The projection product belongs to another company.'))
         self.env.cr.execute(
             'SELECT id FROM loyalty_card WHERE id = %s FOR UPDATE', (card.id,),
         )
@@ -228,7 +228,7 @@ class LoyaltyConsignLine(models.Model):
     def _check_product_uom_category(self):
         for line in self:
             if line.product_id.uom_id.category_id != line.product_uom_id.category_id:
-                raise ValidationError('品項與計量單位必須屬於相同類別。')
+                raise ValidationError(_('The item and its unit of measure must belong to the same category.'))
 
     def _projection_expected_rows(self):
         if not self:
@@ -392,21 +392,24 @@ class LoyaltyConsignLine(models.Model):
                     getattr(line, field_name), row[field_name] or 0.0,
                     precision_rounding=rounding,
                 ) != 0:
-                    raise ValidationError(
-                        f'Projection {line.id} is inconsistent in {field_name}.'
-                    )
+                    raise ValidationError(_(
+                        'Projection %(projection)s is inconsistent in %(field)s.',
+                        projection=line.id, field=field_name,
+                    ))
             for field_name in ('state', 'sale_line_id', 'lot_id', 'date_deposited',
                                'product_desc', 'storage_note'):
                 actual = getattr(line, field_name)
                 actual = actual.id if isinstance(actual, models.BaseModel) else actual
                 if (actual or False) != (row[field_name] or False):
-                    raise ValidationError(
-                        f'Projection {line.id} is inconsistent in {field_name}.'
-                    )
+                    raise ValidationError(_(
+                        'Projection %(projection)s is inconsistent in %(field)s.',
+                        projection=line.id, field=field_name,
+                    ))
             if line.is_cancelled != (row['state'] == 'cancelled'):
-                raise ValidationError(
-                    f'Projection {line.id} is inconsistent in is_cancelled.'
-                )
+                raise ValidationError(_(
+                    'Projection %(projection)s is inconsistent in %(field)s.',
+                    projection=line.id, field='is_cancelled',
+                ))
         return True
 
     def action_repair_projection(self):
@@ -447,7 +450,7 @@ class LoyaltyConsignLine(models.Model):
         }
         if protected & set(vals):
             raise ValidationError(
-                'Consignment projections are read-only and are rebuilt from the ledger.'
+                _('Consignment projections are read-only and are rebuilt from the ledger.')
             )
         # Installed compatibility bridges retain independent historical fields
         # (for example booking ``reserved_qty``). They are not ledger
@@ -455,14 +458,14 @@ class LoyaltyConsignLine(models.Model):
         return super().write(vals)
 
     def _write_accumulate(self, vals):
-        raise ValidationError('Incremental consignment counters are no longer supported.')
+        raise ValidationError(_('Incremental consignment counters are no longer supported.'))
 
     def _write_schema_backfill(self, vals):
-        raise ValidationError('Projection schema backfill is only allowed in versioned migration.')
+        raise ValidationError(_('Projection schema backfill is only allowed in versioned migration.'))
 
     def unlink(self):
         if self.mapped('movement_ids'):
-            raise ValidationError('A consignment projection with movements cannot be deleted.')
+            raise ValidationError(_('A consignment projection with movements cannot be deleted.'))
         return super().unlink()
 
     def _append_issue_reversal_for_remaining(
@@ -474,7 +477,7 @@ class LoyaltyConsignLine(models.Model):
         ).filtered(lambda allocation: allocation.hold_id.state == 'active')
         if active_allocations:
             raise ValidationError(
-                'A consignment line with an active Hold allocation cannot be cancelled or reversed.'
+                _('A consignment line with an active Hold allocation cannot be cancelled or reversed.')
             )
         movement_model = self.env['loyalty.consign.movement']
         issue_states = movement_model._fifo_issue_availability(
@@ -518,7 +521,7 @@ class LoyaltyConsignLine(models.Model):
                 line.qty_available, 0.0,
                 precision_rounding=line.product_uom_id.rounding,
             ) <= 0:
-                raise ValidationError('已無剩餘數量可取消。')
+                raise ValidationError(_('There is no remaining quantity to cancel.'))
             line._append_issue_reversal_for_remaining(
                 source_channel='manual',
                 key_prefix=f'consign:legacy-cancellation:v1:{line.id}',

@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class SaleOrder(models.Model):
@@ -6,10 +6,10 @@ class SaleOrder(models.Model):
 
     consign_line_ids = fields.Many2many(
         'loyalty.consign.line', compute='_compute_consign_source_movements',
-        string='寄品明細',
+        string='Consignment Lines',
     )
     consign_line_count = fields.Integer(
-        string='寄品筆數', compute='_compute_consign_source_movements',
+        string='Consignment Line Count', compute='_compute_consign_source_movements',
     )
     consign_source_movement_ids = fields.Many2many(
         'loyalty.consign.movement', compute='_compute_consign_source_movements',
@@ -44,7 +44,7 @@ class SaleOrder(models.Model):
     def action_view_consign_lines(self):
         self.ensure_one()
         return {
-            'name': '寄品明細',
+            'name': _('Consignment Lines'),
             'type': 'ir.actions.act_window',
             'res_model': 'loyalty.consign.line',
             'view_mode': 'list,form',
@@ -55,7 +55,7 @@ class SaleOrder(models.Model):
     def action_view_consign_movements(self):
         self.ensure_one()
         return {
-            'name': 'Consignment Movements',
+            'name': _('Consignment Movements'),
             'type': 'ir.actions.act_window',
             'res_model': 'loyalty.consign.movement',
             'view_mode': 'list,form',
@@ -69,4 +69,4 @@ class SaleOrderLine(models.Model):
 
     # Kept solely to read old database rows.  It is no longer written by the
     # consignment adapter and is not authority for entitlement issuance.
-    is_consigned = fields.Boolean(string='已寄品', readonly=True, copy=False)
+    is_consigned = fields.Boolean(string='Consigned', readonly=True, copy=False)

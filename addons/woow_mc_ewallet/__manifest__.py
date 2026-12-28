@@ -1,8 +1,8 @@
 {
-    'name': '會員中心 - 電子錢包',
-    'version': '18.0.1.0.3',
+    'name': 'Member Center - eWallet',
+    'version': '18.0.1.0.4',
     'category': 'Sales/Loyalty',
-    'summary': '會員中心電子錢包功能模組',
+    'summary': 'eWallet in the Member Center',
     'author': 'WoowTech',
     'website': 'https://www.woowtech.com',
     'depends': [

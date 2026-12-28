@@ -3,6 +3,11 @@
 The template is noupdate so a normal module upgrade does not refresh old
 copies. Preserve each tenant's remaining wording and translations; only the
 obsolete expiry column and stale balance expressions are changed.
+
+Two different releases were numbered 18.0.8.0.1, one of them without this step.
+It therefore runs in 18.0.8.0.3 for every site; a repaired body has no obsolete
+expression left and is not touched again. It runs after the zh_TW texts are
+stored, so that every language is repaired.
 """
 
 import logging
@@ -13,15 +18,21 @@ from psycopg2.extras import Json
 
 _logger = logging.getLogger(__name__)
 
+# The names the removed field had in the templates seeded so far.
+OBSOLETE = ('line.x_expiry_date', 'line.date_expiry')
+
 
 def _repair_legacy_body(body):
-    if 'line.x_expiry_date' not in body:
+    if not body or not any(expression in body for expression in OBSOLETE):
         return body
 
-    root = etree.fromstring(body.encode('utf-8'))
-    old_nodes = root.xpath(
-        ".//*[@t-if='line.x_expiry_date' or @t-out='line.x_expiry_date']"
-    )
+    # An edited body may have several top-level nodes, and Odoo stores
+    # non-breaking spaces as the HTML entity that XML does not define.
+    root = etree.fromstring('<div>%s</div>' % body.replace('&nbsp;', '&#160;'))
+    old_nodes = [
+        node for node in root.iter(etree.Element)
+        if node.get('t-if') in OBSOLETE or node.get('t-out') in OBSOLETE
+    ]
     cells = set()
     for node in old_nodes:
         cell = next((parent for parent in node.iterancestors() if parent.tag == 'td'), None)
@@ -48,7 +59,8 @@ def _repair_legacy_body(body):
             node.set('t-foreach', 'object._consign_recipient_balance_lines()')
     for node in root.xpath(".//*[@t-out='line.qty_remaining']"):
         node.set('t-out', 'line.qty_available')
-    return etree.tostring(root, encoding='unicode')
+    repaired = etree.tostring(root, encoding='unicode')
+    return repaired[len('<div>'):-len('</div>')].replace('\xa0', '&nbsp;')
 
 
 def migrate(cr, version):

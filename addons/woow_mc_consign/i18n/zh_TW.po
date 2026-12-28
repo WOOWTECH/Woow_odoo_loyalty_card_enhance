@@ -1,21 +1,20 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* woow_mc_consign
+# 	* woow_mc_consign
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-30 00:00+0000\n"
-"PO-Revision-Date: 2026-05-30 00:00+0000\n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
 "Last-Translator: \n"
-"Language-Team: Chinese (Traditional) <>\n"
+"Language-Team: \n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-
 
 #. module: woow_mc_consign
 #: model_terms:ir.ui.view,arch_db:woow_mc_consign.portal_consign_card_detail
@@ -35,7 +34,7 @@ msgstr "<strong>有效品項：</strong>"
 #. module: woow_mc_consign
 #: model_terms:ir.ui.view,arch_db:woow_mc_consign.portal_consign_redemption_detail
 msgid "<strong>Consignment Card:</strong>"
-msgstr "<strong>寄賣卡：</strong>"
+msgstr "<strong>寄品卡：</strong>"
 
 #. module: woow_mc_consign
 #: model_terms:ir.ui.view,arch_db:woow_mc_consign.portal_consign_redemption_detail
@@ -101,6 +100,11 @@ msgstr "已完成"
 #: model_terms:ir.ui.view,arch_db:woow_mc_consign.portal_my_consign_cards
 msgid "Consignment Card"
 msgstr "寄品卡"
+
+#. module: woow_mc_consign
+#: model_terms:ir.ui.view,arch_db:woow_mc_consign.portal_my_consign_cards
+msgid "Consignment card list"
+msgstr "寄品卡列表"
 
 #. module: woow_mc_consign
 #: model_terms:ir.ui.view,arch_db:woow_mc_consign.portal_consign_card_detail
@@ -234,3 +238,13 @@ msgstr "單價"
 #: model_terms:ir.ui.view,arch_db:woow_mc_consign.mc_hub_consign_card
 msgid "View Cards &amp; Redemption Records"
 msgstr "查看卡片與兌換紀錄"
+
+#. module: woow_mc_consign
+#: model:ir.module.module,shortdesc:base.module_woow_mc_consign
+msgid "Member Center - Consignment Cards"
+msgstr "會員中心 - 寄品卡"
+
+#. module: woow_mc_consign
+#: model:ir.module.module,summary:base.module_woow_mc_consign
+msgid "Consignment cards in the Member Center"
+msgstr "會員中心寄品卡功能模組"

@@ -12,16 +12,16 @@
                 <field name="consign_enabled" invisible="1"/>
                 <field name="consign_card_id"
                        invisible="not consign_enabled"
-                       readonly="1" string="寄品卡"/>
+                       readonly="1" string="Consignment Card"/>
                 <field name="consign_line_id"
                        invisible="not consign_enabled"
-                       readonly="1" string="寄品明細"/>
+                       readonly="1" string="Consignment Line"/>
                 <field name="consign_reserved_qty"
                        invisible="not consign_enabled"
-                       readonly="1" string="預留數量"/>
+                       readonly="1" string="Reserved Quantity"/>
                 <field name="consign_redemption_id"
                        invisible="not consign_enabled"
-                       readonly="1" string="核銷單"/>
+                       readonly="1" string="Redemption Document"/>
             </xpath>
         </field>
     </record>
@@ -48,7 +48,7 @@
         <field name="active" eval="False"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='staff_user_id']" position="after">
-                <field name="booking_id" readonly="1" string="關聯預約"/>
+                <field name="booking_id" readonly="1" string="Related Booking"/>
             </xpath>
         </field>
     </record>

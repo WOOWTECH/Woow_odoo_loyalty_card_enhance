@@ -1,28 +1,28 @@
 {
-    'name': '寄品卡 (Consignment Card)',
-    'version': '18.0.8.0.2',
+    'name': 'Loyalty Consignment Cards',
+    'version': '18.0.8.0.3',
     'category': 'Sales/Loyalty',
-    'summary': '延伸忠誠度模組，新增寄品卡功能：酒窖寄存、醫美療程預購等',
+    'summary': 'Adds consignment cards to Loyalty: wine cellar storage, prepaid treatments and more',
     'description': """
-寄品卡 (Consignment Card)
-=========================
+Consignment Card
+================
 
-延伸 Odoo 18 原生 loyalty 模組，新增 consign（寄品卡）類型。
+Adds a consignment card type to Odoo's native Loyalty app.
 
-**主要功能：**
+**Main features:**
 
-* 會員購買商品或服務後寄存於店家，系統自動發送電子卡片通知
-* 門市人員可透過掃碼或搜尋執行核銷，扣除對應數量
-* 支援多種場景：
-  - 酒窖寄存：整箱購入、逐瓶取用，記錄批號與儲位
-  - 醫美療程：預購次數或劑量，分次施打，記錄操作師與劑量
+* Customers leave purchased goods or services with the shop and get an electronic card notification automatically
+* Staff redeem by scanning the card or searching for it, and the balance is reduced accordingly
+* Works for several kinds of business:
+  - Wine cellar storage: bought by the case and collected bottle by bottle, with lot number and storage location
+  - Medical and beauty treatments: prepaid sessions or doses used over several visits, with practitioner and dosage
 
-**技術特色：**
+**Technical features:**
 
-* 繼承 loyalty.card，沿用 barcode 掃碼與 email 通知機制
-* 獨立核銷單據，完整追蹤每次取用紀錄
-* Portal 入口讓會員自助查閱寄品餘額
-* 客戶發票完成付款後才自動建立寄品卡
+* Extends loyalty.card and reuses its barcode scanning and e-mail notification
+* Separate redemption documents keep a complete record of every use
+* Members check their consignment balance in the portal
+* The consignment card is only created once the customer invoice has been paid
     """,
     'author': 'Woow Tech',
     'website': 'https://www.woow.tw',

@@ -3,6 +3,7 @@ import inspect
 from odoo import fields
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests.common import TransactionCase, new_test_user
+from odoo.tools import mute_logger
 
 from odoo.addons.woow_loyalty_consign.hooks import backfill_consign_movements
 from odoo.addons.woow_loyalty_consign.models.loyalty_consign_movement import (
@@ -18,6 +19,8 @@ class TestConsignMovements(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The assertions compare the English source of the messages.
+        cls.env = cls.env(context=dict(cls.env.context, lang='en_US'))
         cls.partner = cls.env['res.partner'].create({'name': 'Ledger Customer'})
         cls.product = cls.env['product.product'].create({
             'name': 'Ledger Treatment', 'type': 'service', 'list_price': 120,
@@ -947,12 +950,12 @@ class TestConsignMovements(TransactionCase):
             self.env['loyalty.consign.movement'].sudo().create({})
 
         self.env.flush_all()
-        with self.assertRaises(Exception), self.env.cr.savepoint():
+        with self.assertRaises(Exception), mute_logger('odoo.sql_db'), self.env.cr.savepoint():
             self.env.cr.execute(
                 'UPDATE loyalty_consign_movement SET quantity = quantity + 1 WHERE id = %s',
                 (movement.id,),
             )
-        with self.assertRaises(Exception), self.env.cr.savepoint():
+        with self.assertRaises(Exception), mute_logger('odoo.sql_db'), self.env.cr.savepoint():
             self.env.cr.execute(
                 'DELETE FROM loyalty_consign_movement WHERE id = %s',
                 (movement.id,),

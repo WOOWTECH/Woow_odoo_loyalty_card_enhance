@@ -1,0 +1,367 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_loyalty_consign_website_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.constraint,message:woow_loyalty_consign_website_sale.constraint_sale_order_consign_allocation_allocation_identity
+msgid "A card may select a product only once per order and UoM."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "A consignment quantity was adjusted to match the current cart."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__allocation_id
+msgid "Allocation"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/payment_transaction.py:0
+msgid "Another payment transaction already owns this checkout version."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Apply"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__card_id
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Card"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "Card, product, and order must belong to one company."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__company_id
+msgid "Company"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_allocation_ids
+msgid "Consign Allocation"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_payment_transaction__consign_allocation_version
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_allocation_version
+msgid "Consign Allocation Version"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_allocation_warning
+msgid "Consign Allocation Warning"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_capture_operation_id
+msgid "Consign Capture Operation"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_line__consign_generated_reward
+msgid "Consign Generated Reward"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_payment_transaction__consign_hold_id
+msgid "Consign Hold"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_hold_operation_id
+msgid "Consign Hold Operation"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_hold_version
+msgid "Consign Hold Version"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_payment_transaction__consign_order_id
+msgid "Consign Order"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order__consign_payment_transaction_id
+msgid "Consign Payment Transaction"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_website__consign_redemption_enabled
+msgid "Consign Redemption Enabled"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.website_config_settings_view_form_consign
+msgid "Consignment"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "Consignment redemption is not enabled for this website."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "Consignment redemption: %s"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__coverage_ids
+msgid "Coverage"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__covered_qty
+msgid "Covered Qty"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__create_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__create_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__display_name
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__id
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__id
+msgid "ID"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__write_uid
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__write_date
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/controllers/main.py:0
+msgid "Only the authenticated cart owner may pay with a consignment balance."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__order_id
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__order_id
+msgid "Order"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__order_line_id
+msgid "Order Line"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__price_tax_fingerprint
+msgid "Price Tax Fingerprint"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__product_id
+msgid "Product"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__product_uom_id
+msgid "Product Uom"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Quantity to redeem"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Remove"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__requested_qty
+msgid "Requested Qty"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__reward_line_id
+msgid "Reward Line"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/payment_transaction.py:0
+msgid "The checkout authorization is no longer available."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/payment_transaction.py:0
+msgid "The checkout cart changed before payment completion."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/controllers/main.py:0
+msgid ""
+"The checkout consignment authorization could not be bound to this payment."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/controllers/main.py:0
+msgid ""
+"The consignment coverage changed the payable amount. Refresh the checkout."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/controllers/main.py:0
+msgid "The current cart is not owned by this user."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The requested card or product is unavailable."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The selected card does not belong to the order customer."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid ""
+"The selected card, product, and cart must belong to one customer and company."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The selected product is not eligible in this cart."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The selected product quantity must be positive in its base UoM."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-python
+#: code:addons/woow_loyalty_consign_website_sale/models/sale_order.py:0
+msgid "The zero-total consignment authorization is invalid."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#. odoo-javascript
+#: code:addons/woow_loyalty_consign_website_sale/static/src/js/consign_cart.js:0
+msgid "Unable to update the consignment balance."
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "Use consignment balance"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_allocation__version
+#: model:ir.model.fields,field_description:woow_loyalty_consign_website_sale.field_sale_order_consign_coverage__version
+msgid "Version"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_website
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.website_config_settings_view_form_consign
+msgid "Website"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_sale_order_consign_allocation
+msgid "Website Consignment Allocation Intent"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.model,name:woow_loyalty_consign_website_sale.model_sale_order_consign_coverage
+msgid "Website Consignment Coverage (server projection)"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model_terms:ir.ui.view,arch_db:woow_loyalty_consign_website_sale.consign_cart_controls
+msgid "· Available"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.module.module,shortdesc:base.module_woow_loyalty_consign_website_sale
+msgid "Website Consignment Redemption"
+msgstr ""
+
+#. module: woow_loyalty_consign_website_sale
+#: model:ir.module.module,summary:base.module_woow_loyalty_consign_website_sale
+msgid "Redeem consignment card balances in the website cart and at checkout"
+msgstr ""
