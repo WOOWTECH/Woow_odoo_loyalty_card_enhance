@@ -4,6 +4,7 @@ import * as Notification from "@point_of_sale/../tests/tours/utils/generic_compo
 import * as Order from "@point_of_sale/../tests/tours/utils/generic_components/order_widget_util";
 import * as PaymentScreen from "@point_of_sale/../tests/tours/utils/payment_screen_util";
 import * as ReceiptScreen from "@point_of_sale/../tests/tours/utils/receipt_screen_util";
+import * as TicketScreen from "@point_of_sale/../tests/tours/utils/ticket_screen_util";
 import * as ProductScreen from "@point_of_sale/../tests/tours/utils/product_screen_util";
 import { scan_barcode } from "@point_of_sale/../tests/tours/utils/common";
 import { registry } from "@web/core/registry";
@@ -348,6 +349,79 @@ registry.category("web_tour.tours").add("ConsignScanAllInOrderTour", {
                 trigger: ".consign-card-popup:contains(No items left on this card.)",
             },
             cancelRedemption,
+            Chrome.endTour(),
+        ].flat(),
+});
+
+const returnedNote = "Goes back to the consignment card";
+
+registry.category("web_tour.tours").add("ConsignRefundTour", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            ProductScreen.clickPartnerButton(),
+            ProductScreen.clickCustomer("Consign Tour Customer"),
+            ProductScreen.clickControlButton("Consignment"),
+            type("Consign Tour Bottle", "3", "3"),
+            confirmRedemption,
+            hasLine("Consign Tour Bottle", "3.00"),
+            ProductScreen.clickDisplayedProduct("Consign Tour Six"),
+            ProductScreen.clickNumpad("6"),
+            hasLine("Consign Tour Six", "6.00"),
+            ProductScreen.clickPayButton(),
+            PaymentScreen.clickPaymentMethod("Consign Tour Method"),
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.clickNextOrder(),
+
+            // Two of the three bottles and everything that was paid.
+            ProductScreen.clickRefund(),
+            TicketScreen.selectOrder("-0001"),
+            // The first line is selected.
+            Order.hasLine({ productName: "Consign Tour Bottle", withClass: ".selected" }),
+            ProductScreen.clickNumpad("2"),
+            TicketScreen.toRefundTextContains("To Refund: 2"),
+            ProductScreen.clickLine("Consign Tour Six", lineQty("6.00")),
+            ProductScreen.clickNumpad("6"),
+            TicketScreen.toRefundTextContains("To Refund: 6"),
+            TicketScreen.confirmRefund(),
+            ProductScreen.isShown(),
+            Order.hasLine({ productName: "Consign Tour Bottle", quantity: "-2.00", customerNote: returnedNote }),
+            Order.hasLine({ productName: "Consign Tour Six", quantity: "-6.00" }),
+            { content: "only one line has the note", trigger: "body:not(:has(.orderline:contains(Consign Tour Six) .customer-note))" },
+            ProductScreen.clickPayButton(),
+            Notification.has("Consign Tour Customer: Consign Tour Bottle × 2"),
+            PaymentScreen.clickPaymentMethod("Consign Tour Method"),
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.isShown(),
+            { content: "the customer sees it", trigger: `.pos-receipt:contains("${returnedNote}")` },
+            ReceiptScreen.clickNextOrder(),
+
+            // Redeemable again in the same session.
+            ProductScreen.clickPartnerButton(),
+            ProductScreen.clickCustomer("Consign Tour Customer"),
+            ProductScreen.clickControlButton("Consignment"),
+            available("Consign Tour Bottle", "4"),
+            cancelRedemption,
+            Chrome.endTour(),
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("ConsignRefundArchivedTour", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            ProductScreen.clickRefund(),
+            TicketScreen.selectOrder("-0001"),
+            // The first line is selected.
+            Order.hasLine({ productName: "Consign Tour Bottle", withClass: ".selected" }),
+            ProductScreen.clickNumpad("1"),
+            TicketScreen.toRefundTextContains("To Refund: 1"),
+            TicketScreen.confirmRefund(),
+            ProductScreen.isShown(),
+            ProductScreen.clickPayButton(false),
+            Notification.has("is archived"),
+            ProductScreen.isShown(),
             Chrome.endTour(),
         ].flat(),
 });

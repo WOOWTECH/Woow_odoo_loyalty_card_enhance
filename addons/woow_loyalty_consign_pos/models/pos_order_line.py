@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class PosOrderLine(models.Model):
@@ -29,3 +29,15 @@ class PosOrderLine(models.Model):
             'is_consign_redemption',
         ]
         return params
+
+    def _prepare_refund_data(self, refund_order, PosOrderLineLot):
+        """The refund line redeems nothing: it only points to the refunded line."""
+        data = super()._prepare_refund_data(refund_order, PosOrderLineLot)
+        if self.consign_card_id:
+            data.update({
+                'consign_card_id': False,
+                'consign_covered_qty': 0.0,
+                'is_consign_redemption': False,
+                'customer_note': _('Goes back to the consignment card'),
+            })
+        return data

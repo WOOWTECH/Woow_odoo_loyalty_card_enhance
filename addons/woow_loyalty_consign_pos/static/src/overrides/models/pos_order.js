@@ -3,6 +3,7 @@
 import { PosStore } from "@point_of_sale/app/store/pos_store";
 import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
+import { consignRefundLines } from "@woow_loyalty_consign_pos/overrides/utils/consign_refund";
 
 patch(PosStore.prototype, {
     async pay() {
@@ -31,6 +32,34 @@ patch(PosStore.prototype, {
                 return;
             }
         }
+        const refundLines = order ? consignRefundLines(order) : [];
+        if (refundLines.length && !(await this._announceConsignRefund(order, refundLines))) {
+            return;
+        }
         return super.pay(...arguments);
+    },
+
+    /** Ask the server before money moves: it knows the card and what is left to give back. */
+    async _announceConsignRefund(order, refundLines) {
+        let result;
+        try {
+            result = await this.data.call("pos.config", "check_consign_refund", [
+                [this.config.id],
+                refundLines.map((line) => [line.refunded_orderline_id.id, -line.qty]),
+                order.get_partner()?.id || false,
+            ]);
+        } catch (error) {
+            console.error("[ConsignRedemption] Refund check failed:", error);
+            this.notification.add(
+                _t("Consigned items can only be refunded online. Check the connection and retry."),
+                { type: "danger" }
+            );
+            return false;
+        }
+        const { error_message, message, expired } = result.payload;
+        this.notification.add(result.successful ? message : error_message, {
+            type: !result.successful ? "danger" : expired ? "warning" : "info",
+        });
+        return result.successful;
     },
 });

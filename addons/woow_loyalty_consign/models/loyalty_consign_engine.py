@@ -804,18 +804,30 @@ class LoyaltyConsignEngine(models.AbstractModel):
     @api.model
     def _reverse_original_movement(
         self, source, partner, original, quantity, idempotency_key,
-        expected_type, movement_type,
+        expected_type, movement_type, document=None,
     ):
-        """Append one exact linked reversal under a durable reverse operation."""
+        """Append one exact linked reversal under a durable reverse operation.
+
+        ``source`` is the record of the original movement. ``document`` is the
+        record that causes the reversal, such as a refund order; the ledger
+        names it instead of ``source`` when given.
+        """
         source_snapshot = self._source_snapshot(source)
         partner = self._coerce_record('res.partner', partner, _('customer'))
         company = self._authorization_company(source_snapshot['record'], partner)
+        ledger_snapshot = source_snapshot
+        if document is not None:
+            ledger_snapshot = self._source_snapshot(document)
+            if self._authorization_company(ledger_snapshot['record'], partner) != company:
+                raise ValidationError(
+                    _('The original movement must match the exact source, company, and customer.')
+                )
         original = self._coerce_record(
             'loyalty.consign.movement', original, _('original consignment movement'),
         )
         quantity = self._normalized_reverse_quantity(original, quantity)
         replay = self._find_completed_reverse_replay(
-            company, partner, source_snapshot, idempotency_key, original,
+            company, partner, ledger_snapshot, idempotency_key, original,
             movement_type, quantity,
         )
         if replay:
@@ -827,7 +839,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
         # trusted server caller catches ValidationError inside a larger request.
         with self.env.cr.savepoint():
             operation, replay = self._open_reverse_command(
-                source_snapshot, partner, company, original, movement_type,
+                ledger_snapshot, partner, company, original, movement_type,
                 quantity, idempotency_key,
             )
             if replay:
@@ -838,9 +850,9 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 movement_type=movement_type,
                 quantity=quantity,
                 source_channel=original.source_channel,
-                source_model=source_snapshot['model'],
-                source_res_id=source_snapshot['res_id'],
-                source_name=source_snapshot['name'],
+                source_model=ledger_snapshot['model'],
+                source_res_id=ledger_snapshot['res_id'],
+                source_name=ledger_snapshot['name'],
                 idempotency_key=f'{idempotency_key}:movement:{original.id}',
                 original_movement=original,
                 reconcile=False,
@@ -855,11 +867,14 @@ class LoyaltyConsignEngine(models.AbstractModel):
         return operation
 
     @api.model
-    def _reverse_redeem(self, source, partner, redeem_movement, quantity, idempotency_key):
+    def _reverse_redeem(
+        self, source, partner, redeem_movement, quantity, idempotency_key, document=None,
+    ):
         """Append an immutable reversal for one captured redeem movement."""
         return self._reverse_original_movement(
             source, partner, redeem_movement, quantity, idempotency_key,
             expected_type='redeem', movement_type='redeem_reversal',
+            document=document,
         )
 
     @api.model
