@@ -425,3 +425,100 @@ registry.category("web_tour.tours").add("ConsignRefundArchivedTour", {
             Chrome.endTour(),
         ].flat(),
 });
+
+const connection = {};
+
+/** Cut the connection of the page, as when the network of the shop drops. */
+function goOffline() {
+    return {
+        content: "go offline",
+        trigger: "body",
+        run() {
+            connection.send = XMLHttpRequest.prototype.send;
+            XMLHttpRequest.prototype.send = function () {
+                setTimeout(() => this.dispatchEvent(new Event("error")));
+            };
+            // Expected here; any console error fails the tour.
+            connection.error = console.error;
+            console.error = (...args) =>
+                String(args[0]).includes("ConnectionLostError")
+                    ? console.warn(...args)
+                    : connection.error(...args);
+            window.dispatchEvent(new Event("offline"));
+        },
+    };
+}
+
+/** Call the server while the POS is offline: what somebody else does meanwhile. */
+function meanwhile(method) {
+    return {
+        content: `meanwhile: ${method}`,
+        trigger: "body",
+        async run() {
+            const response = await fetch(`/web/dataset/call_kw/pos.config/${method}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    jsonrpc: "2.0", method: "call",
+                    params: { model: "pos.config", method, args: [odoo.pos_config_id], kwargs: {} },
+                }),
+            });
+            const { error } = await response.json();
+            if (error) {
+                throw new Error(error.data.message);
+            }
+        },
+    };
+}
+
+function goOnline() {
+    return {
+        content: "go online",
+        trigger: "body",
+        run() {
+            XMLHttpRequest.prototype.send = connection.send;
+            console.error = connection.error;
+            window.dispatchEvent(new Event("online"));
+        },
+    };
+}
+
+/** The connection drops between "Payment" and "Validate" of a refund. */
+registry.category("web_tour.tours").add("ConsignRefundOfflineTour", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            ProductScreen.clickRefund(),
+            TicketScreen.selectOrder("-0001"),
+            Order.hasLine({ productName: "Consign Tour Bottle", withClass: ".selected" }),
+            ProductScreen.clickNumpad("2"),
+            TicketScreen.toRefundTextContains("To Refund: 2"),
+            TicketScreen.confirmRefund(),
+            ProductScreen.isShown(),
+            ProductScreen.clickPayButton(),
+            Notification.has("Consign Tour Customer: Consign Tour Bottle × 2"),
+            goOffline(),
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.isShown(),
+            meanwhile("consign_tour_meanwhile"),
+            ReceiptScreen.clickNextOrder(),
+
+            // Still offline: the next customer pays.
+            ProductScreen.clickDisplayedProduct("Consign Tour Six"),
+            ProductScreen.clickPayButton(),
+            PaymentScreen.clickPaymentMethod("Consign Tour Method"),
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.clickNextOrder(),
+            goOnline(),
+            Chrome.isSynced(),
+
+            // And one more order after the connection is back.
+            ProductScreen.clickDisplayedProduct("Consign Tour Six"),
+            ProductScreen.clickPayButton(),
+            PaymentScreen.clickPaymentMethod("Consign Tour Method"),
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.isShown(),
+            Chrome.endTour(),
+        ].flat(),
+});

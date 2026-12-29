@@ -2,8 +2,8 @@ import hashlib
 import json
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
-from odoo.tools import float_compare, float_round
+from odoo.exceptions import UserError, ValidationError
+from odoo.tools import float_compare, float_round, formatLang
 
 
 # The POS client receives these with every other order field and sends its copy
@@ -178,16 +178,21 @@ class PosOrder(models.Model):
         ]
 
     @api.model
-    def _plan_consign_return(self, requests, partner, company, refund_order=None):
+    def _plan_consign_return(
+        self, requests, partner, company, refund_order=None, allow_archived=False, asked=None,
+    ):
         """Split refunded redemptions over the ledger movements that took them.
 
         ``requests`` comes from ``_consign_refund_requests``. Nothing is
         written; an item that cannot be given back raises a message for the
         cashier. Returns a list of (refund line, redeem movement, quantity).
+
+        ``asked`` keeps the quantity per redemption line over several calls.
         """
         movement_model = self.env['loyalty.consign.movement'].sudo()
         refund_order = refund_order or self.browse()
-        plan, taken, asked = [], {}, {}
+        plan, taken = [], {}
+        asked = {} if asked is None else asked
         for origin, quantity, refund_line in requests:
             # Cashiers cannot read the ledger, see _capture_consign_redemption.
             origin = origin.sudo()
@@ -198,7 +203,7 @@ class PosOrder(models.Model):
                 raise ValidationError(_(
                     '%(item)s was redeemed in another company and cannot be refunded here.', **names,
                 ))
-            if not card.active or not card.program_id.active:
+            if not allow_archived and not (card.active and card.program_id.active):
                 raise ValidationError(_(
                     'The consignment card for %(item)s is archived, so nothing can be given back to it. '
                     'Ask a manager to restore the card, or remove this item from the refund.', **names,
@@ -257,13 +262,63 @@ class PosOrder(models.Model):
             ('movement_type', '=', 'redeem_reversal'),
         ], limit=1):
             return
-        plan = self._plan_consign_return(requests, self.partner_id, self.company_id, self)
+        if self.uuid in (self.env.context.get('consign_refund_paid_uuids') or ()):
+            return self._return_consign_redemption_paid_offline(requests)
+        self._execute_consign_return(
+            self._plan_consign_return(requests, self.partner_id, self.company_id, self)
+        )
+
+    def _execute_consign_return(self, plan, allow_archived=False):
         for refund_line, movement, quantity in plan:
             self.env['loyalty.consign.engine']._reverse_redeem(
                 refund_line.refunded_orderline_id.order_id, self.partner_id, movement, quantity,
                 'pos-refund-%s-line-%s-movement-%s' % (self.id, refund_line.id, movement.id),
-                document=self,
+                document=self, allow_inactive_card=allow_archived,
             )
+
+    def _return_consign_redemption_paid_offline(self, requests):
+        """The register was offline: the refund is done and cannot be refused.
+
+        Refusing it would only keep this order and every later one of the
+        register from being saved. The limits of the card stay the same: what
+        cannot go back is left out. A note on the order and on the card says so.
+        """
+        asked = {}
+        for request in requests:
+            origin, quantity, _refund_line = request
+            card = origin.sudo().consign_card_id
+            archived = not (card.active and card.program_id.active)
+            values = {
+                'order': self.name,
+                'quantity': formatLang(self.env, quantity, dp='Product Unit of Measure'),
+                'item': origin.sudo().product_id.display_name,
+                'card': card.code,
+                'customer': card.partner_id.name or '',
+            }
+            try:
+                with self.env.cr.savepoint():
+                    self._execute_consign_return(self._plan_consign_return(
+                        [request], self.partner_id, self.company_id, self,
+                        allow_archived=True, asked=asked,
+                    ), allow_archived=True)
+            except UserError as error:
+                note = _(
+                    'Refund %(order)s was paid while the register was offline, so it could not be refused. '
+                    '%(quantity)s × %(item)s was NOT given back to consignment card %(card)s of %(customer)s. '
+                    'Reason: %(reason)s A manager can correct the card with "Adjust".',
+                    reason=error.args[0], **values,
+                )
+            else:
+                if not archived:
+                    continue
+                note = _(
+                    'Refund %(order)s was paid while the register was offline. '
+                    '%(quantity)s × %(item)s was given back to consignment card %(card)s of %(customer)s, '
+                    'although the card or its program is archived. It stays archived.', **values,
+                )
+            for record in (self, card):
+                # Not message_post: that fails for a cashier without an email address.
+                record.sudo()._message_log(body=note)
 
     def _process_saved_order(self, draft):
         """Every payment ends here, in the POS as well as in the backend."""

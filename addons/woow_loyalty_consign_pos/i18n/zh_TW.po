@@ -324,6 +324,18 @@ msgid "Redeem Qty"
 msgstr "核銷數量"
 
 #. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "Refund %(order)s was paid while the register was offline, so it could not be refused. %(quantity)s × %(item)s was NOT given back to consignment card %(card)s of %(customer)s. Reason: %(reason)s A manager can correct the card with \"Adjust\"."
+msgstr "退款單 %(order)s 在收銀機離線時已完成付款，因此無法拒絕。%(quantity)s × %(item)s 沒有退回%(customer)s的寄品卡 %(card)s。原因：%(reason)s 主管可用寄品卡上的「調整」更正數量。"
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "Refund %(order)s was paid while the register was offline. %(quantity)s × %(item)s was given back to consignment card %(card)s of %(customer)s, although the card or its program is archived. It stays archived."
+msgstr "退款單 %(order)s 在收銀機離線時已完成付款。%(quantity)s × %(item)s 已退回%(customer)s的寄品卡 %(card)s，但這張卡或它的寄品方案已封存；封存狀態維持不變。"
+
+#. module: woow_loyalty_consign_pos
 #: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__released
 msgid "Released"
 msgstr "已釋放"

@@ -39,6 +39,20 @@ patch(PosStore.prototype, {
         return super.pay(...arguments);
     },
 
+    /**
+     * A paid order that is sent later, after the connection was lost, is already
+     * settled with the customer. The server must save it: refusing it would also
+     * keep back every later order of this register.
+     */
+    getSyncAllOrdersContext(orders) {
+        return {
+            ...super.getSyncAllOrdersContext(...arguments),
+            consign_refund_paid_uuids: orders
+                .filter((order) => order.finalized && order.uuid !== this.consignValidatingUuid)
+                .map((order) => order.uuid),
+        };
+    },
+
     /** Ask the server before money moves: it knows the card and what is left to give back. */
     async _announceConsignRefund(order, refundLines) {
         let result;

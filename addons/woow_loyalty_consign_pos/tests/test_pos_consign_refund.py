@@ -41,11 +41,14 @@ class TestPosConsignRefund(ConsignPosCommon):
             for line, quantity in items
         ], **{'state': 'paid', **values})
 
-    def _send(self, payload=None, **values):
+    def _send(self, payload=None, paid_offline=False, **values):
         payload = payload or self._order_payload(**{'state': 'paid', **values})
         # The server empties the payload it is given.
         payload = {**payload, 'lines': [(c[0], c[1], dict(c[2])) for c in payload['lines']]}
-        data = self.env['pos.order'].with_user(self.cashier).sync_from_ui([payload])
+        orders = self.env['pos.order'].with_user(self.cashier)
+        if paid_offline:
+            orders = orders.with_context(consign_refund_paid_uuids=[payload['uuid']])
+        data = orders.sync_from_ui([payload])
         self.env.invalidate_all()
         return self.env['pos.order'].browse(data['pos.order'][0]['id'])
 
@@ -319,3 +322,106 @@ class TestPosConsignRefund(ConsignPosCommon):
             login='consign_tour_cashier',
         )
         self.assertEqual(len(self._returns(card)), 1)
+
+    def _offline(self, *items, **values):
+        """A refund that was already handed over when the server first sees it."""
+        return self._send(self._refund_payload(*items, **values), paid_offline=True)
+
+    def _notes(self, record):
+        return [
+            message.body.striptags() for message in record.message_ids.sorted('id')
+            if 'while the register was offline' in (message.body or '')
+        ]
+
+    def test_offline_refund_to_an_archived_card_or_program(self):
+        # Cashiers often have no email address; a note must not need one.
+        self.cashier.email = False
+        card = self._open()
+        order = self._redeem(card, ('Consign Tour Bottle', 5))
+        for number, record in enumerate((card, card.program_id), 1):
+            record.active = False
+            self._refused('is archived', (order.lines, 1))
+            payload = self._refund_payload((order.lines, 1))
+            refund = self._send(payload, paid_offline=True)
+            self.assertEqual(self._send(payload, paid_offline=True), refund)
+            self.assertEqual(refund.state, 'paid')
+            self.assertFalse(record.active)
+            self.assertAvailable(card, number)
+            self.assertEqual(self._returns(card)[-1].source_res_id, refund.id)
+            self.assertEqual(len(self._returns(card)), number)
+            note, = self._notes(refund)
+            self.assertEqual(self._notes(card)[-1], note)
+            self.assertEqual(len(self._notes(card)), number)
+            for part in (refund.name, '1.00 × Consign Tour Bottle', 'was given back', card.code,
+                         'Consign Tour Customer', 'archived'):
+                self.assertIn(part, note)
+            record.active = True
+        # Nothing special to report without an archived card.
+        refund = self._offline((order.lines, 1))
+        self.assertAvailable(card, 3)
+        self.assertFalse(self._notes(refund))
+
+    def test_offline_refund_never_gives_back_too_much(self):
+        """Two registers refunded the same line; only the first one counts."""
+        card = self._open({'Consign Tour Bottle': 5, 'Consign Tour Beans': 2})
+        order = self._redeem(card, ('Consign Tour Bottle', 5), ('Consign Tour Beans', 2))
+        bottles, beans = order.lines.sorted('id')
+        self._refund((bottles, 3))
+        self._refused('that much of Consign Tour Bottle', (bottles, 3))
+        payload = self._refund_payload((bottles, 3), (beans, 1))
+        refund = self._send(payload, paid_offline=True)
+        self.assertEqual(self._send(payload, paid_offline=True), refund)
+        self.assertEqual(refund.state, 'paid')
+        self.assertAvailable(card, 3)
+        # The other item of the same refund is not affected.
+        self.assertAvailable(card, 1, 'Consign Tour Beans')
+        note, = self._notes(refund)
+        self.assertEqual(self._notes(card), [note])
+        for part in (refund.name, '3.00 × Consign Tour Bottle', 'was NOT given back', card.code,
+                     'cannot give back that much'):
+            self.assertIn(part, note)
+        self._offline((bottles, 5))
+        self.assertAvailable(card, 3)
+
+    def test_offline_refund_for_another_customer(self):
+        card = self._open()
+        order = self._redeem(card, ('Consign Tour Bottle', 5))
+        other = self.env['res.partner'].create({'name': 'Consign Tour Other'})
+        refund = self._offline((order.lines, 1), partner_id=other.id)
+        self.assertEqual(refund.state, 'paid')
+        self.assertIn('Only an order of that customer', self._notes(refund)[0])
+        card.partner_id = other
+        self._offline((order.lines, 1))
+        self.assertEqual(len(self._notes(card)), 2)
+        self.assertFalse(self._returns(card))
+
+    def test_connection_lost_while_paying_the_refund(self):
+        """The card is archived before the register is online again."""
+        self.config.payment_method_ids = self.env['pos.payment.method'].create({
+            'name': 'Consign Tour Method', 'journal_id': self.env['account.journal'].create({
+                'name': 'Consign Tour Bank', 'type': 'bank', 'code': 'CTB',
+            }).id,
+        })
+        self.products['Consign Tour Six'].write({'list_price': 10, 'taxes_id': False})
+        card = self._open()
+        self._send(name='Order 00001-001-0001', lines=[self._line(
+            'Consign Tour Bottle', 5, consign_card_id=card.id, consign_covered_qty=5,
+            is_consign_redemption=True,
+        )])
+
+        def archive(config):
+            card.with_env(config.sudo().env).active = False
+            return True
+
+        with patch.object(type(self.config), 'consign_tour_meanwhile', archive, create=True):
+            self.start_tour(
+                f'/pos/ui?config_id={self.config.id}', 'ConsignRefundOfflineTour',
+                login='consign_tour_cashier',
+            )
+        self.assertFalse(card.active)
+        self.assertAvailable(card, 2)
+        refund = self.env['pos.order'].browse(self._returns(card).source_res_id)
+        self.assertEqual(len(self._notes(refund)), 1)
+        orders = refund.session_id.order_ids.sorted('id')
+        self.assertEqual(orders.mapped('state'), ['paid'] * 4)
+        self.assertEqual(orders.mapped('amount_total'), [0, 0, 10, 10])

@@ -1,6 +1,6 @@
 {
     'name': 'Consignment Card - POS Integration',
-    'version': '18.0.1.1.0',
+    'version': '18.0.1.1.1',
     'category': 'Sales/Point of Sale',
     'summary': 'POS barcode scan and manual redemption for consignment cards',
     'author': 'Woow Tech',

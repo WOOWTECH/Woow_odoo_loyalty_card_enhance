@@ -804,7 +804,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
     @api.model
     def _reverse_original_movement(
         self, source, partner, original, quantity, idempotency_key,
-        expected_type, movement_type, document=None,
+        expected_type, movement_type, document=None, allow_inactive_card=False,
     ):
         """Append one exact linked reversal under a durable reverse operation.
 
@@ -855,6 +855,7 @@ class LoyaltyConsignEngine(models.AbstractModel):
                 source_name=ledger_snapshot['name'],
                 idempotency_key=f'{idempotency_key}:movement:{original.id}',
                 original_movement=original,
+                allow_inactive_card=allow_inactive_card,
                 reconcile=False,
             )
             original.aggregate_line_id._reconcile_projection()
@@ -869,12 +870,16 @@ class LoyaltyConsignEngine(models.AbstractModel):
     @api.model
     def _reverse_redeem(
         self, source, partner, redeem_movement, quantity, idempotency_key, document=None,
+        allow_inactive_card=False,
     ):
-        """Append an immutable reversal for one captured redeem movement."""
+        """Append an immutable reversal for one captured redeem movement.
+
+        ``allow_inactive_card`` is for a refund that can no longer be refused.
+        """
         return self._reverse_original_movement(
             source, partner, redeem_movement, quantity, idempotency_key,
             expected_type='redeem', movement_type='redeem_reversal',
-            document=document,
+            document=document, allow_inactive_card=allow_inactive_card,
         )
 
     @api.model
