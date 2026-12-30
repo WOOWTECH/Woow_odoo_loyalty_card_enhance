@@ -22,10 +22,10 @@ class TestConsignAccountant(AccountTestInvoicingCommon):
         cls.customer = cls.env['res.partner'].create({
             'name': 'Settled Customer', 'email': 'settled@example.test',
         })
-        cls.trigger, cls.entitlement = cls.env['product.product'].create([{
+        cls.trigger, cls.entitlement, cls.ordinary = cls.env['product.product'].create([{
             'name': name, 'type': 'service', 'list_price': 100,
             'invoice_policy': 'order', 'taxes_id': [Command.clear()],
-        } for name in ('Settled Trigger', 'Settled Entitlement')])
+        } for name in ('Settled Trigger', 'Settled Entitlement', 'Ordinary Product')])
         cls.program = cls._program(cls.env.company)
         cls.accountant = cls._accountant('consign.accountant', cls.env.company)
 
@@ -65,11 +65,11 @@ class TestConsignAccountant(AccountTestInvoicingCommon):
         context = {'allowed_company_ids': (companies or user.company_id).ids}
         return self.env(user=user, su=False, context=context)[record._name].browse(record.ids)
 
-    def _order(self, company=None):
+    def _order(self, company=None, product=None):
         order = self.env['sale.order'].with_company(company or self.env.company).create({
             'partner_id': self.customer.id,
             'order_line': [Command.create({
-                'product_id': self.trigger.id, 'product_uom_qty': 1, 'price_unit': 100,
+                'product_id': (product or self.trigger).id, 'product_uom_qty': 1, 'price_unit': 100,
                 'tax_id': [Command.clear()],
             })],
         })
@@ -138,6 +138,28 @@ class TestConsignAccountant(AccountTestInvoicingCommon):
         ).create({}).action_create_payments()
         self._assert_state(invoice, 'paid')
         self.assertEqual(self._ledger(order).quantity, 2)
+
+    def test_ordinary_invoice(self):
+        """Programs are looked up for every paid invoice, so any of them used to be refused."""
+        order = self._order(product=self.ordinary)
+        direct = self.env['account.move'].create({
+            'move_type': 'out_invoice', 'partner_id': self.customer.id,
+            'invoice_date': '2026-01-01',
+            'invoice_line_ids': [Command.create({
+                'product_id': self.ordinary.id, 'quantity': 1, 'price_unit': 100,
+                'tax_ids': [Command.clear()],
+            })],
+        })
+        direct.action_post()
+        for source, invoice in (('sale order', order.invoice_ids), ('no sale order', direct)):
+            with self.subTest(source=source):
+                line = self._outstanding(invoice)
+                self._as(self.accountant, invoice).js_assign_outstanding_line(line.id)
+                self._assert_state(invoice, 'paid')
+        self.assertFalse(self._ledger(order))
+        self.assertFalse(self.env['loyalty.card'].sudo().search_count([
+            ('program_id', '=', self.program.id),
+        ]))
 
     def test_unreconcile_and_reset_to_draft(self):
         """The other direction keeps what was issued, and issues nothing twice."""
