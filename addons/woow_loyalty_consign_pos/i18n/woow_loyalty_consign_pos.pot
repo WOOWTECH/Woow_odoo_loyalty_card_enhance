@@ -323,6 +323,18 @@ msgid "Redeem Qty"
 msgstr ""
 
 #. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "Refund %(order)s was paid while the register was offline, so it could not be refused. %(quantity)s × %(item)s was NOT given back to consignment card %(card)s of %(customer)s. Reason: %(reason)s A manager can correct the card with \"Adjust\"."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
+#. odoo-python
+#: code:addons/woow_loyalty_consign_pos/models/pos_order.py:0
+msgid "Refund %(order)s was paid while the register was offline. %(quantity)s × %(item)s was given back to consignment card %(card)s of %(customer)s, although the card or its program is archived. It stays archived."
+msgstr ""
+
+#. module: woow_loyalty_consign_pos
 #: model:ir.model.fields.selection,name:woow_loyalty_consign_pos.selection__pos_order__consign_state__released
 msgid "Released"
 msgstr ""
