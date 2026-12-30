@@ -21,7 +21,12 @@ class AccountMove(models.Model):
             and move.state == 'posted'
             and move.payment_state == 'paid'
         )):
-            invoice._issue_consign_paid_invoice_grants()
+            # Whoever settles the invoice may have accounting rights only, with no
+            # access to programs, cards or the ledger. The entitlement is system
+            # bookkeeping that follows from the payment, so only this adapter is
+            # elevated; what it issues comes from the posted invoice alone and stays
+            # in the invoice's company. sudo() keeps the user as the recorded author.
+            invoice.sudo()._issue_consign_paid_invoice_grants()
         return result
 
     def _lock_consign_sale_lines(self, sale_lines):
