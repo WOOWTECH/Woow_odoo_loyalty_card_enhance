@@ -88,5 +88,6 @@ class TestConsignProgramTemplate(TransactionCase):
     def test_only_card_templates_are_offered(self):
         """Any other template would write to the customer about an unrelated record."""
         arch = self.env['loyalty.program'].get_view(self.env.ref(VIEW).id, 'form')['arch']
-        [field] = etree.fromstring(arch).xpath("//field[@name='mail_template_id']")
+        [field] = etree.fromstring(arch).xpath(
+            "//field[@name='mail_template_id'][not(ancestor::field)]")
         self.assertEqual(literal_eval(field.get('domain')), [('model', '=', 'loyalty.card')])
