@@ -39,6 +39,12 @@ class LoyaltyProgram(models.Model):
             if program.active:
                 program.consign_grant_rule_ids._check_active_trigger_overlap()
 
+    @api.constrains('reward_ids')
+    def _constrains_reward_ids(self):
+        """Consignment programs grant items, so they are the only ones without a reward."""
+        others = self.filtered(lambda program: program.program_type != 'consign')
+        super(LoyaltyProgram, others)._constrains_reward_ids()
+
     def _compute_consign_card_count(self):
         for program in self:
             if program.program_type == 'consign':
