@@ -2,7 +2,7 @@ from odoo import Command
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.exceptions import AccessError
 from odoo.service.model import get_public_method
-from odoo.tests import new_test_user, tagged
+from odoo.tests import Form, new_test_user, tagged
 
 
 @tagged('post_install', '-at_install')
@@ -138,6 +138,22 @@ class TestConsignAccountant(AccountTestInvoicingCommon):
         ).create({}).action_create_payments()
         self._assert_state(invoice, 'paid')
         self.assertEqual(self._ledger(order).quantity, 2)
+
+    def test_accountant_opens_the_sales_order(self):
+        order = self._order()
+        invoice = order.invoice_ids
+        # Settled by someone with sales rights: this is about opening the order only.
+        invoice.js_assign_outstanding_line(self._outstanding(invoice).id)
+        movement = self._ledger(order)
+        self.assertEqual(movement.quantity, 2)
+        names = ['consign_line_count', 'consign_source_movement_count',
+                 'consign_line_ids', 'consign_source_movement_ids']
+        accounting = self._as(self.accountant, order)
+        self.assertEqual(accounting.read(names), [{'id': order.id} | dict(zip(names, (0, 0, [], [])))])
+        self.assertEqual(Form(self._as(self.accountant, order)).consign_line_count, 0)
+        # Whoever may read the ledger still gets both buttons.
+        self.assertEqual(self._as(self.env.user, order).read(names), [{'id': order.id} | dict(zip(
+            names, (1, 1, movement.aggregate_line_id.ids, movement.ids)))])
 
     def test_ordinary_invoice(self):
         """Programs are looked up for every paid invoice, so any of them used to be refused."""

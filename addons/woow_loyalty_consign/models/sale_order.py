@@ -22,11 +22,14 @@ class SaleOrder(models.Model):
     @api.depends('order_line')
     def _compute_consign_source_movements(self):
         movement_model = self.env['loyalty.consign.movement']
+        # The form reads these for everyone who may open the order, accounting staff
+        # without any right to the ledger too. Nothing for them, so no buttons either.
+        readable = movement_model.has_access('read')
         for order in self:
             movements = movement_model.search([
                 ('source_model', '=', 'sale.order.line'),
                 ('source_res_id', 'in', order.order_line.ids),
-            ]) if order.order_line else movement_model.browse()
+            ]) if readable and order.order_line else movement_model.browse()
             order.consign_source_movement_ids = movements
             order.consign_source_movement_count = len(movements)
             order.consign_line_ids = movements.mapped('aggregate_line_id')
