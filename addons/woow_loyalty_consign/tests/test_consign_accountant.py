@@ -218,7 +218,8 @@ class TestConsignAccountant(AccountTestInvoicingCommon):
         self.assertEqual(refund.move_type, 'out_refund')
         self._as(self.accountant, refund).action_post()
         self._as(self.accountant, refund).js_assign_outstanding_line(self._outstanding(refund).id)
-        self._assert_state(refund, 'paid')
+        # Odoo calls a credit note settled by a journal entry reversed, not paid.
+        self._assert_state(refund, 'reversed')
         # A credit note never takes entitlements back; that is a separate command.
         self.assertEqual(self._ledger(order), movement)
 
