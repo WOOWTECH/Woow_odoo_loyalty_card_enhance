@@ -101,6 +101,7 @@
             <!-- 顯示通知模板（加入 consign） -->
             <field name="mail_template_id" position="attributes">
                 <attribute name="invisible">program_type not in ('gift_card', 'ewallet', 'consign')</attribute>
+                <attribute name="domain">[('model', '=', 'loyalty.card')]</attribute>
             </field>
 
             <!-- 隱藏貨幣欄位 -->

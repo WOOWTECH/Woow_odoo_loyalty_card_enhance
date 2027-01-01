@@ -39,6 +39,12 @@ class LoyaltyProgram(models.Model):
             if program.active:
                 program.consign_grant_rule_ids._check_active_trigger_overlap()
 
+    @api.constrains('reward_ids')
+    def _constrains_reward_ids(self):
+        """Consignment programs grant items, so they are the only ones without a reward."""
+        others = self.filtered(lambda program: program.program_type != 'consign')
+        super(LoyaltyProgram, others)._constrains_reward_ids()
+
     def _compute_consign_card_count(self):
         for program in self:
             if program.program_type == 'consign':
@@ -71,6 +77,23 @@ class LoyaltyProgram(models.Model):
         for program in self:
             if program.program_type == 'consign':
                 program.is_payment_program = False
+
+    def _inverse_mail_template_id(self):
+        """Odoo keeps the template picked on the form for gift cards and eWallets only."""
+        super()._inverse_mail_template_id()
+        for program in self.filtered(lambda item: item.program_type == 'consign'):
+            template = program.mail_template_id
+            plans = program.communication_plan_ids
+            if not template:
+                plans.unlink()
+            elif plans:
+                plans.write({'trigger': 'create', 'mail_template_id': template.id})
+            else:
+                plans.create({
+                    'program_id': program.id,
+                    'trigger': 'create',
+                    'mail_template_id': template.id,
+                })
 
     def _program_type_default_values(self):
         res = super()._program_type_default_values()
